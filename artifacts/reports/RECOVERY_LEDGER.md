@@ -20,4 +20,4 @@ Recovery basis: content hashes, completion markers, identity manifests, and task
 
 Process recovery: no WSL command line containing the repository path and no NVIDIA compute process was running after the update. The interrupted E9 process is therefore terminated, not attachable, and must be resumed through its cache-aware runner rather than duplicated.
 
-Git recovery: baseline checkpoint `2349639fa67e25f3b8710fabd53c11cbb715223c`; documentation checkpoint `da581421be3bfdc3bed316b88ce1d598f6d89a7b`.
+Git recovery: baseline checkpoint `2349639fa67e25f3b8710fabd53c11cbb715223c`; documentation checkpoint `da581421be3bfdc3bed316b88ce1d598f6d89a7b`; post-update recovery checkpoint `d2f6996a51399f0efdd9be0162f93381bd16989b`.

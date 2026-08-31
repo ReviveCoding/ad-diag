@@ -4,6 +4,8 @@ Scope: offline, Criteo-and-BAT-calibrated semi-synthetic advertising benchmark. 
 
 Safe baseline checkpoint: `2349639fa67e25f3b8710fabd53c11cbb715223c`.
 
+Post-update recovery checkpoint: `d2f6996a51399f0efdd9be0162f93381bd16989b`.
+
 | Experiment | Status |
 |---|---|
 | E0 | ITERATE |
