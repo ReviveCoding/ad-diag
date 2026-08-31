@@ -1,0 +1,82 @@
+{
+  "candidate_grid_rows": 27,
+  "final_splits_accessed": false,
+  "kind": "governed_memory_snapshot",
+  "signatures": {
+    "COMPETITION_SHOCK": {
+      "fault_family": "COMPETITION_SHOCK",
+      "last_validated": "event:99",
+      "required_evidence": [
+        "market_price_up"
+      ],
+      "rolling_precision": 0.2,
+      "signature_id": "signature-competition_shock",
+      "status": "RETIRED",
+      "support_count": 100,
+      "symptom_pattern": "validated competition_shock evidence pattern",
+      "time_to_retire_events": -49,
+      "valid_from": "2026-01-01T00:00:00+00:00",
+      "valid_to": "event:9",
+      "validation_precision": 0.59
+    },
+    "DEAL_ELIGIBILITY_FAILURE": {
+      "fault_family": "DEAL_ELIGIBILITY_FAILURE",
+      "last_validated": "event:99",
+      "required_evidence": [
+        "deal_match_drop"
+      ],
+      "rolling_precision": 0.0,
+      "signature_id": "signature-deal_eligibility_failure",
+      "status": "RETIRED",
+      "support_count": 100,
+      "symptom_pattern": "validated deal_eligibility_failure evidence pattern",
+      "time_to_retire_events": 1,
+      "valid_from": "2026-01-01T00:00:00+00:00",
+      "valid_to": "event:65",
+      "validation_precision": 0.62
+    },
+    "PACING_THROTTLE": {
+      "fault_family": "PACING_THROTTLE",
+      "last_validated": "event:99",
+      "required_evidence": [
+        "pacing_drop"
+      ],
+      "rolling_precision": 0.2,
+      "signature_id": "signature-pacing_throttle",
+      "status": "RETIRED",
+      "support_count": 100,
+      "symptom_pattern": "validated pacing_throttle evidence pattern",
+      "time_to_retire_events": 1,
+      "valid_from": "2026-01-01T00:00:00+00:00",
+      "valid_to": "event:56",
+      "validation_precision": 0.55
+    },
+    "SUPPLY_COLLAPSE": {
+      "fault_family": "SUPPLY_COLLAPSE",
+      "last_validated": "event:99",
+      "required_evidence": [
+        "supply_drop"
+      ],
+      "rolling_precision": 0.0,
+      "signature_id": "signature-supply_collapse",
+      "status": "RETIRED",
+      "support_count": 100,
+      "symptom_pattern": "validated supply_collapse evidence pattern",
+      "time_to_retire_events": 2,
+      "valid_from": "2026-01-01T00:00:00+00:00",
+      "valid_to": "event:63",
+      "validation_precision": 0.59
+    }
+  },
+  "source_sha256": "07b6092d47e8f2adefee6764c8b23af12c42f3a262ca0aefd6644318ab616fb2",
+  "status": "FROZEN",
+  "threshold_source": "non-final policy simulation",
+  "thresholds": {
+    "governed_critical_wrong_action_rate": 0.0025,
+    "governed_future_rca": 0.9975,
+    "mean_time_to_retire_events": -11.25,
+    "promotion_precision": 0.75,
+    "retirement_precision": 0.7,
+    "support_threshold": 3
+  }
+}

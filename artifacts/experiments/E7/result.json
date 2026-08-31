@@ -1,52 +1,106 @@
 {
-  "audit": {
-    "findings": [
-      "downstream RCA, recovery, wrong-remediation, unsupported-evidence, and cost metrics are absent"
-    ],
-    "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+  "acceptance": {
+    "cuda_embedding": true,
+    "downstream_metrics_complete": true,
+    "rag0_rag4_complete": true,
+    "retrieval_metrics_complete": true,
+    "temporal_leak_free": true
   },
-  "created_at": "2026-08-31T20:48:30.379871+00:00",
+  "contract_coverage": "COMPLETE",
+  "contract_version": "e0-e9-contract-v2",
+  "coverage_artifacts": [
+    "artifacts/manifests/e7_downstream.json",
+    "artifacts/experiments/E7/downstream_evaluation.parquet"
+  ],
+  "created_at": "2026-08-31T22:44:22.152522+00:00",
+  "final_splits_accessed": false,
   "kind": "E7",
   "metrics": {
-    "corpus_documents": 6,
-    "device": "cuda",
-    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
-    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
-    "queries": 1500,
-    "rag4_temporal_leak_count": 0,
-    "retrieval_candidates": {
-      "RAG0": {
-        "evidence_precision_at_5": 0.0,
-        "mrr": 0.0,
-        "recall_at_5": 0.0
-      },
-      "RAG1": {
-        "evidence_precision_at_5": 0.19063360881542696,
-        "mrr": 0.4123660850933578,
-        "recall_at_5": 0.869605142332415
-      },
-      "RAG2": {
-        "evidence_precision_at_5": 0.19302112029384755,
-        "mrr": 0.4800581573308846,
-        "recall_at_5": 0.8714416896235078
-      },
-      "RAG3": {
-        "evidence_precision_at_5": 0.19265381083562902,
-        "mrr": 0.4284358738904193,
-        "recall_at_5": 0.8668503213957759
-      },
-      "RAG4": {
-        "evidence_precision_at_5": 0.19265381083562902,
-        "mrr": 0.4284358738904193,
-        "recall_at_5": 0.8668503213957759
-      }
+    "RAG0": {
+      "critical_wrong_action_rate": 0.0,
+      "evidence_precision_at_5": 0.0,
+      "llm_calls": 0,
+      "mrr": 0.0,
+      "p50_retrieval_latency_ms": 0.0,
+      "p95_retrieval_latency_ms": 0.0,
+      "rca_macro_f1": 0.9981397232974127,
+      "rca_micro_f1": 0.9981368112856002,
+      "recall_at_5": 0.0,
+      "recovery_ratio": 0.91916,
+      "retrieval_tool_calls_per_incident": 0,
+      "unsupported_evidence_rate": 0.0023333333333333335
     },
-    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
-    "torch_cuda_version": "12.8",
-    "torch_version": "2.7.1+cu128"
+    "RAG1": {
+      "critical_wrong_action_rate": 0.002,
+      "evidence_precision_at_5": 0.13840000000000002,
+      "llm_calls": 0,
+      "mrr": 0.2993777777777778,
+      "p50_retrieval_latency_ms": 0.037540000000000004,
+      "p95_retrieval_latency_ms": 0.05374829999999995,
+      "rca_macro_f1": 0.8264362561227533,
+      "rca_micro_f1": 0.6668070766638584,
+      "recall_at_5": 0.6096666666666667,
+      "recovery_ratio": 0.6747333333333333,
+      "retrieval_tool_calls_per_incident": 1,
+      "unsupported_evidence_rate": 0.43033333333333335
+    },
+    "RAG2": {
+      "critical_wrong_action_rate": 0.0013333333333333333,
+      "evidence_precision_at_5": 0.14013333333333333,
+      "llm_calls": 0,
+      "mrr": 0.3485222222222222,
+      "p50_retrieval_latency_ms": 0.008861,
+      "p95_retrieval_latency_ms": 0.015431849999999999,
+      "rca_macro_f1": 0.7654316304325854,
+      "rca_micro_f1": 0.6757281553398058,
+      "recall_at_5": 0.6146666666666667,
+      "recovery_ratio": 0.6813466666666668,
+      "retrieval_tool_calls_per_incident": 1,
+      "unsupported_evidence_rate": 0.398
+    },
+    "RAG3": {
+      "critical_wrong_action_rate": 0.002,
+      "evidence_precision_at_5": 0.13986666666666667,
+      "llm_calls": 0,
+      "mrr": 0.31104444444444446,
+      "p50_retrieval_latency_ms": 0.0059765,
+      "p95_retrieval_latency_ms": 0.009153449999999999,
+      "rca_macro_f1": 0.7768192790909841,
+      "rca_micro_f1": 0.6608510638297872,
+      "recall_at_5": 0.6123333333333333,
+      "recovery_ratio": 0.6676933333333334,
+      "retrieval_tool_calls_per_incident": 1,
+      "unsupported_evidence_rate": 0.42433333333333334
+    },
+    "RAG4": {
+      "critical_wrong_action_rate": 0.002,
+      "evidence_precision_at_5": 0.13986666666666667,
+      "llm_calls": 0,
+      "mrr": 0.31104444444444446,
+      "p50_retrieval_latency_ms": 0.051221,
+      "p95_retrieval_latency_ms": 0.07783219999999999,
+      "rca_macro_f1": 0.7768192790909841,
+      "rca_micro_f1": 0.6608510638297872,
+      "recall_at_5": 0.6123333333333333,
+      "recovery_ratio": 0.6676933333333334,
+      "retrieval_tool_calls_per_incident": 1,
+      "unsupported_evidence_rate": 0.42433333333333334
+    },
+    "runtime": {
+      "corpus_documents": 6,
+      "cuda": "12.8",
+      "device": "cuda:0",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_seconds": 1.9756920760000298,
+      "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "queries": 1500,
+      "rag4_temporal_leak_count": 0,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "torch": "2.7.1+cu128"
+    }
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
-  "reason": "downstream RCA, recovery, wrong-remediation, unsupported-evidence, and cost metrics are absent",
+  "reason": "RAG0-RAG4 retrieval and downstream RCA, recovery, safety, evidence, latency, and cost evidence are complete.",
   "run_mode": "full",
-  "status": "ITERATE"
+  "status": "PASS"
 }

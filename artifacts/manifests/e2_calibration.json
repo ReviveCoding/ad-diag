@@ -1,0 +1,703 @@
+{
+  "architecture_source_split": "dev",
+  "calibration_source_split": "calibration",
+  "final_splits_accessed": false,
+  "kind": "e2_calibration",
+  "per_label_thresholds": {
+    "BUDGET_EXHAUSTION": 0.125,
+    "COMPETITION_SHOCK": 0.05,
+    "DEAL_ELIGIBILITY_FAILURE": 0.05,
+    "PACING_THROTTLE": 0.075,
+    "PERFORMANCE_REGIME_SHIFT": 0.05,
+    "SUPPLY_COLLAPSE": 0.075,
+    "TARGETING_RESTRICTION": 0.05,
+    "TELEMETRY_CORRUPTION": 0.125,
+    "UNDER_BIDDING": 0.05
+  },
+  "policy_metrics": {
+    "brier": 0.00042211824319827936,
+    "calibration_curves": {
+      "BUDGET_EXHAUSTION": [
+        {
+          "count": 517,
+          "lower": 0.0,
+          "mean_probability": 0.0011280317842420555,
+          "observed_rate": 0.0,
+          "upper": 0.1
+        },
+        {
+          "count": 1,
+          "lower": 0.1,
+          "mean_probability": 0.10330145624306585,
+          "observed_rate": 0.0,
+          "upper": 0.2
+        },
+        {
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.30000000000000004
+        },
+        {
+          "count": 0,
+          "lower": 0.30000000000000004,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.4
+        },
+        {
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.5
+        },
+        {
+          "count": 0,
+          "lower": 0.5,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.6000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.6000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.7000000000000001
+        },
+        {
+          "count": 1,
+          "lower": 0.7000000000000001,
+          "mean_probability": 0.795524616996082,
+          "observed_rate": 1.0,
+          "upper": 0.8
+        },
+        {
+          "count": 2,
+          "lower": 0.8,
+          "mean_probability": 0.8648120338835265,
+          "observed_rate": 1.0,
+          "upper": 0.9
+        },
+        {
+          "count": 79,
+          "lower": 0.9,
+          "mean_probability": 0.9853704571820499,
+          "observed_rate": 1.0,
+          "upper": 1.0
+        }
+      ],
+      "COMPETITION_SHOCK": [
+        {
+          "count": 519,
+          "lower": 0.0,
+          "mean_probability": 0.0004330562102230648,
+          "observed_rate": 0.0,
+          "upper": 0.1
+        },
+        {
+          "count": 0,
+          "lower": 0.1,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.2
+        },
+        {
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.30000000000000004
+        },
+        {
+          "count": 0,
+          "lower": 0.30000000000000004,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.4
+        },
+        {
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.5
+        },
+        {
+          "count": 0,
+          "lower": 0.5,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.6000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.6000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.7000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.7000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.8
+        },
+        {
+          "count": 1,
+          "lower": 0.8,
+          "mean_probability": 0.8741165838493644,
+          "observed_rate": 1.0,
+          "upper": 0.9
+        },
+        {
+          "count": 80,
+          "lower": 0.9,
+          "mean_probability": 0.9896136160681973,
+          "observed_rate": 1.0,
+          "upper": 1.0
+        }
+      ],
+      "DEAL_ELIGIBILITY_FAILURE": [
+        {
+          "count": 519,
+          "lower": 0.0,
+          "mean_probability": 0.0009949214086917135,
+          "observed_rate": 0.0,
+          "upper": 0.1
+        },
+        {
+          "count": 0,
+          "lower": 0.1,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.2
+        },
+        {
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.30000000000000004
+        },
+        {
+          "count": 0,
+          "lower": 0.30000000000000004,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.4
+        },
+        {
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.5
+        },
+        {
+          "count": 0,
+          "lower": 0.5,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.6000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.6000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.7000000000000001
+        },
+        {
+          "count": 1,
+          "lower": 0.7000000000000001,
+          "mean_probability": 0.7390262017202525,
+          "observed_rate": 1.0,
+          "upper": 0.8
+        },
+        {
+          "count": 3,
+          "lower": 0.8,
+          "mean_probability": 0.8280364201813023,
+          "observed_rate": 1.0,
+          "upper": 0.9
+        },
+        {
+          "count": 77,
+          "lower": 0.9,
+          "mean_probability": 0.9924562446561259,
+          "observed_rate": 1.0,
+          "upper": 1.0
+        }
+      ],
+      "PACING_THROTTLE": [
+        {
+          "count": 518,
+          "lower": 0.0,
+          "mean_probability": 0.0010974161742206233,
+          "observed_rate": 0.0,
+          "upper": 0.1
+        },
+        {
+          "count": 0,
+          "lower": 0.1,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.2
+        },
+        {
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.30000000000000004
+        },
+        {
+          "count": 0,
+          "lower": 0.30000000000000004,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.4
+        },
+        {
+          "count": 1,
+          "lower": 0.4,
+          "mean_probability": 0.4970927837994381,
+          "observed_rate": 1.0,
+          "upper": 0.5
+        },
+        {
+          "count": 0,
+          "lower": 0.5,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.6000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.6000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.7000000000000001
+        },
+        {
+          "count": 3,
+          "lower": 0.7000000000000001,
+          "mean_probability": 0.756682476683734,
+          "observed_rate": 1.0,
+          "upper": 0.8
+        },
+        {
+          "count": 4,
+          "lower": 0.8,
+          "mean_probability": 0.882462093849142,
+          "observed_rate": 1.0,
+          "upper": 0.9
+        },
+        {
+          "count": 74,
+          "lower": 0.9,
+          "mean_probability": 0.9880005057616927,
+          "observed_rate": 1.0,
+          "upper": 1.0
+        }
+      ],
+      "PERFORMANCE_REGIME_SHIFT": [
+        {
+          "count": 514,
+          "lower": 0.0,
+          "mean_probability": 0.0004562230972176723,
+          "observed_rate": 0.0,
+          "upper": 0.1
+        },
+        {
+          "count": 0,
+          "lower": 0.1,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.2
+        },
+        {
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.30000000000000004
+        },
+        {
+          "count": 0,
+          "lower": 0.30000000000000004,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.4
+        },
+        {
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.5
+        },
+        {
+          "count": 0,
+          "lower": 0.5,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.6000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.6000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.7000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.7000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.8
+        },
+        {
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.9
+        },
+        {
+          "count": 86,
+          "lower": 0.9,
+          "mean_probability": 0.9943115615937069,
+          "observed_rate": 1.0,
+          "upper": 1.0
+        }
+      ],
+      "SUPPLY_COLLAPSE": [
+        {
+          "count": 518,
+          "lower": 0.0,
+          "mean_probability": 0.0009349911052822072,
+          "observed_rate": 0.0,
+          "upper": 0.1
+        },
+        {
+          "count": 0,
+          "lower": 0.1,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.2
+        },
+        {
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.30000000000000004
+        },
+        {
+          "count": 0,
+          "lower": 0.30000000000000004,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.4
+        },
+        {
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.5
+        },
+        {
+          "count": 1,
+          "lower": 0.5,
+          "mean_probability": 0.5449862657476999,
+          "observed_rate": 1.0,
+          "upper": 0.6000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.6000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.7000000000000001
+        },
+        {
+          "count": 4,
+          "lower": 0.7000000000000001,
+          "mean_probability": 0.7449702995621663,
+          "observed_rate": 1.0,
+          "upper": 0.8
+        },
+        {
+          "count": 2,
+          "lower": 0.8,
+          "mean_probability": 0.8464909828260532,
+          "observed_rate": 1.0,
+          "upper": 0.9
+        },
+        {
+          "count": 75,
+          "lower": 0.9,
+          "mean_probability": 0.9902470313786218,
+          "observed_rate": 1.0,
+          "upper": 1.0
+        }
+      ],
+      "TARGETING_RESTRICTION": [
+        {
+          "count": 513,
+          "lower": 0.0,
+          "mean_probability": 0.00042755192153043933,
+          "observed_rate": 0.0,
+          "upper": 0.1
+        },
+        {
+          "count": 0,
+          "lower": 0.1,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.2
+        },
+        {
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.30000000000000004
+        },
+        {
+          "count": 0,
+          "lower": 0.30000000000000004,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.4
+        },
+        {
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.5
+        },
+        {
+          "count": 0,
+          "lower": 0.5,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.6000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.6000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.7000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.7000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.8
+        },
+        {
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.9
+        },
+        {
+          "count": 87,
+          "lower": 0.9,
+          "mean_probability": 0.992468300784676,
+          "observed_rate": 1.0,
+          "upper": 1.0
+        }
+      ],
+      "TELEMETRY_CORRUPTION": [
+        {
+          "count": 517,
+          "lower": 0.0,
+          "mean_probability": 0.001026635267263761,
+          "observed_rate": 0.0,
+          "upper": 0.1
+        },
+        {
+          "count": 1,
+          "lower": 0.1,
+          "mean_probability": 0.12129663359335123,
+          "observed_rate": 0.0,
+          "upper": 0.2
+        },
+        {
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.30000000000000004
+        },
+        {
+          "count": 0,
+          "lower": 0.30000000000000004,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.4
+        },
+        {
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.5
+        },
+        {
+          "count": 0,
+          "lower": 0.5,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.6000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.6000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.7000000000000001
+        },
+        {
+          "count": 1,
+          "lower": 0.7000000000000001,
+          "mean_probability": 0.7276147116543644,
+          "observed_rate": 1.0,
+          "upper": 0.8
+        },
+        {
+          "count": 6,
+          "lower": 0.8,
+          "mean_probability": 0.8548320718419221,
+          "observed_rate": 1.0,
+          "upper": 0.9
+        },
+        {
+          "count": 75,
+          "lower": 0.9,
+          "mean_probability": 0.9898410851439267,
+          "observed_rate": 1.0,
+          "upper": 1.0
+        }
+      ],
+      "UNDER_BIDDING": [
+        {
+          "count": 513,
+          "lower": 0.0,
+          "mean_probability": 0.0008697665104472277,
+          "observed_rate": 0.0,
+          "upper": 0.1
+        },
+        {
+          "count": 0,
+          "lower": 0.1,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.2
+        },
+        {
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.30000000000000004
+        },
+        {
+          "count": 0,
+          "lower": 0.30000000000000004,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.4
+        },
+        {
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.5
+        },
+        {
+          "count": 1,
+          "lower": 0.5,
+          "mean_probability": 0.5776568809286475,
+          "observed_rate": 1.0,
+          "upper": 0.6000000000000001
+        },
+        {
+          "count": 0,
+          "lower": 0.6000000000000001,
+          "mean_probability": 0.0,
+          "observed_rate": 0.0,
+          "upper": 0.7000000000000001
+        },
+        {
+          "count": 4,
+          "lower": 0.7000000000000001,
+          "mean_probability": 0.7542206321019296,
+          "observed_rate": 1.0,
+          "upper": 0.8
+        },
+        {
+          "count": 1,
+          "lower": 0.8,
+          "mean_probability": 0.8117847148417099,
+          "observed_rate": 1.0,
+          "upper": 0.9
+        },
+        {
+          "count": 81,
+          "lower": 0.9,
+          "mean_probability": 0.9926006454702293,
+          "observed_rate": 1.0,
+          "upper": 1.0
+        }
+      ]
+    },
+    "ece": 0.003393518549268941,
+    "jaccard_samples": 1.0,
+    "log_loss": 0.0036562455409213847,
+    "macro_f1": 1.0,
+    "micro_f1": 1.0,
+    "per_fault_recall": {
+      "BUDGET_EXHAUSTION": 1.0,
+      "COMPETITION_SHOCK": 1.0,
+      "DEAL_ELIGIBILITY_FAILURE": 1.0,
+      "PACING_THROTTLE": 1.0,
+      "PERFORMANCE_REGIME_SHIFT": 1.0,
+      "SUPPLY_COLLAPSE": 1.0,
+      "TARGETING_RESTRICTION": 1.0,
+      "TELEMETRY_CORRUPTION": 1.0,
+      "UNDER_BIDDING": 1.0
+    },
+    "per_label_ece": {
+      "BUDGET_EXHAUSTION": 0.0038617984775852253,
+      "COMPETITION_SHOCK": 0.001969250506334369,
+      "DEAL_ELIGIBILITY_FAILURE": 0.0031234965172085736,
+      "PACING_THROTTLE": 0.0052657259377230205,
+      "PERFORMANCE_REGIME_SHIFT": 0.0012061739581851463,
+      "SUPPLY_COLLAPSE": 0.004996581015818461,
+      "TARGETING_RESTRICTION": 0.0014576532791305114,
+      "TELEMETRY_CORRUPTION": 0.004262297563780532,
+      "UNDER_BIDDING": 0.004398689687654631
+    },
+    "top1_single_accuracy": 1.0,
+    "top3_recall": 1.0
+  },
+  "selected": "R0",
+  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "status": "COMPLETE",
+  "threshold_source_split": "policy"
+}

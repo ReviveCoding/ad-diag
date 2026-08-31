@@ -53,6 +53,7 @@ artifacts/**
 !artifacts/anchors/
 artifacts/anchors/**
 !artifacts/anchors/criteo_profile.json
+!artifacts/anchors/criteo_conversion_reconciliation.json
 !artifacts/manifests/
 artifacts/manifests/**
 !artifacts/manifests/*.json

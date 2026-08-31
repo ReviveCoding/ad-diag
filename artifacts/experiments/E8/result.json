@@ -1,27 +1,46 @@
 {
-  "audit": {
-    "findings": [
-      "simulation contains only one signature and does not exercise the full governed memory corpus",
-      "retrieval precision, critical wrong action, and memory-size metrics are absent",
-      "policy thresholds lack recorded tuning and freeze provenance"
-    ],
-    "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+  "acceptance": {
+    "multiple_signatures": true,
+    "policy_tuned_and_frozen": true,
+    "retrieval_safety_retirement_size": true,
+    "static_append_governed": true
   },
-  "chronology": "synthetic development stream; no final incidents",
-  "created_at": "2026-08-31T20:49:32.104676+00:00",
+  "chronology": "non-final chronological policy simulation",
+  "contract_coverage": "COMPLETE",
+  "contract_version": "e0-e9-contract-v2",
+  "coverage_artifacts": [
+    "artifacts/manifests/governed_memory_snapshot.json",
+    "artifacts/experiments/E8/chronological_memory.parquet"
+  ],
+  "created_at": "2026-08-31T22:41:51.808465+00:00",
+  "final_splits_accessed": false,
   "kind": "E8",
   "metrics": {
-    "append_only_future_accuracy": 0.5833333333333334,
-    "append_only_stale_error_rate_after_change": 1.0,
-    "final_status": "RETIRED",
-    "governed_future_accuracy": 0.975,
-    "governed_stale_error_rate_after_change": 0.06000000000000005,
-    "static_future_accuracy": 0.5,
-    "support_count": 120,
-    "time_to_retire_events": 3
+    "append_only_critical_wrong_action_rate": 0.405,
+    "append_only_future_rca": 0.595,
+    "append_only_retrieval_precision": 0.595,
+    "append_only_stale_signature_error": 1.0,
+    "final_memory_size": 0,
+    "frozen_thresholds": {
+      "governed_critical_wrong_action_rate": 0.0025,
+      "governed_future_rca": 0.9975,
+      "mean_time_to_retire_events": -11.25,
+      "promotion_precision": 0.75,
+      "retirement_precision": 0.7,
+      "support_threshold": 3
+    },
+    "governed_critical_wrong_action_rate": 0.0025,
+    "governed_future_rca": 0.9975,
+    "governed_retrieval_precision": 0.9975,
+    "governed_stale_signature_error": 0.006172839506172867,
+    "mean_time_to_retire_events": -11.25,
+    "peak_memory_size": 4,
+    "signature_count": 4,
+    "static_future_rca": 0.5,
+    "static_retrieval_precision": 0.5
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
-  "reason": "simulation contains only one signature and does not exercise the full governed memory corpus; retrieval precision, critical wrong action, and memory-size metrics are absent; policy thresholds lack recorded tuning and freeze provenance",
+  "reason": "Four governed signature lifecycles are evaluated with policy-tuned frozen thresholds and complete retrieval/safety/retirement/size metrics.",
   "run_mode": "full",
-  "status": "ITERATE"
+  "status": "PASS"
 }

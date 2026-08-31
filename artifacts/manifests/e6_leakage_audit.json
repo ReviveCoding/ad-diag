@@ -1,0 +1,43 @@
+{
+  "allowlist_clean": true,
+  "final_splits_accessed": false,
+  "forbidden_features": [
+    "actual",
+    "causes",
+    "correct",
+    "fault_parameters",
+    "final_label",
+    "oracle_action",
+    "recovery_ratio"
+  ],
+  "kind": "e6_leakage_audit",
+  "label_shuffle_brier": 0.2236459516432212,
+  "label_shuffle_degradation": 0.22299596465974117,
+  "leave_one_feature_out_brier": {
+    "evidence_completeness": 0.0006497278820807778,
+    "max_signal": 0.0006487701720316875,
+    "prediction_count": 0.0006664043700603453,
+    "resource_exhausted": 0.0006499869834800353,
+    "specialist_disagreement": 0.0006664043700603453,
+    "specialists_supporting": 0.0006664043700603453,
+    "tokens_fraction": 0.0006499936347353119,
+    "tool_coverage": 0.0006494531393602806
+  },
+  "real_brier": 0.0006499869834800301,
+  "source_splits": {
+    "calibration": "meta_calibration",
+    "fit": "meta_train",
+    "threshold_and_policy": "policy"
+  },
+  "status": "PASS",
+  "strict_predecision_feature_allowlist": [
+    "max_signal",
+    "evidence_completeness",
+    "prediction_count",
+    "specialists_supporting",
+    "specialist_disagreement",
+    "tokens_fraction",
+    "tool_coverage",
+    "resource_exhausted"
+  ]
+}

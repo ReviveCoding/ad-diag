@@ -1,0 +1,90 @@
+{
+  "final_splits_accessed": false,
+  "kind": "e7_downstream",
+  "metrics": {
+    "RAG0": {
+      "critical_wrong_action_rate": 0.0,
+      "evidence_precision_at_5": 0.0,
+      "llm_calls": 0,
+      "mrr": 0.0,
+      "p50_retrieval_latency_ms": 0.0,
+      "p95_retrieval_latency_ms": 0.0,
+      "rca_macro_f1": 0.9981397232974127,
+      "rca_micro_f1": 0.9981368112856002,
+      "recall_at_5": 0.0,
+      "recovery_ratio": 0.91916,
+      "retrieval_tool_calls_per_incident": 0,
+      "unsupported_evidence_rate": 0.0023333333333333335
+    },
+    "RAG1": {
+      "critical_wrong_action_rate": 0.002,
+      "evidence_precision_at_5": 0.13840000000000002,
+      "llm_calls": 0,
+      "mrr": 0.2993777777777778,
+      "p50_retrieval_latency_ms": 0.037540000000000004,
+      "p95_retrieval_latency_ms": 0.05374829999999995,
+      "rca_macro_f1": 0.8264362561227533,
+      "rca_micro_f1": 0.6668070766638584,
+      "recall_at_5": 0.6096666666666667,
+      "recovery_ratio": 0.6747333333333333,
+      "retrieval_tool_calls_per_incident": 1,
+      "unsupported_evidence_rate": 0.43033333333333335
+    },
+    "RAG2": {
+      "critical_wrong_action_rate": 0.0013333333333333333,
+      "evidence_precision_at_5": 0.14013333333333333,
+      "llm_calls": 0,
+      "mrr": 0.3485222222222222,
+      "p50_retrieval_latency_ms": 0.008861,
+      "p95_retrieval_latency_ms": 0.015431849999999999,
+      "rca_macro_f1": 0.7654316304325854,
+      "rca_micro_f1": 0.6757281553398058,
+      "recall_at_5": 0.6146666666666667,
+      "recovery_ratio": 0.6813466666666668,
+      "retrieval_tool_calls_per_incident": 1,
+      "unsupported_evidence_rate": 0.398
+    },
+    "RAG3": {
+      "critical_wrong_action_rate": 0.002,
+      "evidence_precision_at_5": 0.13986666666666667,
+      "llm_calls": 0,
+      "mrr": 0.31104444444444446,
+      "p50_retrieval_latency_ms": 0.0059765,
+      "p95_retrieval_latency_ms": 0.009153449999999999,
+      "rca_macro_f1": 0.7768192790909841,
+      "rca_micro_f1": 0.6608510638297872,
+      "recall_at_5": 0.6123333333333333,
+      "recovery_ratio": 0.6676933333333334,
+      "retrieval_tool_calls_per_incident": 1,
+      "unsupported_evidence_rate": 0.42433333333333334
+    },
+    "RAG4": {
+      "critical_wrong_action_rate": 0.002,
+      "evidence_precision_at_5": 0.13986666666666667,
+      "llm_calls": 0,
+      "mrr": 0.31104444444444446,
+      "p50_retrieval_latency_ms": 0.051221,
+      "p95_retrieval_latency_ms": 0.07783219999999999,
+      "rca_macro_f1": 0.7768192790909841,
+      "rca_micro_f1": 0.6608510638297872,
+      "recall_at_5": 0.6123333333333333,
+      "recovery_ratio": 0.6676933333333334,
+      "retrieval_tool_calls_per_incident": 1,
+      "unsupported_evidence_rate": 0.42433333333333334
+    },
+    "runtime": {
+      "corpus_documents": 6,
+      "cuda": "12.8",
+      "device": "cuda:0",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_seconds": 1.9756920760000298,
+      "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "queries": 1500,
+      "rag4_temporal_leak_count": 0,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "torch": "2.7.1+cu128"
+    }
+  },
+  "output_sha256": "560d1eaf7b0b519b803284e186e79cee4bd4852e38ce8524f2a4ecf041258f61",
+  "status": "COMPLETE"
+}

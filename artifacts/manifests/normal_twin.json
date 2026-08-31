@@ -1,0 +1,120 @@
+{
+  "acf": {
+    "absolute_distance": {
+      "1": 0.0017348993367618526,
+      "4": 0.0030316253811537575,
+      "672": 0.09530469193865365,
+      "96": 0.10773164111259503
+    },
+    "lags": [
+      1,
+      4,
+      96,
+      672
+    ],
+    "reference": {
+      "1": 0.984822633445162,
+      "4": 0.9392905337806476,
+      "672": 0.75,
+      "96": 0.9154748709448712
+    },
+    "synthetic": {
+      "1": 0.9830877341084001,
+      "4": 0.9423221591618014,
+      "672": 0.6546953080613463,
+      "96": 0.8077432298322762
+    }
+  },
+  "archetypes": {
+    "GaussianMixture": {
+      "bic": 7427.221016457768,
+      "seed_stability_ari": 0.6017273128330859,
+      "silhouette": 0.09839710503163669
+    },
+    "KMeans": {
+      "seed_stability_ari": 0.9134669499334277,
+      "silhouette": 0.22278365726429977
+    },
+    "feature_names": [
+      "impressions",
+      "ctr",
+      "cvr_per_impression",
+      "mean_cost",
+      "cost_std"
+    ],
+    "model_sha256": "68e535fa2d0206ab643c1d8b8c613178ce5233162c7764b1edcbe824bc2c1162",
+    "selected": "KMeans",
+    "selection_contract": "highest seed ARI, then silhouette"
+  },
+  "campaign_chronology_verified": true,
+  "campaign_overlap": 0,
+  "campaigns": 500,
+  "columns": [
+    "timestamp",
+    "campaign_id",
+    "split",
+    "campaign_archetype",
+    "deal_id",
+    "available_supply",
+    "eligible_requests",
+    "submitted_bids",
+    "wins",
+    "impressions",
+    "avg_bid",
+    "market_price",
+    "win_rate",
+    "target_spend",
+    "actual_spend",
+    "remaining_budget",
+    "pacing_multiplier",
+    "deal_match_rate",
+    "targeting_coverage",
+    "clicks",
+    "conversions",
+    "ctr",
+    "cvr",
+    "anchor_criteo_campaign",
+    "anchor_bat_campaign"
+  ],
+  "config_sha256": "dd563ba4fb3dd770a2c32d6541bc5b627850bf57ac240ef93805837f0eeb957b",
+  "created_at": "2026-08-31T22:02:29.811436+00:00",
+  "days": 28,
+  "duration_seconds": 6.164249263000016,
+  "field_provenance": {
+    "campaign_archetype,available_supply,clicks,conversions,ctr,cvr": "Criteo-derived anchor plus synthetic observed telemetry",
+    "eligible_requests,submitted_bids,wins,impressions,deal_match_rate,targeting_coverage": "synthetic observed telemetry",
+    "target_spend,remaining_budget,market_price,pacing_multiplier": "BAT-derived anchor plus synthetic latent state"
+  },
+  "final_splits_accessed": false,
+  "generative_contract": "Poisson supply -> binomial eligibility -> binomial pacing participation -> bid/market logistic win -> deal-qualified impressions -> binomial clicks -> binomial click-conditioned conversions",
+  "inputs": {
+    "artifacts/anchors/criteo_campaign_anchors.parquet": "33014d871cd13cf0cd81973a4041f6e8050d4b13f8969e2c5373e081e9fcbd9b",
+    "artifacts/anchors/criteo_intraday_anchors.parquet": "ed3e2c75ed09e90aec2db9ba3d17475c44cee376ee5169292a0cfd776a244e6b",
+    "artifacts/anchors/criteo_weekday_anchors.parquet": "f4c022d6edda891b77fab82b11cedc2442df08fa61f98f76151d2efc0e480c09",
+    "artifacts/anchors/fpa_campaign_profiles.parquet": "0db696c70564d280f08f37489e70be7e828455d11619ce7080b348ffa5ed818e"
+  },
+  "interval_minutes": 15,
+  "kind": "normal_twin",
+  "output": "artifacts/telemetry/normal_twin.parquet",
+  "output_sha256": "9b48fa8c3e88d553a053ed5a7d2743d01c63df34e58b9563b8180325d9edfc63",
+  "partial": false,
+  "rows": 1344000,
+  "split_campaign_counts": {
+    "calibration": 50,
+    "challenge": 50,
+    "dev": 50,
+    "policy": 50,
+    "train": 300
+  },
+  "split_hashes": {
+    "calibration": "f9d9ff21f5a5912315cdd797a548a77b1fb97d9d10f7777aba136582bf3dad3f",
+    "challenge": "a90b5d1b4bdbecd77f10f318a0a673a6e07c8a3e20d5e570b9b5ed1befb2709b",
+    "dev": "d3e7620de8e24510ae1e4cd97d79fb101aa09dbb68621808b60b70c769e31f23",
+    "policy": "9d27985117f52df42c3c06cb2a65748c7d1f263e1a4ab22dd56d51f14afd0e40",
+    "train": "2cba9600ec78405095811b09910b7613342b0ca04d11f1ff58d0c028e10b2f47"
+  },
+  "status": "COMPLETE",
+  "successful_completion": true,
+  "timestamp_sorted": true,
+  "version": "normal-twin-v2"
+}

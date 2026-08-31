@@ -1,0 +1,15 @@
+{
+  "identity": {
+    "evaluator_schema_version": "e4-evaluator-v2",
+    "incident_ids_sha256": "968c8747b89c57ff14091838bed8ba76531c323722c80f7df562de920c2164ae",
+    "model_id": "Qwen/Qwen3-4B",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "prompt_schema_version": "e4-prompt-v3",
+    "source_split": "policy",
+    "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+  },
+  "kind": "e9_agent_policy",
+  "partial": true,
+  "started_at": "2026-08-31T22:47:07.997381+00:00",
+  "status": "RUNNING"
+}

@@ -1,0 +1,25 @@
+{
+  "campaign_overlap_with_train_dev": 0,
+  "feature_builder_excludes_fault_parameters": true,
+  "final_splits_accessed": false,
+  "injection_independent": true,
+  "kind": "e3_challenge",
+  "rows": 576,
+  "sha256": "b85e7fbfaf12cc8fbe559408c6104da6bc1f289552c1fdbb8a578d53d9375974",
+  "slices": {
+    "campaign_regime_shift": 72,
+    "compound": 72,
+    "conflicting_evidence": 72,
+    "missing_telemetry": 72,
+    "routine_single": 72,
+    "severity_shift": 72,
+    "telemetry_corruption": 72,
+    "unseen_compound_combination": 72
+  },
+  "status": "COMPLETE",
+  "unseen_compound_pair": [
+    "BUDGET_EXHAUSTION",
+    "PACING_THROTTLE"
+  ],
+  "unseen_pair_observed_in_train_or_dev": false
+}

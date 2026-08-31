@@ -1,27 +1,58 @@
 {
-  "created_at": "2026-08-31T20:25:03.727005+00:00",
-  "e4_lineage": {
-    "dataset_sha256": "75a62d1c1c6543a8c8ccdbe3133e769574ccfe3afb347af8bff4990b1fa2d43b",
-    "evaluator_schema_version": "e4-evaluator-v2",
-    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
-    "output_sha256": "992368331b472291a18e1e66d94305bb7a70145aae84ad33bace03a5401a45da",
-    "prompt_schema_version": "e4-prompt-v3"
+  "acceptance": {
+    "b4_vs_hybrid_complete": true,
+    "e4_lineage_valid": true,
+    "isolation_forest_train_only": true,
+    "mahalanobis_ablation": true,
+    "policy_only_tuning": true
   },
+  "contract_coverage": "COMPLETE",
+  "contract_version": "e0-e9-contract-v2",
+  "coverage_artifacts": [
+    "artifacts/manifests/c5_router_lock.json",
+    "artifacts/experiments/E5/policy_hybrid_outputs.parquet"
+  ],
+  "created_at": "2026-08-31T22:30:51.501739+00:00",
+  "e4_lineage": "992368331b472291a18e1e66d94305bb7a70145aae84ad33bace03a5401a45da",
+  "final_splits_accessed": false,
   "kind": "E5",
   "metrics": {
-    "agent_invocation_rate": 0.2722222222222222,
-    "b4_all_agent_exact_diagnosis_rate": 0.49333333333333335,
-    "b4_mean_llm_calls": 2.0944444444444446,
-    "b4_mean_tokens": 38.032222222222224,
-    "critical_wrong_action_rate": 0.0,
-    "evaluation_incidents": 900,
-    "exact_diagnosis_rate": 0.9477777777777778,
-    "hybrid_llm_calls_per_incident": 0.5701543209876543,
-    "recovery_ratio_mean": 0.8959777777777777,
-    "scope": "all 900 non-final development incidents"
+    "B4_all_agent": {
+      "critical_wrong_action_rate": 0.0,
+      "exact_diagnosis_rate": 0.49333333333333335,
+      "recovery_ratio": 0.5297666666666667
+    },
+    "C5_hybrid": {
+      "agent_invocation_rate": 0.185,
+      "critical_wrong_action_rate": 0.0,
+      "exact_diagnosis_rate": 0.835,
+      "hard_slice_exact_rate": 0.7906976744186046,
+      "llm_calls_per_incident": 0.3874722222222222,
+      "recovery_ratio": 0.7981,
+      "tokens_per_incident": 7.035961111111111
+    },
+    "isolation_forest_ood_summary": {
+      "mean": 0.4667789710279006,
+      "std": 0.03397282093953245
+    },
+    "mahalanobis_ood_summary": {
+      "mean": 4.8508670999327,
+      "std": 1.2175714525361758
+    },
+    "policy_incidents": 600,
+    "router": {
+      "agent_invocation_rate": 0.185,
+      "c_min": 0.5,
+      "critical_wrong_action_rate": 0.0,
+      "exact_diagnosis_rate": 0.835,
+      "gamma": 0.5269656105727896,
+      "ood_quantile": 0.95,
+      "recovery_ratio": 0.7981,
+      "tau_ml": 0.55
+    }
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
-  "reason": "full development comparison is complete; router thresholds still require policy-only tuning with Isolation Forest OOD evidence",
+  "reason": "C5 routing and OOD thresholds are tuned only on policy data with Isolation Forest and Mahalanobis evidence.",
   "run_mode": "full",
-  "status": "ITERATE"
+  "status": "PASS"
 }

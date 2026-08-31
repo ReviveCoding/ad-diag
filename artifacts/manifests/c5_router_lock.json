@@ -1,0 +1,23 @@
+{
+  "e4_output_sha256": "992368331b472291a18e1e66d94305bb7a70145aae84ad33bace03a5401a45da",
+  "final_splits_accessed": false,
+  "grid_rows": 60,
+  "isolation_forest_fit_split": "train routine only",
+  "kind": "c5_router_lock",
+  "policy_incidents": 600,
+  "primary_ood": "IsolationForest",
+  "secondary_ablation": "Mahalanobis",
+  "selected": {
+    "agent_invocation_rate": 0.185,
+    "c_min": 0.5,
+    "critical_wrong_action_rate": 0.0,
+    "exact_diagnosis_rate": 0.835,
+    "gamma": 0.5269656105727896,
+    "ood_quantile": 0.95,
+    "recovery_ratio": 0.7981,
+    "tau_ml": 0.55
+  },
+  "source_split": "policy",
+  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "status": "PASS"
+}

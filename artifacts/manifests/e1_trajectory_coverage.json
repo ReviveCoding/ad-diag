@@ -1,0 +1,116 @@
+{
+  "created_at": "2026-08-31T22:03:54.286955+00:00",
+  "cuda": {
+    "cuda": "12.8",
+    "device_type": "cuda",
+    "gpu_device_id": 0,
+    "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "torch": "2.7.1+cu128"
+  },
+  "eligible": [],
+  "events": 50,
+  "fallback_rule": "lowest false-alarm rate among nonzero-recall detectors, then recall and compute",
+  "final_splits_accessed": false,
+  "forecast_features": [
+    "lag_1",
+    "lag_4",
+    "lag_96",
+    "lag_672",
+    "rolling_4",
+    "rolling_16",
+    "rolling_96",
+    "hour",
+    "day_of_week",
+    "campaign_archetype",
+    "historical_volume",
+    "historical_ctr",
+    "historical_cvr",
+    "budget_ratio"
+  ],
+  "interval_minutes": 15,
+  "kind": "e1_trajectory_coverage",
+  "known_onset": true,
+  "lightgbm": {
+    "device_type": "cuda",
+    "gpu_device_id": 0,
+    "model_hashes": {
+      "0.1": "bbf8c466c02f5b7ec21b524f97606bac260142c3674ec4a72ca44056bb9ac4e8",
+      "0.5": "7821c212c31773f659c24b00e475045b541af671e731c3cbc32de0bd20318663",
+      "0.9": "3a947e4b21053c56b9e17aad26b65732212e859ba01fe68ea6db34cd86cbe51e"
+    },
+    "version": "4.7.0"
+  },
+  "metrics": {
+    "D0": {
+      "event_recall": 1.0,
+      "events": 50,
+      "false_alarms_per_campaign_day": 44.13082306093169,
+      "mean_detection_delay_intervals": 0.1,
+      "median_detection_delay_intervals": 0.0,
+      "onset_absolute_error_intervals": 0.1,
+      "p95_detector_latency_ms": 0.040741549999999994,
+      "severity_rank_correlation": -0.21227823054343398
+    },
+    "D1": {
+      "event_recall": 0.0,
+      "events": 50,
+      "false_alarms_per_campaign_day": 0.0,
+      "mean_detection_delay_intervals": null,
+      "median_detection_delay_intervals": null,
+      "onset_absolute_error_intervals": null,
+      "p95_detector_latency_ms": 0.013272449999999996,
+      "severity_rank_correlation": -0.21227823054343398
+    },
+    "D2": {
+      "event_recall": 0.34,
+      "events": 50,
+      "false_alarms_per_campaign_day": 2.8361783737885395,
+      "mean_detection_delay_intervals": 22.470588235294116,
+      "median_detection_delay_intervals": 27.0,
+      "onset_absolute_error_intervals": 22.470588235294116,
+      "p95_detector_latency_ms": 0.0035280999999999993,
+      "severity_rank_correlation": -0.21227823054343398
+    },
+    "D3": {
+      "event_recall": 1.0,
+      "events": 50,
+      "false_alarms_per_campaign_day": 3.57825081252013,
+      "mean_detection_delay_intervals": 10.98,
+      "median_detection_delay_intervals": 10.5,
+      "onset_absolute_error_intervals": 10.98,
+      "p95_detector_latency_ms": 0.7217867499999999,
+      "severity_rank_correlation": -0.21227823054343398
+    },
+    "D4": {
+      "event_recall": 0.02,
+      "events": 50,
+      "false_alarms_per_campaign_day": 0.005621760899481743,
+      "mean_detection_delay_intervals": 13.0,
+      "median_detection_delay_intervals": 13.0,
+      "onset_absolute_error_intervals": 13.0,
+      "p95_detector_latency_ms": 0.4051044,
+      "severity_rank_correlation": -0.21227823054343398
+    },
+    "D5": {
+      "event_recall": 1.0,
+      "events": 50,
+      "false_alarms_per_campaign_day": 85.36081749773079,
+      "mean_detection_delay_intervals": 0.0,
+      "median_detection_delay_intervals": 0.0,
+      "onset_absolute_error_intervals": 0.0,
+      "p95_detector_latency_ms": 109.41817294999998,
+      "severity_rank_correlation": -0.21227823054343398
+    }
+  },
+  "numeric_tolerance": 1e-12,
+  "partial": false,
+  "raw_campaign_id_feature": false,
+  "repeated_prediction_max_abs_difference": 0.0,
+  "selected": "D4",
+  "selection_contract": "constraints, then median onset error, mean delay, p95 compute",
+  "status": "COMPLETE",
+  "successful_completion": true,
+  "trajectory_sha256": "468a7eff3e6685a9e4763decb55a8293f30da7a0f3cb406e4561c0584ca79c26",
+  "twin_sha256": "9b48fa8c3e88d553a053ed5a7d2743d01c63df34e58b9563b8180325d9edfc63",
+  "version": "trajectory-e1-v2"
+}

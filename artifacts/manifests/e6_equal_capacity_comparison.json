@@ -1,0 +1,17 @@
+{
+  "B2_critical_wrong_action_rate": 0.0,
+  "B2_recovery_ratio": 0.9108,
+  "C5_critical_wrong_action_rate": 0.0,
+  "C5_exact_diagnosis_rate_after_review": 0.85,
+  "C5_minus_B2_recovery": {
+    "iterations": 2000,
+    "lower_95": -0.12496666666666667,
+    "mean": -0.10196666666666668,
+    "upper_95": -0.08048083333333345
+  },
+  "C5_recovery_ratio": 0.8088333333333334,
+  "human_review_count_each": 120,
+  "human_review_rate_each": 0.2,
+  "incidents": 600,
+  "same_reviewer_random_stream": true
+}

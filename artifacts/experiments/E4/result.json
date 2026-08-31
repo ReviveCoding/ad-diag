@@ -1,8 +1,24 @@
 {
-  "created_at": "2026-08-31T20:24:45.908592+00:00",
+  "acceptance": {
+    "required_tool_metrics": true,
+    "tool_parity": true,
+    "true_tools_executed": true,
+    "verified_900_output_reused": true
+  },
+  "contract_coverage": "COMPLETE",
+  "contract_version": "e0-e9-contract-v2",
+  "coverage_artifacts": [
+    "artifacts/manifests/e4_run.json",
+    "artifacts/manifests/e4_tool_parity.json",
+    "artifacts/experiments/E4/tool_traces.parquet"
+  ],
+  "created_at": "2026-08-31T22:30:49.625304+00:00",
+  "final_splits_accessed": false,
+  "generation_lineage": "992368331b472291a18e1e66d94305bb7a70145aae84ad33bace03a5401a45da",
   "kind": "E4",
   "metrics": {
     "B3": {
+      "actual_structured_tool_calls": 3600,
       "compound_f1_micro": 0.8664987405541562,
       "evidence_precision": 0.5611111111111111,
       "exact_diagnosis_rate": 0.5477777777777778,
@@ -12,9 +28,13 @@
       "ood_f1_micro": 0.6935483870967742,
       "p50_latency_ms": 28829.547418999937,
       "p95_latency_ms": 130092.15042799996,
+      "redundant_tool_call_rate": 0.8263888888888888,
+      "relevant_tool_call_rate": 0.1736111111111111,
+      "tool_calls_per_incident": 4.0,
       "unsupported_evidence_rate": 0.4388888888888889
     },
     "B4": {
+      "actual_structured_tool_calls": 3600,
       "compound_f1_micro": 0.7124463519313304,
       "evidence_precision": 0.6411111111111111,
       "exact_diagnosis_rate": 0.49333333333333335,
@@ -24,6 +44,9 @@
       "ood_f1_micro": 0.8044280442804428,
       "p50_latency_ms": 20978.032306499954,
       "p95_latency_ms": 43456.426298999984,
+      "redundant_tool_call_rate": 0.8263888888888888,
+      "relevant_tool_call_rate": 0.1736111111111111,
+      "tool_calls_per_incident": 4.0,
       "unsupported_evidence_rate": 0.3588888888888889
     },
     "backend": "transformers_cuda_bf16",
@@ -39,8 +62,8 @@
     "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
-  "reason": "full development coverage is materialized, but deterministic tool calls are still proxy-counted and frozen RAG/tool evidence parity between B3 and B4 is not demonstrated",
+  "reason": "Verified E4 generations were reused; real deterministic tool execution and parity metrics are now complete.",
   "run_mode": "full",
   "scope": "all 900 non-final development incidents",
-  "status": "ITERATE"
+  "status": "PASS"
 }

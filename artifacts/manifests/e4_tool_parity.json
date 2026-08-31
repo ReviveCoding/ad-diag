@@ -1,0 +1,19 @@
+{
+  "b3_b4_equal_plan": true,
+  "e4_output_sha256": "992368331b472291a18e1e66d94305bb7a70145aae84ad33bace03a5401a45da",
+  "final_splits_accessed": false,
+  "kind": "e4_tool_parity",
+  "plan": [
+    "get_budget_state",
+    "get_bid_market_gap",
+    "get_eligible_requests",
+    "get_deal_match_rate"
+  ],
+  "proxy_counts_replaced": true,
+  "same_incident_evidence": true,
+  "same_knowledge_corpus": true,
+  "same_tool_budget": true,
+  "status": "COMPLETE",
+  "tool_registry_sha256": "67b6b1c5dcd0074b7042bc328df5e27d1cb089078f24b15da26b72dc2fbb0204",
+  "trace_sha256": "4cbc2e6c7adb8fd023122676d672a6b595a8682cd3c7bd9c927514e66a038aa3"
+}

@@ -1,8 +1,53 @@
 {
-  "created_at": "2026-08-31T20:41:25.678460+00:00",
+  "acceptance": {
+    "disjoint_generation_reused": true,
+    "equal_capacity_comparison": true,
+    "feature_ablations_complete": true,
+    "same_reviewer_stream": true,
+    "shuffle_baseline_degrades": true,
+    "strict_allowlist": true
+  },
+  "contract_coverage": "COMPLETE",
+  "contract_version": "e0-e9-contract-v2",
+  "coverage_artifacts": [
+    "artifacts/manifests/e6_leakage_audit.json",
+    "artifacts/manifests/e6_equal_capacity_comparison.json",
+    "artifacts/manifests/reliability_dataset.json"
+  ],
+  "created_at": "2026-08-31T22:30:52.897446+00:00",
+  "final_splits_accessed": false,
   "kind": "E6",
   "metrics": {
     "calibration_brier": 0.0006499869834800301,
+    "calibration_brier_recomputed": 0.0006499869834800301,
+    "equal_capacity_B2_vs_C5": {
+      "B2_critical_wrong_action_rate": 0.0,
+      "B2_recovery_ratio": 0.9108,
+      "C5_critical_wrong_action_rate": 0.0,
+      "C5_exact_diagnosis_rate_after_review": 0.85,
+      "C5_minus_B2_recovery": {
+        "iterations": 2000,
+        "lower_95": -0.12496666666666667,
+        "mean": -0.10196666666666668,
+        "upper_95": -0.08048083333333345
+      },
+      "C5_recovery_ratio": 0.8088333333333334,
+      "human_review_count_each": 120,
+      "human_review_rate_each": 0.2,
+      "incidents": 600,
+      "same_reviewer_random_stream": true
+    },
+    "label_shuffle_brier": 0.2236459516432212,
+    "leave_one_feature_out_brier": {
+      "evidence_completeness": 0.0006497278820807778,
+      "max_signal": 0.0006487701720316875,
+      "prediction_count": 0.0006664043700603453,
+      "resource_exhausted": 0.0006499869834800353,
+      "specialist_disagreement": 0.0006664043700603453,
+      "specialists_supporting": 0.0006664043700603453,
+      "tokens_fraction": 0.0006499936347353119,
+      "tool_coverage": 0.0006494531393602806
+    },
     "meta_calibration_rows": 600,
     "meta_train_rows": 600,
     "operating_curves": [
@@ -45,72 +90,7 @@
     "policy_rows": 600
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
-  "provenance": {
-    "campaign_overlap": 0,
-    "created_at": "2026-08-31T20:41:25.658285+00:00",
-    "feature_names": [
-      "max_signal",
-      "evidence_completeness",
-      "prediction_count",
-      "specialists_supporting",
-      "specialist_disagreement",
-      "tokens_fraction",
-      "tool_coverage",
-      "resource_exhausted"
-    ],
-    "final_splits_accessed": false,
-    "kind": "reliability_dataset",
-    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
-    "model_sha256": "4c548579851afbdcb3f987cf475ab5b099c480a8e97760948a8857dc499d9361",
-    "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
-    "run_mode": "full",
-    "source_artifacts": {
-      "meta_calibration": {
-        "identity": {
-          "evaluator_schema_version": "e4-evaluator-v2",
-          "incident_ids_sha256": "96cae91eb50378d27a585a70f3c83550b76b1e961daace8478cc261d28afc492",
-          "model_id": "Qwen/Qwen3-4B",
-          "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
-          "prompt_schema_version": "e4-prompt-v3",
-          "source_split": "calibration",
-          "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
-        },
-        "output_sha256": "5d6676a4f993bf7940f82482511607fc2b83250e342d0d39090cbcc4fdbd723b"
-      },
-      "meta_train": {
-        "identity": {
-          "evaluator_schema_version": "e4-evaluator-v2",
-          "incident_ids_sha256": "ae6a0c4d879512ebaa6c490f7349390dec09552bee54b0a3793946be9271e635",
-          "model_id": "Qwen/Qwen3-4B",
-          "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
-          "prompt_schema_version": "e4-prompt-v3",
-          "source_split": "train",
-          "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
-        },
-        "output_sha256": "e640de531cb23f57b2e073c5a8d0824ff135b58722a710e17b2ef83b3256a9a3"
-      },
-      "policy": {
-        "identity": {
-          "evaluator_schema_version": "e4-evaluator-v2",
-          "incident_ids_sha256": "753174d8e1a0964a21fec1d4d1464919ec24c1132f33c581998e6c8f271f1acd",
-          "model_id": "Qwen/Qwen3-4B",
-          "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
-          "prompt_schema_version": "e4-prompt-v3",
-          "source_split": "policy",
-          "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
-        },
-        "output_sha256": "4191566607663a6d1bb3b99116a0282602898dc05097523690d276535a29df8f"
-      }
-    },
-    "source_splits": {
-      "meta_calibration": 600,
-      "meta_train": 600,
-      "policy": 600
-    },
-    "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
-    "status": "PASS"
-  },
-  "reason": "forced and selective curves are implemented; downstream B2/C5 equal-capacity comparison still requires refreshed E5 policy evidence",
+  "reason": "The low Brier score is audited with a strict pre-decision allowlist, shuffle control, ablations, and equal-capacity B2/C5 evaluation.",
   "run_mode": "full",
-  "status": "ITERATE"
+  "status": "PASS"
 }

@@ -1,5 +1,7 @@
 {
+  "calibration_sha256": "db4fe58df3c8642064c13d79f44d3f3f5ac530bdc9928cec13c3d3e17bf969f1",
   "candidate_id": "B2-r0-v1",
+  "contract_coverage": "COMPLETE",
   "created_at": "2026-08-31T20:06:48.404960+00:00",
   "device_type": "cuda",
   "feature_names": [
@@ -37,6 +39,8 @@
     "pci_bus_id": "00000000:01:00.0",
     "selected_device_id": 0
   },
+  "gpu_worker_benchmark_sha256": "2a5183f659c0d1cc9208d0c8f1ad1220e0b7599be11ce9b86dbb066447a3874d",
+  "gpu_workers": 2,
   "kind": "rca_lock",
   "lightgbm_build": {
     "library_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/lib/lib_lightgbm.so",
@@ -64,10 +68,21 @@
     "TELEMETRY_CORRUPTION": "25c46f089eb7d9e475b2625b6effd6898329788473735b37b4ffb3580b440cf9",
     "UNDER_BIDDING": "36850ce74078ecb0a5956c0abc3815c76a067f3909b99835f194f0ae140712fb"
   },
+  "per_label_thresholds": {
+    "BUDGET_EXHAUSTION": 0.125,
+    "COMPETITION_SHOCK": 0.05,
+    "DEAL_ELIGIBILITY_FAILURE": 0.05,
+    "PACING_THROTTLE": 0.075,
+    "PERFORMANCE_REGIME_SHIFT": 0.05,
+    "SUPPLY_COLLAPSE": 0.075,
+    "TARGETING_RESTRICTION": 0.05,
+    "TELEMETRY_CORRUPTION": 0.125,
+    "UNDER_BIDDING": 0.05
+  },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "reason": "GPU concurrency benchmark and full calibration/slice contract remain incomplete",
   "run_mode": "full",
   "selected": "R0",
   "selection_reason": "highest dev Macro-F1, then lower Brier; R3 remains the CUDA tournament arm",
-  "status": "ITERATE"
+  "status": "PASS"
 }

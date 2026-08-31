@@ -1,0 +1,46 @@
+{
+  "device_type": "cuda",
+  "frozen_workers": 2,
+  "gpu_device_id": 0,
+  "gpu_identity": {
+    "cuda_visible_devices": null,
+    "driver_version": "610.62",
+    "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "pci_bus_id": "00000000:01:00.0",
+    "selected_device_id": 0
+  },
+  "kind": "gpu_worker_benchmark",
+  "lightgbm_build": {
+    "library_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/lib/lib_lightgbm.so",
+    "library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9",
+    "linux_build": true,
+    "module_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/__init__.py",
+    "version": "4.7.0"
+  },
+  "runs": [
+    {
+      "elapsed_seconds": 1.9840341789999911,
+      "model_hashes": [
+        "59636e8e3ab4ab660c28b8512b303a20bf5b707d44b49883168f0a4aece94278",
+        "3045c949dda36604568dab5f098b61a839b56c03f8e0ae101cff904212bc7446"
+      ],
+      "peak_memory_mib": 310.0,
+      "peak_utilization_percent": 23.0,
+      "stable": true,
+      "workers": 1
+    },
+    {
+      "elapsed_seconds": 1.0849213159999636,
+      "model_hashes": [
+        "70d12f0162bf9c1ed6dae0d2f1ddddc97d996986d77e65bd112a0cb43b06bf43",
+        "52206d2d6295633870ee4339295f07cf746791ea678f998ac846eeb79775b3f4"
+      ],
+      "peak_memory_mib": 318.0,
+      "peak_utilization_percent": 22.0,
+      "stable": true,
+      "workers": 2
+    }
+  ],
+  "selection": "fastest stable setting below 15000 MiB",
+  "status": "COMPLETE"
+}

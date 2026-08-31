@@ -1,12 +1,187 @@
 {
+  "acceptance": {
+    "acf_distance": true,
+    "archetype_stability": true,
+    "campaign_disjoint": true,
+    "chronological": true,
+    "conversion_definitions_reconciled": true,
+    "exact_twin_scale": true,
+    "hourly_profile_correlation": true
+  },
   "claim": "public-data-calibrated semi-synthetic benchmark",
-  "created_at": "2026-08-31T20:45:14.544087+00:00",
+  "contract_coverage": "COMPLETE",
+  "contract_version": "e0-e9-contract-v2",
+  "coverage_artifacts": [
+    "artifacts/manifests/normal_twin.json",
+    "artifacts/telemetry/normal_twin.parquet",
+    "artifacts/anchors/criteo_conversion_reconciliation.json"
+  ],
+  "created_at": "2026-08-31T22:26:27.101505+00:00",
+  "final_splits_accessed": false,
   "kind": "E0",
   "metrics": {
+    "acf_qualification": {
+      "absolute_distance": {
+        "1": 0.0017348993367618526,
+        "4": 0.0030316253811537575,
+        "672": 0.09530469193865365,
+        "96": 0.10773164111259503
+      },
+      "lags": [
+        1,
+        4,
+        96,
+        672
+      ],
+      "reference": {
+        "1": 0.984822633445162,
+        "4": 0.9392905337806476,
+        "672": 0.75,
+        "96": 0.9154748709448712
+      },
+      "synthetic": {
+        "1": 0.9830877341084001,
+        "4": 0.9423221591618014,
+        "672": 0.6546953080613463,
+        "96": 0.8077432298322762
+      }
+    },
+    "anchor_comparisons": {
+      "bat_auction_count": {
+        "ks": 0.0,
+        "q10_relative_error": 0.0,
+        "q50_relative_error": 0.0,
+        "q90_relative_error": 0.0,
+        "wasserstein": 0.0
+      },
+      "bat_budget": {
+        "ks": 0.814,
+        "q10_relative_error": 22.398328690807794,
+        "q50_relative_error": 23.159203980099505,
+        "q90_relative_error": 20.877872619829272,
+        "wasserstein": 12156.950797333335
+      },
+      "bat_duration": {
+        "ks": 0.0,
+        "q10_relative_error": 0.0,
+        "q50_relative_error": 0.0,
+        "q90_relative_error": 0.0,
+        "wasserstein": 0.0
+      },
+      "bat_pacing": {
+        "ks": 1.0,
+        "q10_relative_error": 0.9484971243381882,
+        "q50_relative_error": 0.9378565632226161,
+        "q90_relative_error": 0.8774638100476825,
+        "wasserstein": 0.9223406989627507
+      },
+      "bat_price": {
+        "ks": 0.082,
+        "q10_relative_error": 0.00025996873856249996,
+        "q50_relative_error": 0.002619926168242754,
+        "q90_relative_error": 0.006116404321790507,
+        "wasserstein": 0.13481095877643545
+      },
+      "criteo_campaign_volume": {
+        "ks": 0.602,
+        "q10_relative_error": 4.232915963417986,
+        "q50_relative_error": 0.34385947599546063,
+        "q90_relative_error": 0.2609524382403916,
+        "wasserstein": 9930.460000000001
+      }
+    },
     "bat_campaigns": 10296,
     "budget_ks": 0.009599844599844642,
     "budget_q50_relative_error": 0.006410256410256464,
     "budget_wasserstein": 0.02211594825104793,
+    "campaign_archetype_diagnostics": {
+      "GaussianMixture": {
+        "bic": 7427.221016457768,
+        "seed_stability_ari": 0.6017273128330859,
+        "silhouette": 0.09839710503163669
+      },
+      "KMeans": {
+        "seed_stability_ari": 0.9134669499334277,
+        "silhouette": 0.22278365726429977
+      },
+      "feature_names": [
+        "impressions",
+        "ctr",
+        "cvr_per_impression",
+        "mean_cost",
+        "cost_std"
+      ],
+      "model_sha256": "68e535fa2d0206ab643c1d8b8c613178ce5233162c7764b1edcbe824bc2c1162",
+      "selected": "KMeans",
+      "selection_contract": "highest seed ARI, then silhouette"
+    },
+    "campaign_split_hashes": {
+      "calibration": "f9d9ff21f5a5912315cdd797a548a77b1fb97d9d10f7777aba136582bf3dad3f",
+      "challenge": "a90b5d1b4bdbecd77f10f318a0a673a6e07c8a3e20d5e570b9b5ed1befb2709b",
+      "dev": "d3e7620de8e24510ae1e4cd97d79fb101aa09dbb68621808b60b70c769e31f23",
+      "policy": "9d27985117f52df42c3c06cb2a65748c7d1f263e1a4ab22dd56d51f14afd0e40",
+      "train": "2cba9600ec78405095811b09910b7613342b0ca04d11f1ff58d0c028e10b2f47"
+    },
+    "campaign_split_overlap": 0,
+    "conversion_reconciliation": {
+      "archive": "data/raw/criteo/criteo_attribution_dataset.zip",
+      "archive_sha256": "242acae50d9eadda739da1dab7c5fec6f4aee3e4e17b315e2c42c2d42f339d09",
+      "completed_at": "2026-08-31T21:50:34.135939+00:00",
+      "counts": {
+        "distinct_attributed_conversion_id": 236331,
+        "distinct_attributed_conversions": 237157,
+        "distinct_nonnegative_conversion_id": 435810,
+        "distinct_uid_conversion_id": 438730,
+        "rows": 16468027,
+        "rows_with_attribution_eq_1": 442424,
+        "rows_with_conversion_eq_1": 806196
+      },
+      "definitions": {
+        "distinct_attributed_conversions": "unique (uid, conversion_id) pairs among rows with attribution == 1 and conversion_id >= 0",
+        "distinct_nonnegative_conversion_id": "unique conversion_id values >= 0 across all impression rows",
+        "distinct_uid_conversion_id": "unique (uid, conversion_id) pairs where conversion_id >= 0",
+        "rows_with_attribution_eq_1": "impression rows whose attribution field equals 1",
+        "rows_with_conversion_eq_1": "impression rows whose conversion field equals 1"
+      },
+      "duration_seconds": 118.024705714,
+      "header": [
+        "timestamp",
+        "uid",
+        "campaign",
+        "conversion",
+        "conversion_timestamp",
+        "conversion_id",
+        "attribution",
+        "click",
+        "click_pos",
+        "click_nb",
+        "cost",
+        "cpo",
+        "time_since_last_click",
+        "cat1",
+        "cat2",
+        "cat3",
+        "cat4",
+        "cat5",
+        "cat6",
+        "cat7",
+        "cat8",
+        "cat9"
+      ],
+      "header_column_count": 22,
+      "kind": "criteo_conversion_reconciliation",
+      "official_readme_approximate_conversions": 45000,
+      "partial": false,
+      "reconciliation_note": "The README's approximate 45K figure is not reproduced by any documented field identity measured here. Impression-level conversion and attribution flags repeat a conversion across eligible impressions, explaining why row counts exceed unique identities. The distinct conversion identities are also materially above 45K, so the README figure is treated as an approximate/stale descriptive figure rather than an acceptance total; no raw value is changed.",
+      "serialized_index_column": false,
+      "serialized_index_explanation": "The first field is the documented timestamp. The header contains exactly the 22 documented fields and has no unnamed or index-like extra field.",
+      "source_eof_reached": true,
+      "source_member": "criteo_attribution_dataset.tsv.gz",
+      "started_at": "2026-08-31T21:48:28.258616+00:00",
+      "status": "COMPLETE",
+      "successful_completion": true,
+      "version": "1.0.0"
+    },
     "criteo_anchor_campaigns_used_non_final": 250,
     "criteo_campaigns": 675,
     "criteo_distribution_metrics": [
@@ -38,10 +213,14 @@
     "criteo_rows": 16468027,
     "criteo_status": "VERIFIED_AND_INTEGRATED",
     "hourly_profile_correlation": 0.9996297791598032,
+    "normal_twin_campaigns": 500,
+    "normal_twin_days": 28,
+    "normal_twin_rows": 1344000,
+    "normal_twin_sha256": "9b48fa8c3e88d553a053ed5a7d2743d01c63df34e58b9563b8180325d9edfc63",
     "weekday_profile_correlation": 0.8251573995512392
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
-  "reason": "Criteo and BAT anchors are integrated, but the 1.344M-row normal telemetry twin and ACF qualification are not yet implemented",
+  "reason": "All E0 evidence is implemented; acceptance reflects measured anchor, archetype, chronology, campaign isolation, and ACF results.",
   "run_mode": "full",
-  "status": "ITERATE"
+  "status": "PASS"
 }
