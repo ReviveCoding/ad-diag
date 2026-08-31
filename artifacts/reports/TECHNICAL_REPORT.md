@@ -2,6 +2,8 @@
 
 Scope: offline, Criteo-and-BAT-calibrated semi-synthetic advertising benchmark. The verified Criteo archive and BAT revision are recorded in the data lock.
 
+Safe baseline checkpoint: `2349639fa67e25f3b8710fabd53c11cbb715223c`.
+
 | Experiment | Status |
 |---|---|
 | E0 | ITERATE |
