@@ -1,0 +1,27 @@
+{
+  "anchor_sha256": {
+    "criteo_campaign_anchors.parquet": "33014d871cd13cf0cd81973a4041f6e8050d4b13f8969e2c5373e081e9fcbd9b",
+    "criteo_intraday_anchors.parquet": "ed3e2c75ed09e90aec2db9ba3d17475c44cee376ee5169292a0cfd776a244e6b",
+    "criteo_weekday_anchors.parquet": "f4c022d6edda891b77fab82b11cedc2442df08fa61f98f76151d2efc0e480c09"
+  },
+  "archive_sha256": "242acae50d9eadda739da1dab7c5fec6f4aee3e4e17b315e2c42c2d42f339d09",
+  "completed_at_utc": "2026-08-31T19:15:42.346022Z",
+  "config_sha256": "de6c88835f7afdf58e9d910659ca6f99f7d054a6ae975527815858bd873deec9",
+  "duration_seconds": 107.187846914,
+  "host": "JwB",
+  "pandas": "2.3.3",
+  "partial": false,
+  "pid": 384,
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "profile_sha256": "6be7be5b95f2d70edf36257b8b7297a49dc1e65cbdfdb3603dc9a719b6abb701",
+  "profiler_code_sha256": "c6ffa3cb4c5fed5b700c1e957e0a89c8d28bed712593afb1ccbe9e968ccd048d",
+  "profiler_version": "2.0.0",
+  "python": "3.10.12",
+  "run_id": "criteo-20260831T191352Z-384",
+  "source_archive": "/mnt/c/Users/bjw-0/Downloads/ad-diag/data/raw/criteo/criteo_attribution_dataset.zip",
+  "source_eof_reached": true,
+  "source_member": "criteo_attribution_dataset.tsv.gz",
+  "started_at_utc": "2026-08-31T19:13:52.185282Z",
+  "status": "COMPLETE",
+  "successful_completion": true
+}

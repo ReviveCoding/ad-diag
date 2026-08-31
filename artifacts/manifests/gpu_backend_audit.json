@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "E0-E9 only",
+  "required_device": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "required_lightgbm_backend": "cuda",
+  "required_gpu_device_id": 0,
+  "historical_evidence": {
+    "path": "artifacts/history/pre_device0_hardlock_20260831",
+    "classification": "INVALID_FOR_CUDA_ACCEPTANCE",
+    "reason": "model dumps record device_type=cuda but gpu_device_id=-1, and experiment artifacts do not prove the physical NVIDIA device identity",
+    "opencl_or_intel_found": false,
+    "cpu_fallback_found_for_cuda_required_models": false
+  },
+  "source_audit": {
+    "device_type_gpu_found": false,
+    "opencl_configuration_found": false,
+    "intel_device_configuration_found": false,
+    "device_type_cuda_found": true
+  },
+  "remediation": "COMPLETE",
+  "verified_evidence": {
+    "backend_lock": "artifacts/manifests/lightgbm_backend_lock.json",
+    "detector_lock": "artifacts/manifests/detector_lock.json",
+    "rca_lock": "artifacts/manifests/rca_lock.json",
+    "device_type": "cuda",
+    "gpu_device_id": 0,
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "lightgbm_library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9"
+  }
+}

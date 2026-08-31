@@ -1,0 +1,3 @@
+promotion_support: 5
+promotion_precision: 0.80
+degrade_precision: 0.60

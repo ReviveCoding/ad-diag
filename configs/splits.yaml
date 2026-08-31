@@ -1,0 +1,14 @@
+roles:
+  train: 2400
+  dev: 900
+  calibration: 600
+  policy: 600
+  final_iid: 750
+  final_ood: 750
+campaign_counts:
+  train: 180
+  dev: 70
+  calibration: 50
+  policy: 50
+  final_iid: 75
+  final_ood: 75

@@ -1,0 +1,19 @@
+datasets:
+  criteo:
+    required: true
+    source: https://ailab.criteo.com/criteo-attribution-modeling-bidding-dataset/
+    expected_file: criteo_attribution_dataset.tsv.gz
+    profile: core
+  bat:
+    required: true
+    source: https://huggingface.co/datasets/AvitoTech/BAT
+    configs: [fpa_campaigns, fpa_stats]
+    profile: core
+  rcaeval:
+    required: true
+    source: https://huggingface.co/datasets/phamquiluan/RCAEval
+    subsets: [cases.parquet, RE2-OB, RE2-TT]
+    profile: full
+  ipinyou:
+    required: false
+    manual_ingest: true

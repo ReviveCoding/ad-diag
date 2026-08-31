@@ -1,0 +1,4 @@
+r3:
+  backend: cuda
+  max_bin: 63
+  seed: 20260831

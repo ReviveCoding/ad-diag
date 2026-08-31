@@ -1,0 +1,42 @@
+{
+  "backend": "cuda",
+  "created_at": "2026-08-31T20:04:22.545760+00:00",
+  "cuda_home": "/usr/local/cuda-12.8",
+  "elapsed_seconds": 0.6412673619999794,
+  "gpu_identity": {
+    "cuda_visible_devices": null,
+    "driver_version": "610.62",
+    "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "pci_bus_id": "00000000:01:00.0",
+    "selected_device_id": 0
+  },
+  "kind": "lightgbm_backend_lock",
+  "lightgbm_build": {
+    "library_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/lib/lib_lightgbm.so",
+    "library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9",
+    "linux_build": true,
+    "module_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/__init__.py",
+    "version": "4.7.0"
+  },
+  "lightgbm_version": "4.7.0",
+  "parameters": {
+    "bagging_seed": 20260831,
+    "device_type": "cuda",
+    "feature_fraction_seed": 20260831,
+    "gpu_device_id": 0,
+    "learning_rate": 0.06,
+    "max_bin": 63,
+    "num_leaves": 31,
+    "num_threads": 4,
+    "objective": "binary",
+    "seed": 20260831,
+    "verbosity": -1
+  },
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "run_mode": "full",
+  "sklearn_api_mean_prediction": 0.4935268403624916,
+  "status": "PASS",
+  "telemetry_after": "15, 308",
+  "telemetry_before": "0, 0",
+  "train_api_mean_prediction": 0.49347447443749304
+}

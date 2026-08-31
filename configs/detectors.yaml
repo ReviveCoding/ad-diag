@@ -1,0 +1,3 @@
+selection:
+  recall_min: 0.90
+  false_alarms_max: 0.25

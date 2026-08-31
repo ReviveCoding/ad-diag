@@ -1,0 +1,116 @@
+{
+  "created_at": "2026-08-31T20:41:25.678460+00:00",
+  "kind": "E6",
+  "metrics": {
+    "calibration_brier": 0.0006499869834800301,
+    "meta_calibration_rows": 600,
+    "meta_train_rows": 600,
+    "operating_curves": [
+      {
+        "coverage": 1.0,
+        "critical_wrong_action_rate": 0.0,
+        "human_review_rate": 0.0,
+        "recovery_ratio": 0.5297666666666667,
+        "selective_risk": 0.5066666666666666
+      },
+      {
+        "coverage": 0.95,
+        "critical_wrong_action_rate": 0.0,
+        "human_review_rate": 0.05,
+        "recovery_ratio": 0.5742333333333334,
+        "selective_risk": 0.48070175438596496
+      },
+      {
+        "coverage": 0.9,
+        "critical_wrong_action_rate": 0.0,
+        "human_review_rate": 0.1,
+        "recovery_ratio": 0.6202333333333333,
+        "selective_risk": 0.45185185185185184
+      },
+      {
+        "coverage": 0.8,
+        "critical_wrong_action_rate": 0.0,
+        "human_review_rate": 0.2,
+        "recovery_ratio": 0.7076333333333334,
+        "selective_risk": 0.3833333333333333
+      },
+      {
+        "coverage": 0.7,
+        "critical_wrong_action_rate": 0.0,
+        "human_review_rate": 0.3,
+        "recovery_ratio": 0.7950333333333333,
+        "selective_risk": 0.2952380952380952
+      }
+    ],
+    "policy_rows": 600
+  },
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "provenance": {
+    "campaign_overlap": 0,
+    "created_at": "2026-08-31T20:41:25.658285+00:00",
+    "feature_names": [
+      "max_signal",
+      "evidence_completeness",
+      "prediction_count",
+      "specialists_supporting",
+      "specialist_disagreement",
+      "tokens_fraction",
+      "tool_coverage",
+      "resource_exhausted"
+    ],
+    "final_splits_accessed": false,
+    "kind": "reliability_dataset",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_sha256": "4c548579851afbdcb3f987cf475ab5b099c480a8e97760948a8857dc499d9361",
+    "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "run_mode": "full",
+    "source_artifacts": {
+      "meta_calibration": {
+        "identity": {
+          "evaluator_schema_version": "e4-evaluator-v2",
+          "incident_ids_sha256": "96cae91eb50378d27a585a70f3c83550b76b1e961daace8478cc261d28afc492",
+          "model_id": "Qwen/Qwen3-4B",
+          "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+          "prompt_schema_version": "e4-prompt-v3",
+          "source_split": "calibration",
+          "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+        },
+        "output_sha256": "5d6676a4f993bf7940f82482511607fc2b83250e342d0d39090cbcc4fdbd723b"
+      },
+      "meta_train": {
+        "identity": {
+          "evaluator_schema_version": "e4-evaluator-v2",
+          "incident_ids_sha256": "ae6a0c4d879512ebaa6c490f7349390dec09552bee54b0a3793946be9271e635",
+          "model_id": "Qwen/Qwen3-4B",
+          "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+          "prompt_schema_version": "e4-prompt-v3",
+          "source_split": "train",
+          "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+        },
+        "output_sha256": "e640de531cb23f57b2e073c5a8d0824ff135b58722a710e17b2ef83b3256a9a3"
+      },
+      "policy": {
+        "identity": {
+          "evaluator_schema_version": "e4-evaluator-v2",
+          "incident_ids_sha256": "753174d8e1a0964a21fec1d4d1464919ec24c1132f33c581998e6c8f271f1acd",
+          "model_id": "Qwen/Qwen3-4B",
+          "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+          "prompt_schema_version": "e4-prompt-v3",
+          "source_split": "policy",
+          "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+        },
+        "output_sha256": "4191566607663a6d1bb3b99116a0282602898dc05097523690d276535a29df8f"
+      }
+    },
+    "source_splits": {
+      "meta_calibration": 600,
+      "meta_train": 600,
+      "policy": 600
+    },
+    "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+    "status": "PASS"
+  },
+  "reason": "forced and selective curves are implemented; downstream B2/C5 equal-capacity comparison still requires refreshed E5 policy evidence",
+  "run_mode": "full",
+  "status": "ITERATE"
+}

@@ -1,0 +1,104 @@
+{
+  "created_at": "2026-08-31T20:05:37.761219+00:00",
+  "device_type": "cuda",
+  "gpu_device_id": 0,
+  "gpu_identity": {
+    "cuda_visible_devices": null,
+    "driver_version": "610.62",
+    "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "pci_bus_id": "00000000:01:00.0",
+    "selected_device_id": 0
+  },
+  "kind": "detector_lock",
+  "lightgbm_build": {
+    "library_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/lib/lib_lightgbm.so",
+    "library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9",
+    "linux_build": true,
+    "module_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/__init__.py",
+    "version": "4.7.0"
+  },
+  "metrics": {
+    "candidates": {
+      "D0": {
+        "event_recall": 0.6,
+        "false_alarms_per_campaign_day": 0.0,
+        "mean_detection_delay_intervals": null,
+        "median_detection_delay_intervals": null,
+        "onset_absolute_error_intervals": null,
+        "severity_rank_correlation": null
+      },
+      "D1": {
+        "event_recall": 0.9055555555555556,
+        "false_alarms_per_campaign_day": 0.0,
+        "mean_detection_delay_intervals": null,
+        "median_detection_delay_intervals": null,
+        "onset_absolute_error_intervals": null,
+        "severity_rank_correlation": null
+      },
+      "D2": {
+        "event_recall": 0.24888888888888888,
+        "false_alarms_per_campaign_day": 0.08010204081632653,
+        "mean_detection_delay_intervals": null,
+        "median_detection_delay_intervals": null,
+        "onset_absolute_error_intervals": null,
+        "severity_rank_correlation": null
+      },
+      "D3": {
+        "event_recall": 0.17222222222222222,
+        "false_alarms_per_campaign_day": 0.005612244897959183,
+        "mean_detection_delay_intervals": null,
+        "median_detection_delay_intervals": null,
+        "onset_absolute_error_intervals": null,
+        "severity_rank_correlation": null
+      },
+      "D4": {
+        "event_recall": 0.0011111111111111111,
+        "false_alarms_per_campaign_day": 0.0,
+        "mean_detection_delay_intervals": null,
+        "median_detection_delay_intervals": null,
+        "onset_absolute_error_intervals": null,
+        "severity_rank_correlation": null
+      },
+      "D5": {
+        "event_recall": 0.0,
+        "false_alarms_per_campaign_day": 0.0020408163265306124,
+        "mean_detection_delay_intervals": null,
+        "median_detection_delay_intervals": null,
+        "onset_absolute_error_intervals": null,
+        "severity_rank_correlation": null
+      }
+    },
+    "elapsed_seconds": 4.215056657000019,
+    "gpu_backend": "cuda",
+    "gpu_identity": {
+      "cuda_visible_devices": null,
+      "driver_version": "610.62",
+      "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "pci_bus_id": "00000000:01:00.0",
+      "selected_device_id": 0
+    },
+    "gpu_models": [
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "lightgbm_build": {
+      "library_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/lib/lib_lightgbm.so",
+      "library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9",
+      "linux_build": true,
+      "module_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/__init__.py",
+      "version": "4.7.0"
+    },
+    "model_hashes": {
+      "0.1": "0441ecafcecb8a5295c2c46d9d0da176af12687d995555a8b81bf1f5e2409774",
+      "0.5": "9559bd064971671980feab4ec9e38c1e0e5a6766a7b24b3cbb2f5b5e8d7ad62e",
+      "0.9": "8a349af2fab9d1c4c40a59408a3afa144e1f404fae58261500e7479b8f7f4c4a"
+    },
+    "selected_from_measured_evidence": "D1"
+  },
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "reason": "D0-D5 executed, but the current incident-summary benchmark lacks normal 15-minute trajectories and true onset intervals required for delay/onset acceptance metrics",
+  "run_mode": "full",
+  "selected": "D1",
+  "status": "ITERATE"
+}

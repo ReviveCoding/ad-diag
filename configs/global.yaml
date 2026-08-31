@@ -1,0 +1,8 @@
+seed: 20260831
+run_mode_default: full
+accelerator: gpu
+human_capacity: 0.20
+materiality_floor: 10.0
+gpu_scheduler:
+  default_concurrency: 1
+  max_concurrency: 2

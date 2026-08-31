@@ -1,0 +1,89 @@
+{
+  "audit": {
+    "findings": [
+      "conflicting-evidence and campaign-regime slices are derived rather than independently injected",
+      "unseen compound combinations are not proven disjoint from training combinations"
+    ],
+    "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+  },
+  "created_at": "2026-08-31T20:49:12.434758+00:00",
+  "kind": "E3",
+  "metrics": {
+    "campaign_regime_shift": {
+      "brier": 1.9771261770732475e-05,
+      "jaccard_samples": 1.0,
+      "macro_f1": 1.0,
+      "micro_f1": 1.0,
+      "n": 51,
+      "top1_single_accuracy": 1.0
+    },
+    "compound": {
+      "brier": 0.0010338370318100619,
+      "jaccard_samples": 0.9977777777777778,
+      "macro_f1": 0.9988776655443322,
+      "micro_f1": 0.9988876529477196,
+      "n": 225,
+      "top1_single_accuracy": null
+    },
+    "conflicting_evidence": {
+      "brier": 0.00031146580813797475,
+      "jaccard_samples": 0.9994444444444445,
+      "macro_f1": 0.999553770638108,
+      "micro_f1": 0.9995553579368608,
+      "n": 900,
+      "top1_single_accuracy": 1.0
+    },
+    "missing_telemetry": {
+      "brier": 6.080140065722057e-06,
+      "jaccard_samples": 1.0,
+      "macro_f1": 0.7777777777777778,
+      "micro_f1": 1.0,
+      "n": 79,
+      "top1_single_accuracy": 1.0
+    },
+    "ood_challenge": {
+      "brier": 8.204765972844742e-06,
+      "jaccard_samples": 1.0,
+      "macro_f1": 1.0,
+      "micro_f1": 1.0,
+      "n": 129,
+      "top1_single_accuracy": 1.0
+    },
+    "routine_single": {
+      "brier": 8.056966990548516e-05,
+      "jaccard_samples": 1.0,
+      "macro_f1": 1.0,
+      "micro_f1": 1.0,
+      "n": 579,
+      "top1_single_accuracy": 1.0
+    },
+    "severity_shift": {
+      "brier": 8.204765972844742e-06,
+      "jaccard_samples": 1.0,
+      "macro_f1": 1.0,
+      "micro_f1": 1.0,
+      "n": 129,
+      "top1_single_accuracy": 1.0
+    },
+    "telemetry_corruption": {
+      "brier": 0.0002652509006847598,
+      "jaccard_samples": 1.0,
+      "macro_f1": 0.7777777777777778,
+      "micro_f1": 1.0,
+      "n": 125,
+      "top1_single_accuracy": 1.0
+    },
+    "unseen_compound_combination": {
+      "brier": 0.0010338370318100619,
+      "jaccard_samples": 0.9977777777777778,
+      "macro_f1": 0.9988776655443322,
+      "micro_f1": 0.9988876529477196,
+      "n": 225,
+      "top1_single_accuracy": null
+    }
+  },
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "reason": "conflicting-evidence and campaign-regime slices are derived rather than independently injected; unseen compound combinations are not proven disjoint from training combinations",
+  "run_mode": "full",
+  "status": "ITERATE"
+}

@@ -1,0 +1,33 @@
+{
+  "audit": {
+    "findings": [
+      "required B1, B3, B4, and C5 candidates are absent",
+      "RCA-correctness versus RecoveryRatio scatter/paired analysis is absent",
+      "abstention/escalation protection analysis is absent"
+    ],
+    "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+  },
+  "created_at": "2026-08-31T20:49:50.007461+00:00",
+  "kind": "E9",
+  "metrics": {
+    "B0": {
+      "critical_wrong_action_rate": 0.0,
+      "human_escalation_rate": 0.0,
+      "raw_recovered_delivery": 263715.7038851873,
+      "recovery_ratio_mean": 0.92,
+      "residual_gap": 22931.800337842356
+    },
+    "B2": {
+      "critical_wrong_action_rate": 0.0,
+      "human_escalation_rate": 0.2,
+      "raw_recovered_delivery": 260271.70719641744,
+      "rca_micro_f1": 0.9979959919839679,
+      "recovery_ratio_mean": 0.9108,
+      "residual_gap": 26375.797026612185
+    }
+  },
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "reason": "required B1, B3, B4, and C5 candidates are absent; RCA-correctness versus RecoveryRatio scatter/paired analysis is absent; abstention/escalation protection analysis is absent",
+  "run_mode": "full",
+  "status": "ITERATE"
+}

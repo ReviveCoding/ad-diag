@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd /mnt/c/Users/bjw-0/Downloads/ad-diag
+unset AD_DIAG_E4_LIMIT
+exec bash scripts/run_logged.sh experiment run E4 --profile full

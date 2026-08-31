@@ -1,0 +1,1 @@
+{"document_id":"rb-pacing-001","resolution_time":"2025-01-01T00:00:00+00:00","valid_from":"2025-01-01T00:00:00+00:00","valid_to":null,"status":"ACTIVE","source_type":"runbook","text":"A pacing throttle is supported by a lower pacing multiplier with stable supply. Use RESET_PACING after checking budget state."}

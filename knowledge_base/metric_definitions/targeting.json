@@ -1,0 +1,1 @@
+{"document_id":"md-targeting-001","resolution_time":"2025-01-01T00:00:00+00:00","valid_from":"2025-01-01T00:00:00+00:00","valid_to":null,"status":"ACTIVE","source_type":"metric_definition","text":"Targeting restriction has lower eligible request ratio and lower targeting coverage. Use RELAX_TARGETING_BOUNDED."}

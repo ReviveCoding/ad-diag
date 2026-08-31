@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-08-31T20:41:24.589683+00:00",
+  "identity": {
+    "evaluator_schema_version": "e4-evaluator-v2",
+    "incident_ids_sha256": "753174d8e1a0964a21fec1d4d1464919ec24c1132f33c581998e6c8f271f1acd",
+    "model_id": "Qwen/Qwen3-4B",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "prompt_schema_version": "e4-prompt-v3",
+    "source_split": "policy",
+    "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+  },
+  "kind": "e6_policy",
+  "output_sha256": "4191566607663a6d1bb3b99116a0282602898dc05097523690d276535a29df8f",
+  "partial": false,
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "rows": 600,
+  "run_mode": "full",
+  "runtime_identity": {
+    "compute_capability": [
+      8,
+      9
+    ],
+    "cuda_available": true,
+    "cudnn_version": 90701,
+    "device": "cuda:0",
+    "dtype": "torch.bfloat16",
+    "evaluator_schema_version": "e4-evaluator-v2",
+    "generation_config": {
+      "device": "cuda",
+      "do_sample": true,
+      "dtype": "bfloat16",
+      "temperature": 0.7,
+      "thinking": false,
+      "top_k": 20,
+      "top_p": 0.8
+    },
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "model_id": "Qwen/Qwen3-4B",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "prompt_schema_version": "e4-prompt-v3",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "tokenizer_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "torch_cuda_version": "12.8",
+    "torch_version": "2.7.1+cu128"
+  },
+  "status": "COMPLETE",
+  "successful_completion": true
+}

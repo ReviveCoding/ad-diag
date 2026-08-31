@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-08-31T16:08:08.212659+00:00",
+  "estimated": {
+    "incidents": 6000,
+    "llm_tokens_max": 12288000,
+    "peak_ram_gb": 12,
+    "peak_vram_gb": 14,
+    "prepared_disk_gb": 2.0,
+    "raw_disk_gb": 3.5,
+    "wall_clock_hours": [
+      2,
+      12
+    ]
+  },
+  "gpu_phases": [
+    {
+      "backend": "WSL CUDA LightGBM",
+      "batch_size": 8192,
+      "concurrency": 1,
+      "gpu_utilization_assertion": true,
+      "name": "D2-D4/R2-R3"
+    },
+    {
+      "backend": "WSL CUDA",
+      "batch_size": 16,
+      "concurrency": 1,
+      "gpu_utilization_assertion": true,
+      "name": "embeddings/LLM"
+    }
+  ],
+  "kind": "resource_plan",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "profile": "full",
+  "run_mode": "full",
+  "status": "PASS"
+}

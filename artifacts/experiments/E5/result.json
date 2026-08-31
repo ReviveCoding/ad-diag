@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-08-31T20:25:03.727005+00:00",
+  "e4_lineage": {
+    "dataset_sha256": "75a62d1c1c6543a8c8ccdbe3133e769574ccfe3afb347af8bff4990b1fa2d43b",
+    "evaluator_schema_version": "e4-evaluator-v2",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "output_sha256": "992368331b472291a18e1e66d94305bb7a70145aae84ad33bace03a5401a45da",
+    "prompt_schema_version": "e4-prompt-v3"
+  },
+  "kind": "E5",
+  "metrics": {
+    "agent_invocation_rate": 0.2722222222222222,
+    "b4_all_agent_exact_diagnosis_rate": 0.49333333333333335,
+    "b4_mean_llm_calls": 2.0944444444444446,
+    "b4_mean_tokens": 38.032222222222224,
+    "critical_wrong_action_rate": 0.0,
+    "evaluation_incidents": 900,
+    "exact_diagnosis_rate": 0.9477777777777778,
+    "hybrid_llm_calls_per_incident": 0.5701543209876543,
+    "recovery_ratio_mean": 0.8959777777777777,
+    "scope": "all 900 non-final development incidents"
+  },
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "reason": "full development comparison is complete; router thresholds still require policy-only tuning with Isolation Forest OOD evidence",
+  "run_mode": "full",
+  "status": "ITERATE"
+}

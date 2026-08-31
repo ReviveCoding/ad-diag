@@ -1,0 +1,8 @@
+{
+  "accelerate": "1.14.0",
+  "huggingface_hub": "1.29.0",
+  "sentence_transformers": "6.0.1",
+  "torch": "2.7.1+cu128",
+  "transformers": "5.16.1",
+  "cuda": true
+}

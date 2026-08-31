@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-08-31T20:51:08.419852+00:00",
+  "findings": {
+    "E2": [
+      "R3 one-versus-two GPU worker benchmark and frozen scheduler are absent",
+      "required calibration curves, ECE, per-label thresholds, and slice metrics are absent"
+    ],
+    "E3": [
+      "conflicting-evidence and campaign-regime slices are derived rather than independently injected",
+      "unseen compound combinations are not proven disjoint from training combinations"
+    ],
+    "E7": [
+      "downstream RCA, recovery, wrong-remediation, unsupported-evidence, and cost metrics are absent"
+    ],
+    "E8": [
+      "simulation contains only one signature and does not exercise the full governed memory corpus",
+      "retrieval precision, critical wrong action, and memory-size metrics are absent",
+      "policy thresholds lack recorded tuning and freeze provenance"
+    ],
+    "E9": [
+      "required B1, B3, B4, and C5 candidates are absent",
+      "RCA-correctness versus RecoveryRatio scatter/paired analysis is absent",
+      "abstention/escalation protection analysis is absent"
+    ]
+  },
+  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+}

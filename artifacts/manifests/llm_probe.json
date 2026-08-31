@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-08-31T06:03:56.554794+00:00",
+  "kind": "llm_probe",
+  "model": "Qwen/Qwen3-4B",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "reason": "model not downloaded/resolved",
+  "run_mode": "full",
+  "status": "BLOCKED_GPU"
+}

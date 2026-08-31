@@ -1,0 +1,20 @@
+{
+  "campaign_counts": {
+    "calibration": 50,
+    "dev": 70,
+    "final_iid": 75,
+    "final_ood": 75,
+    "policy": 50,
+    "train": 180
+  },
+  "campaign_overlap": 0,
+  "created_at": "2026-08-31T16:08:10.492075+00:00",
+  "final_accessed": false,
+  "incidents": 6000,
+  "kind": "split",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "profile": "full",
+  "run_mode": "full",
+  "sha256": "75a62d1c1c6543a8c8ccdbe3133e769574ccfe3afb347af8bff4990b1fa2d43b",
+  "status": "PASS"
+}

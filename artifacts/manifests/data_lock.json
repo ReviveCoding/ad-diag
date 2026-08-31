@@ -1,0 +1,56 @@
+{
+  "created_at": "2026-08-31T20:45:14.125170+00:00",
+  "datasets": {
+    "bat": {
+      "raw": {
+        "campaigns": {
+          "bytes": 967021,
+          "sha256": "d8a3327e4507514594ffc6e36779c10d1c306d98cf11b4b2da5018dadf8ba5a9"
+        },
+        "stats": {
+          "bytes": 1322967758,
+          "sha256": "2300d49fd65cd68cc858c7ba61e5a95084ff24d11d3552c309ff4d424e022805"
+        }
+      },
+      "revision": "cd15e02054d26a6f1534cab5a7897a7f1bd974b7",
+      "source": "https://huggingface.co/datasets/AvitoTech/BAT",
+      "status": "VERIFIED"
+    },
+    "criteo": {
+      "bytes": 653128946,
+      "entry_url": "https://go.criteo.net/criteo-research-attribution-dataset.zip",
+      "entry_url_status": 404,
+      "members": [
+        "Experiments.ipynb",
+        "README.md",
+        "criteo_attribution_dataset.tsv.gz"
+      ],
+      "object_head_status": 200,
+      "object_range_status": 206,
+      "probe": "artifacts/probes/latest_criteo_probe.txt",
+      "profile": {
+        "config_sha256": "de6c88835f7afdf58e9d910659ca6f99f7d054a6ae975527815858bd873deec9",
+        "profile_sha256": "6be7be5b95f2d70edf36257b8b7297a49dc1e65cbdfdb3603dc9a719b6abb701",
+        "rows": 16468027,
+        "run_id": "criteo-20260831T191352Z-384",
+        "source_eof_reached": true,
+        "status": "COMPLETE"
+      },
+      "resolved_object_url": "https://criteostorage.blob.core.windows.net/criteo-research-datasets/criteo_attribution_dataset.zip",
+      "sha256": "242acae50d9eadda739da1dab7c5fec6f4aee3e4e17b315e2c42c2d42f339d09",
+      "source_page": "https://ailab.criteo.com/criteo-attribution-modeling-bidding-dataset/",
+      "status": "VERIFIED_ARCHIVE"
+    },
+    "ipinyou": {
+      "status": "NOT_AVAILABLE"
+    },
+    "rcaeval": {
+      "source": "phamquiluan/RCAEval",
+      "status": "NOT_REQUIRED_BEFORE_E10"
+    }
+  },
+  "kind": "data_lock",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "run_mode": "full",
+  "status": "PARTIAL"
+}
