@@ -1,0 +1,83 @@
+{
+  "protocol_identifier": "ad-diag-e1-v2-candidate-lock-provenance-amendment",
+  "protocol_version": "e1-v2-preregistration-v7",
+  "status": "FROZEN",
+  "amendment": {
+    "reason": "The v6 schema required parent_v4 while the runtime payload inherited parent_v3 from the v4 builder and added parent_v5, leaving parent_v4 absent.",
+    "scope": "explicit provenance graph, canonical lock-field parity, and exact failed-v6 non-lock artifact reuse only",
+    "candidate_execution_occurred": false,
+    "model_fitting_occurred": false,
+    "model_import_occurred": false,
+    "candidate_evaluation_occurred": false,
+    "candidate_lock_created": false,
+    "validation_accessed": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  },
+  "failed_v6": {
+    "freeze_commit": "df3fc0b1dd32fe513e6f96f582d8fa7924ef9a1a",
+    "protocol_sha256": "8862932fa8309ddfd2acc55257c18ee345188b5a3aa63c0660fe179a1b6a65ed",
+    "runner_sha256": "1ca2b7f969d95bb7f571ea61812fd643e6ffcd77da3ae8b552b2540cf3aea9c2",
+    "runtime_sha256": "2f6c3d8c07f7d497aaf7ae31e4fd881d633d2c2344f1b3f99adabcaf4d5b1a2a",
+    "lock_schema_sha256": "4b6de479b8b06e4b6eb30a52f4b3ee2f01aec2fc5deb087cdc7bfed1011bf606",
+    "run_identity": "892742200615d6eed50fe9515cd554ced7eaadf3595afb63f29f270b0e327eab",
+    "inventory_manifest": "artifacts/manifests/e1_v2_failed_v6_inventory.json",
+    "inventory_sha256": "b44b492c5c40551faa063567900a2bdb100253be8133502c621840e65bfc084d",
+    "status": "FAILED_LOCK_PUBLICATION"
+  },
+  "candidate_runner": {
+    "source": "src/ad_diag/e1_v2_candidate_v7.py",
+    "source_sha256": "835966f32162b41827fd4f91f118036e3ba12f389a95a8f8ba7fddb3525c5147",
+    "runtime_source": "src/ad_diag/e1_v2_candidate_v7_runtime.py",
+    "runtime_source_sha256": "288faf87b9095cb84f7f2029dc319aebdec3a22f4844779b68d296320b2c3ef1",
+    "cli": {
+      "verify_protocol": "python -m ad_diag.e1_v2_candidate_v7 verify-amended-protocol",
+      "audit_failed_v6": "python -m ad_diag.e1_v2_candidate_v7 audit-failed-v6",
+      "dry_run": "python -m ad_diag.e1_v2_candidate_v7 dry-run"
+    }
+  },
+  "candidate_lock_schema": {
+    "path": "artifacts/manifests/e1_v2_candidate_lock_schema_v7.json",
+    "sha256": "a7a3b22e8279c75d3173f94d45be838848dc09fd89d5f4fd726d4b0e806fc41d"
+  },
+  "provenance_contract": {
+    "identifier": "e1-v2-v7-explicit-provenance-v1",
+    "top_level_fields": ["acceptance_gates", "access_attestations", "atomic_completion", "calibration_input", "campaign_isolation", "candidate_counts", "candidate_lock_schema_sha256", "candidate_metrics_artifact", "candidate_program_sha256", "compute_budget", "created_at", "crossing_diagnostics_artifact", "cuda", "detector_evaluation_program_sha256", "family_selection_rule", "family_selections", "feature_schema_sha256", "fitted_model_artifact_hashes", "freeze_commit", "global_selection_rule", "kind", "lightgbm", "lock_identity", "model_training_search_space_sha256", "partial", "per_case_evidence_artifact", "primary_selection", "protocol_identifier", "protocol_sha256", "provenance", "provenance_contract_sha256", "quantile_crossing_policy", "quantile_prediction_evidence_artifact", "quantile_trajectory_contract", "reuse_inventory", "runner_source_sha256", "runtime_source_sha256", "schema_version", "status", "successful_completion", "train_input", "v6_reuse_contract_sha256"],
+    "nodes": ["v3", "v4", "failed_v5", "failed_v6", "v7"],
+    "rule": "each node is explicit inside provenance; parent_vN aliases are forbidden"
+  },
+  "provenance_contract_sha256": "3046843739a0e79a61f2cfea4c9f4a7f267a19681277c121f72c659a7ff420d6",
+  "v6_reuse_contract": {
+    "identifier": "e1-v2-v6-non-lock-byte-reuse-v1",
+    "source_status": "FAILED_LOCK_PUBLICATION",
+    "source_lock_required_absent": true,
+    "copy": "atomic byte-for-byte copy with source and destination SHA-256 equality",
+    "reusable": ["models", "candidate_metrics", "per_case_evidence", "quantile_prediction_evidence", "crossing_diagnostics"],
+    "not_reusable": ["candidate_lock", "run_completion_state", "executor_log"],
+    "invalid_component_action": "recompute only the exact frozen component",
+    "retuning_permitted": false
+  },
+  "v6_reuse_contract_sha256": "72dcefcc2a89f1d5639705989078b2bf3ba6ce32f6f22b61e4bb2948e45a49ea",
+  "unchanged_scientific_identities": {
+    "model_training_search_space_sha256": "7388a95ce3e4ce11e65e72e07a0c72b933d6e3b50f13978b111082ac808951c9",
+    "detector_evaluation_program_sha256": "d4489525da789db1e0806a88679c2f2e3cda504511a16077812fbd2379e3e08f",
+    "complete_candidate_program_sha256": "069cd1cde41523ab70e16ceaf4ecb228067b381bfad2b20d0e9c4e7a1aa0450b",
+    "feature_schema_sha256": "7315f55af1d8d4cd8bd0af4836565c54e01f53a2d7442a1f8ab26813b1d3d6c4",
+    "acceptance_gate_sha256": "3d77b122ec526e40f5a31f15af201a48f13f9010b0a37c9264260945dfa654b6",
+    "family_selection_rule_sha256": "a5f510217874b9c82f49a2e0683ae6d22bf2d707ffb77d9628770757e9301837",
+    "global_selection_rule_sha256": "faed4b04985d68396a237f0aca3c8867c60b641cddd3ad17ac2357ab7a3b0435",
+    "candidate_counts": {"D0": 98, "D1": 54, "D2": 36, "D3": 144, "D4": 360, "D5": 12, "total": 704},
+    "per_case_count": 35200,
+    "model_configuration_count": 12,
+    "model_file_count": 36
+  },
+  "access_attestations": {
+    "candidate_execution_occurred": false,
+    "model_fitting_occurred": false,
+    "model_import_occurred": false,
+    "validation_accessed": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  },
+  "unresolved_pre_validation_blocker": "nine-fault validation constructor remains separately unresolved and unauthorized"
+}

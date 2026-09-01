@@ -354,5 +354,8 @@ def test_protected_roles_are_rejected_before_resolution(role: str) -> None:
         v3.historical.guard_role(role)
 
 
-def test_v6_amendment_created_no_execution_artifact() -> None:
-    assert not v6.CACHE_ROOT.exists()
+def test_v6_failed_run_is_preserved_without_completed_lock() -> None:
+    run = load_json(v6.CACHE_ROOT / "candidate_run.json")
+    assert run["identity"] == "892742200615d6eed50fe9515cd554ced7eaadf3595afb63f29f270b0e327eab"
+    assert run["status"] == "RUNNING" and run["partial"] is True
+    assert not (v6.CACHE_ROOT / "candidate_lock.json").exists()

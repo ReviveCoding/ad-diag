@@ -1,0 +1,26 @@
+{
+  "kind": "e1_v2_failed_v6_inventory",
+  "status": "FROZEN",
+  "source_namespace": "artifacts/cache/e1_v2_v6",
+  "source_modified": false,
+  "failed_run_identity": "892742200615d6eed50fe9515cd554ced7eaadf3595afb63f29f270b0e327eab",
+  "inventory_algorithm": "SHA-256 of canonical JSON rows sorted by path; each row is {path,sha256,size}",
+  "inventory_sha256": "b44b492c5c40551faa063567900a2bdb100253be8133502c621840e65bfc084d",
+  "file_count": 54,
+  "model_manifest_count": 12,
+  "model_file_count": 36,
+  "model_inventory_sha256": "db399f9f2c4f7a8c6d23a7e620351379664060c1d593dbbfb018a79b4378d817",
+  "artifacts": {
+    "run_marker": "550cbd3d74e66a1cb32396de2ac108a321bccb306a1523e79795bcc6342e6544",
+    "candidate_metrics": "2e4f318721faca90ee3789639f87c3c0ef21343c3b89fbd03531026d9c677645",
+    "per_case_evidence": "7506758b99d3a362c42620a61393e7e4c71b3d1bf828c62c538db82440877240",
+    "quantile_prediction_evidence": "7dfbb836196fffca6173d1bb2ae6b5883a84e65203ee45ee433ed0f5fa37f00f",
+    "crossing_diagnostics": "c5e42451b20d73de4f3f30112eb3feeb877fa6e4841012565cd2525bf6dfa17b",
+    "executor_log": "336723135472c7b9dc539a40f22ffb8cf6fcb55e23300a18314b6276d380bc70"
+  },
+  "candidate_lock_absent": true,
+  "temporary_files_absent": true,
+  "validation_accessed": false,
+  "E10_accessed": false,
+  "E11_accessed": false
+}
