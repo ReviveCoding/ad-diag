@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "object": {"type": "object"},
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"path": {"type": "string"}, "sha256": {"$ref": "#/$defs/hash"}, "total_count": {"type": "integer", "minimum": 0}},
+      "required": ["path", "sha256", "total_count"]
+    },
+    "provenanceNode": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "identity": {"type": "string"}, "freeze_commit": {"type": ["string", "null"]},
+        "protocol_sha256": {"type": ["string", "null"]}, "runner_sha256": {"type": ["string", "null"]},
+        "runtime_sha256": {"type": ["string", "null"]}, "schema_sha256": {"type": ["string", "null"]},
+        "run_identity": {"type": ["string", "null"]}, "inventory_sha256": {"type": ["string", "null"]}
+      },
+      "required": ["identity", "freeze_commit", "protocol_sha256", "runner_sha256", "runtime_sha256", "schema_sha256", "run_identity", "inventory_sha256"]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {"const": "e1_v2_v8_candidate_lock"}, "schema_version": {"const": "e1-v2-candidate-lock-v8"},
+    "lock_identity": {"$ref": "#/$defs/hash"}, "status": {"const": "COMPLETE"},
+    "partial": {"const": false}, "successful_completion": {"const": true}, "created_at": {"type": "string"},
+    "freeze_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "protocol_identifier": {"const": "ad-diag-e1-v2-v8-production-execution-interface"},
+    "protocol_sha256": {"$ref": "#/$defs/hash"}, "runner_source_sha256": {"$ref": "#/$defs/hash"},
+    "runtime_source_sha256": {"$ref": "#/$defs/hash"}, "candidate_lock_schema_sha256": {"$ref": "#/$defs/hash"},
+    "execution_contract_sha256": {"$ref": "#/$defs/hash"}, "provenance_contract_sha256": {"$ref": "#/$defs/hash"},
+    "v6_reuse_contract_sha256": {"$ref": "#/$defs/hash"},
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"v3": {"$ref": "#/$defs/provenanceNode"}, "v4": {"$ref": "#/$defs/provenanceNode"}, "failed_v5": {"$ref": "#/$defs/provenanceNode"}, "failed_v6": {"$ref": "#/$defs/provenanceNode"}, "v7": {"$ref": "#/$defs/provenanceNode"}, "v8": {"$ref": "#/$defs/provenanceNode"}},
+      "required": ["v3", "v4", "failed_v5", "failed_v6", "v7", "v8"]
+    },
+    "train_input": {"$ref": "#/$defs/object"}, "calibration_input": {"$ref": "#/$defs/object"},
+    "campaign_isolation": {"$ref": "#/$defs/object"}, "candidate_counts": {"$ref": "#/$defs/object"},
+    "compute_budget": {"$ref": "#/$defs/object"}, "acceptance_gates": {"$ref": "#/$defs/object"},
+    "family_selection_rule": {"$ref": "#/$defs/object"}, "global_selection_rule": {"$ref": "#/$defs/object"},
+    "family_selections": {"$ref": "#/$defs/object"}, "primary_selection": {"$ref": "#/$defs/object"},
+    "model_training_search_space_sha256": {"$ref": "#/$defs/hash"},
+    "detector_evaluation_program_sha256": {"$ref": "#/$defs/hash"},
+    "candidate_program_sha256": {"$ref": "#/$defs/hash"}, "feature_schema_sha256": {"$ref": "#/$defs/hash"},
+    "quantile_crossing_policy": {"$ref": "#/$defs/object"}, "quantile_trajectory_contract": {"$ref": "#/$defs/object"},
+    "fitted_model_artifact_hashes": {"type": "array", "minItems": 36, "maxItems": 36, "items": {"type": "object"}},
+    "candidate_metrics_artifact": {"$ref": "#/$defs/artifact"}, "per_case_evidence_artifact": {"$ref": "#/$defs/artifact"},
+    "quantile_prediction_evidence_artifact": {"$ref": "#/$defs/artifact"}, "crossing_diagnostics_artifact": {"$ref": "#/$defs/artifact"},
+    "reuse_inventory": {"$ref": "#/$defs/object"}, "cuda": {"$ref": "#/$defs/object"}, "lightgbm": {"$ref": "#/$defs/object"},
+    "access_attestations": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"dev_accessed": {"const": false}, "validation_accessed": {"const": false}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}},
+      "required": ["dev_accessed", "validation_accessed", "E10_accessed", "E11_accessed"]
+    },
+    "atomic_completion": {"$ref": "#/$defs/object"}
+  },
+  "required": ["kind", "schema_version", "lock_identity", "status", "partial", "successful_completion", "created_at", "freeze_commit", "protocol_identifier", "protocol_sha256", "runner_source_sha256", "runtime_source_sha256", "candidate_lock_schema_sha256", "execution_contract_sha256", "provenance_contract_sha256", "v6_reuse_contract_sha256", "provenance", "train_input", "calibration_input", "campaign_isolation", "candidate_counts", "compute_budget", "acceptance_gates", "family_selection_rule", "global_selection_rule", "family_selections", "primary_selection", "model_training_search_space_sha256", "detector_evaluation_program_sha256", "candidate_program_sha256", "feature_schema_sha256", "quantile_crossing_policy", "quantile_trajectory_contract", "fitted_model_artifact_hashes", "candidate_metrics_artifact", "per_case_evidence_artifact", "quantile_prediction_evidence_artifact", "crossing_diagnostics_artifact", "reuse_inventory", "cuda", "lightgbm", "access_attestations", "atomic_completion"]
+}

@@ -1,0 +1,97 @@
+{
+  "protocol_identifier": "ad-diag-e1-v2-v8-production-execution-interface",
+  "protocol_version": "e1-v2-preregistration-v8",
+  "status": "FROZEN",
+  "parent_v7": {
+    "freeze_commit": "6b22d38096b7eac4151d9129b40eb44ec5cb2639",
+    "protocol_sha256": "742ded308c9a9abd66448f04f201bf90c187714a1075fa929765863856651534",
+    "runner_sha256": "835966f32162b41827fd4f91f118036e3ba12f389a95a8f8ba7fddb3525c5147",
+    "runtime_sha256": "288faf87b9095cb84f7f2029dc319aebdec3a22f4844779b68d296320b2c3ef1",
+    "schema_sha256": "a7a3b22e8279c75d3173f94d45be838848dc09fd89d5f4fd726d4b0e806fc41d",
+    "defect": "no committed execute, artifact materialization, production payload, lock publication, or resume interface"
+  },
+  "amendment": {
+    "scope": "production execution interface, exact failed-v6 byte reuse, deterministic lock construction, and interruption recovery only",
+    "scientific_change": false,
+    "production_execution_occurred": false,
+    "production_artifact_import_occurred": false,
+    "model_fitting_occurred": false,
+    "candidate_reevaluation_occurred": false,
+    "production_lock_created": false,
+    "validation_accessed": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  },
+  "runner": {
+    "source": "src/ad_diag/e1_v2_candidate_v8.py",
+    "source_sha256": "c44199d1d8ee04df29872e49714127f8b1db6ea75bf8c527e950e68413e04cb1",
+    "runtime": "src/ad_diag/e1_v2_candidate_v8_runtime.py",
+    "runtime_sha256": "edc469e06afb68f60fd4a779043de8f1505362eb45dbba5d0cadea99781b4ace",
+    "commands": ["verify-amended-protocol", "audit-failed-v6", "dry-run", "execute", "verify-lock"],
+    "production_namespace": "artifacts/cache/e1_v2_v8",
+    "arbitrary_production_paths_permitted": false
+  },
+  "lock_schema": {
+    "path": "artifacts/manifests/e1_v2_candidate_lock_schema_v8.json",
+    "sha256": "1357864c5979077deea5359c1e13419a309c70e29f0b0663b4950b7090c30ecf",
+    "draft": "2020-12",
+    "closed_top_level": true
+  },
+  "execution_contract": {
+    "identifier": "e1-v2-v8-atomic-import-publication-v1",
+    "source": "failed-v6 validated non-lock evidence",
+    "copy_policy": "same-filesystem temporary copy, fsync, SHA-256 validation, atomic replace",
+    "selection_policy": "deterministic replay only; no scientific metric recomputation",
+    "publication_order": ["run_running", "imports", "lock_temp", "lock_replace", "run_complete"],
+    "resume": "same deterministic run identity; validate or reject every cached byte",
+    "fitting_permitted_when_source_valid": false,
+    "reevaluation_permitted_when_source_valid": false
+  },
+  "execution_contract_sha256": "17a57b4fc9ac239276236632a7d10443bc1c74ec95c9eda26fac11095a018161",
+  "provenance_contract": {
+    "identifier": "e1-v2-v8-explicit-provenance-v1",
+    "nodes": ["v3", "v4", "failed_v5", "failed_v6", "v7", "v8"],
+    "top_level_parent_aliases_permitted": false
+  },
+  "provenance_contract_sha256": "a2c9406a96bb7178b3d4b2ee35487ff41578ccd222db1e260ff0fe05327dce56",
+  "v6_reuse_contract": {
+    "identifier": "e1-v2-v6-non-lock-byte-reuse-v1",
+    "source_status": "FAILED_LOCK_PUBLICATION",
+    "source_lock_required_absent": true,
+    "copy": "atomic byte-for-byte copy with source and destination SHA-256 equality",
+    "reusable": ["models", "candidate_metrics", "per_case_evidence", "quantile_prediction_evidence", "crossing_diagnostics"],
+    "not_reusable": ["candidate_lock", "run_completion_state", "executor_log"],
+    "invalid_component_action": "recompute only the exact frozen component",
+    "retuning_permitted": false,
+    "source_inventory_sha256": "b44b492c5c40551faa063567900a2bdb100253be8133502c621840e65bfc084d",
+    "permitted_import_file_count": 52
+  },
+  "v6_reuse_contract_sha256": "17514c00924fa6beb5480900471f1079a4f3a1c10b4a620678a2a6ba83b1b7ae",
+  "scientific_identities": {
+    "model_training_search_space_sha256": "7388a95ce3e4ce11e65e72e07a0c72b933d6e3b50f13978b111082ac808951c9",
+    "detector_evaluation_program_sha256": "d4489525da789db1e0806a88679c2f2e3cda504511a16077812fbd2379e3e08f",
+    "candidate_program_sha256": "069cd1cde41523ab70e16ceaf4ecb228067b381bfad2b20d0e9c4e7a1aa0450b",
+    "feature_schema_sha256": "7315f55af1d8d4cd8bd0af4836565c54e01f53a2d7442a1f8ab26813b1d3d6c4",
+    "acceptance_gate_sha256": "3d77b122ec526e40f5a31f15af201a48f13f9010b0a37c9264260945dfa654b6",
+    "family_selection_rule_sha256": "a5f510217874b9c82f49a2e0683ae6d22bf2d707ffb77d9628770757e9301837",
+    "global_selection_rule_sha256": "faed4b04985d68396a237f0aca3c8867c60b641cddd3ad17ac2357ab7a3b0435"
+  },
+  "failed_v6_source": {
+    "run_identity": "892742200615d6eed50fe9515cd554ced7eaadf3595afb63f29f270b0e327eab",
+    "inventory_sha256": "b44b492c5c40551faa063567900a2bdb100253be8133502c621840e65bfc084d",
+    "model_inventory_sha256": "db399f9f2c4f7a8c6d23a7e620351379664060c1d593dbbfb018a79b4378d817",
+    "candidate_metrics_sha256": "2e4f318721faca90ee3789639f87c3c0ef21343c3b89fbd03531026d9c677645",
+    "per_case_sha256": "7506758b99d3a362c42620a61393e7e4c71b3d1bf828c62c538db82440877240",
+    "prediction_sha256": "7dfbb836196fffca6173d1bb2ae6b5883a84e65203ee45ee433ed0f5fa37f00f",
+    "crossing_sha256": "c5e42451b20d73de4f3f30112eb3feeb877fa6e4841012565cd2525bf6dfa17b"
+  },
+  "provenance_nodes": {
+    "v3": {"identity": "v3", "freeze_commit": "1f18c34cf78d6985a33960c7fe98355ac6977d77", "protocol_sha256": "61eedc14722ed2035b61c866b42c39e79a1fa3c0188be98ae0f71971fa905630", "runner_sha256": "7ec4f45cf11c9beda883c3a060b642b9ef34cea3984d36bd84b068a273820876", "runtime_sha256": null, "schema_sha256": "aa978fd1223d6e94069718cd90e25acdb42530ccabf2a44e98e012879c843c78", "run_identity": null, "inventory_sha256": null},
+    "v4": {"identity": "v4", "freeze_commit": "dd98bd1e0941517b98257132bc49daaa2ee620b5", "protocol_sha256": "4ed6af86b4f27f2435530d0ea7511e067bf3dfe8ca2bd51b9acd2b34c038f7e1", "runner_sha256": "53749bb51df975a13d32c62aa32680c095168329e02d7c0c8b8ccb6b519aee08", "runtime_sha256": null, "schema_sha256": "dc827f10f35884acba2b5f6d2b8f93064f6cc4f2e1673c62d8e0911bd3c924b1", "run_identity": "8a02d1cdb00a4bb8b9bdca86adbb831d575a1236aed70fec8fa0b3bdc185c99f", "inventory_sha256": "ab78a1a400b3053ac379ed7aefb805b6be7c26ddf6b3f1a3959f468991f44ce1"},
+    "failed_v5": {"identity": "failed_v5", "freeze_commit": "53098d3745fe272a5f0e2d31b0c662d2be955787", "protocol_sha256": "e324673f1d5f9f648cad09000704f3ed1452cb203de725a7527bcebe098c2fd1", "runner_sha256": "848633bc047101aa3b660b0063e76a6e7d7118f63dd49afbff312598cdf44456", "runtime_sha256": "19bb3fe8dbce3bfcd85e6988c6efdf4a3aa04fed7357609b0e21719af3b74516", "schema_sha256": "b117e660005b7309a3770d07f700254d9b4a7f3114e94ad90f529e37808806e1", "run_identity": "f4c1d268c9ce98c3f1de76c3afe4ed33a03015ceae16faf12c8407666625a99e", "inventory_sha256": "aef4e8c6f8b2037b3cd6d1715e2edf3ffcd3e071c23f29ab3bcb8e275e3949a5"},
+    "failed_v6": {"identity": "failed_v6", "freeze_commit": "df3fc0b1dd32fe513e6f96f582d8fa7924ef9a1a", "protocol_sha256": "8862932fa8309ddfd2acc55257c18ee345188b5a3aa63c0660fe179a1b6a65ed", "runner_sha256": "1ca2b7f969d95bb7f571ea61812fd643e6ffcd77da3ae8b552b2540cf3aea9c2", "runtime_sha256": "2f6c3d8c07f7d497aaf7ae31e4fd881d633d2c2344f1b3f99adabcaf4d5b1a2a", "schema_sha256": "4b6de479b8b06e4b6eb30a52f4b3ee2f01aec2fc5deb087cdc7bfed1011bf606", "run_identity": "892742200615d6eed50fe9515cd554ced7eaadf3595afb63f29f270b0e327eab", "inventory_sha256": "b44b492c5c40551faa063567900a2bdb100253be8133502c621840e65bfc084d"},
+    "v7": {"identity": "v7", "freeze_commit": "6b22d38096b7eac4151d9129b40eb44ec5cb2639", "protocol_sha256": "742ded308c9a9abd66448f04f201bf90c187714a1075fa929765863856651534", "runner_sha256": "835966f32162b41827fd4f91f118036e3ba12f389a95a8f8ba7fddb3525c5147", "runtime_sha256": "288faf87b9095cb84f7f2029dc319aebdec3a22f4844779b68d296320b2c3ef1", "schema_sha256": "a7a3b22e8279c75d3173f94d45be838848dc09fd89d5f4fd726d4b0e806fc41d", "run_identity": null, "inventory_sha256": null}
+  },
+  "access_attestations": {"validation_accessed": false, "E10_accessed": false, "E11_accessed": false},
+  "unresolved_pre_validation_blocker": "nine-fault validation constructor remains separately unresolved and unauthorized"
+}
