@@ -1,8 +1,13 @@
 from __future__ import annotations
 
-import numpy as np
+import json
+from pathlib import Path
 
-from ad_diag.digital_twin import TWIN_COLUMNS, TWIN_ROWS, autocorrelation
+import numpy as np
+import pytest
+
+from ad_diag import digital_twin
+from ad_diag.digital_twin import TWIN_COLUMNS, TWIN_ROWS, autocorrelation, cap_campaign_spend
 
 
 def test_full_twin_contract_shape_and_required_columns() -> None:
@@ -28,3 +33,34 @@ def test_autocorrelation_reports_declared_lags() -> None:
     assert set(result) == {"1", "24", "10000"}
     assert result["24"] > result["1"]
     assert result["10000"] == 0
+
+
+def test_campaign_spend_cap_preserves_budget_conservation() -> None:
+    desired = np.asarray([8.0, 7.0, 1.0, 2.0])
+    campaign = np.asarray([0, 0, 1, 1])
+    actual, spent = cap_campaign_spend(desired, campaign, np.asarray([10.0, 5.0]))
+    assert np.allclose(spent, [10.0, 3.0])
+    assert np.allclose(actual[:2], [8.0 * 2 / 3, 7.0 * 2 / 3])
+    assert np.all(actual >= 0)
+
+
+def test_calibration_candidates_are_hashed_out_of_compact_manifest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    candidate_path = tmp_path / "calibration.json"
+    monkeypatch.setattr(digital_twin, "ROOT", tmp_path)
+    monkeypatch.setattr(digital_twin, "E1_CALIBRATION_PATH", candidate_path)
+    metrics = {
+        "event_recall": 0.9,
+        "false_alarms_per_campaign_day": 0.2,
+        "median_detection_delay_intervals": 10.0,
+    }
+    candidate = {"ratio": 0.7, "metrics": metrics}
+    summaries = digital_twin.persist_e1_calibration_evidence(
+        "twin-hash", 50, candidate, [candidate], candidate, [candidate]
+    )
+    payload = json.loads(candidate_path.read_text(encoding="utf-8"))
+    assert payload["status"] == "COMPLETE"
+    assert summaries["d0"]["candidate_count"] == 1
+    assert summaries["d0"]["eligible_count"] == 1
+    assert "candidates" not in summaries["d0"]

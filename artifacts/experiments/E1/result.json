@@ -12,20 +12,20 @@
     "artifacts/manifests/e1_trajectory_coverage.json",
     "artifacts/experiments/E1/fault_trajectories.parquet"
   ],
-  "created_at": "2026-08-31T22:26:27.136337+00:00",
+  "created_at": "2026-09-01T03:55:11.850747+00:00",
   "final_splits_accessed": false,
   "kind": "E1",
   "metrics": {
     "candidates": {
       "D0": {
-        "event_recall": 1.0,
+        "event_recall": 0.86,
         "events": 50,
-        "false_alarms_per_campaign_day": 44.13082306093169,
-        "mean_detection_delay_intervals": 0.1,
-        "median_detection_delay_intervals": 0.0,
-        "onset_absolute_error_intervals": 0.1,
-        "p95_detector_latency_ms": 0.040741549999999994,
-        "severity_rank_correlation": -0.21227823054343398
+        "false_alarms_per_campaign_day": 0.17708546833367492,
+        "mean_detection_delay_intervals": 39.604651162790695,
+        "median_detection_delay_intervals": 42.0,
+        "onset_absolute_error_intervals": 39.604651162790695,
+        "p95_detector_latency_ms": 0.40003154999999996,
+        "severity_rank_correlation": -0.3010346663605718
       },
       "D1": {
         "event_recall": 0.0,
@@ -34,48 +34,48 @@
         "mean_detection_delay_intervals": null,
         "median_detection_delay_intervals": null,
         "onset_absolute_error_intervals": null,
-        "p95_detector_latency_ms": 0.013272449999999996,
-        "severity_rank_correlation": -0.21227823054343398
+        "p95_detector_latency_ms": 0.015133149999999996,
+        "severity_rank_correlation": -0.3010346663605718
       },
       "D2": {
-        "event_recall": 0.34,
+        "event_recall": 0.28,
         "events": 50,
-        "false_alarms_per_campaign_day": 2.8361783737885395,
-        "mean_detection_delay_intervals": 22.470588235294116,
-        "median_detection_delay_intervals": 27.0,
-        "onset_absolute_error_intervals": 22.470588235294116,
-        "p95_detector_latency_ms": 0.0035280999999999993,
-        "severity_rank_correlation": -0.21227823054343398
+        "false_alarms_per_campaign_day": 2.150323544051767,
+        "mean_detection_delay_intervals": 32.214285714285715,
+        "median_detection_delay_intervals": 36.5,
+        "onset_absolute_error_intervals": 32.214285714285715,
+        "p95_detector_latency_ms": 0.0038550999999999985,
+        "severity_rank_correlation": -0.3010346663605718
       },
       "D3": {
-        "event_recall": 1.0,
+        "event_recall": 0.52,
         "events": 50,
-        "false_alarms_per_campaign_day": 3.57825081252013,
-        "mean_detection_delay_intervals": 10.98,
-        "median_detection_delay_intervals": 10.5,
-        "onset_absolute_error_intervals": 10.98,
-        "p95_detector_latency_ms": 0.7217867499999999,
-        "severity_rank_correlation": -0.21227823054343398
+        "false_alarms_per_campaign_day": 2.9739115158258422,
+        "mean_detection_delay_intervals": 23.46153846153846,
+        "median_detection_delay_intervals": 23.0,
+        "onset_absolute_error_intervals": 23.46153846153846,
+        "p95_detector_latency_ms": 0.72792205,
+        "severity_rank_correlation": -0.3010346663605718
       },
       "D4": {
-        "event_recall": 0.02,
+        "event_recall": 0.36,
         "events": 50,
-        "false_alarms_per_campaign_day": 0.005621760899481743,
-        "mean_detection_delay_intervals": 13.0,
-        "median_detection_delay_intervals": 13.0,
-        "onset_absolute_error_intervals": 13.0,
-        "p95_detector_latency_ms": 0.4051044,
-        "severity_rank_correlation": -0.21227823054343398
+        "false_alarms_per_campaign_day": 0.24173571867771498,
+        "mean_detection_delay_intervals": 38.888888888888886,
+        "median_detection_delay_intervals": 40.0,
+        "onset_absolute_error_intervals": 38.888888888888886,
+        "p95_detector_latency_ms": 0.6389053499999999,
+        "severity_rank_correlation": -0.3010346663605718
       },
       "D5": {
-        "event_recall": 1.0,
+        "event_recall": 0.02,
         "events": 50,
-        "false_alarms_per_campaign_day": 85.36081749773079,
-        "mean_detection_delay_intervals": 0.0,
-        "median_detection_delay_intervals": 0.0,
-        "onset_absolute_error_intervals": 0.0,
-        "p95_detector_latency_ms": 109.41817294999998,
-        "severity_rank_correlation": -0.21227823054343398
+        "false_alarms_per_campaign_day": 0.13773314203730272,
+        "mean_detection_delay_intervals": 7.0,
+        "median_detection_delay_intervals": 7.0,
+        "onset_absolute_error_intervals": 7.0,
+        "p95_detector_latency_ms": 667.9415624,
+        "severity_rank_correlation": -0.3010346663605718
       }
     },
     "cuda": {
@@ -83,6 +83,7 @@
       "device_type": "cuda",
       "gpu_device_id": 0,
       "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "num_gpu": 1,
       "torch": "2.7.1+cu128"
     },
     "eligible": [],
@@ -91,14 +92,16 @@
       "device_type": "cuda",
       "gpu_device_id": 0,
       "model_hashes": {
-        "0.1": "bbf8c466c02f5b7ec21b524f97606bac260142c3674ec4a72ca44056bb9ac4e8",
-        "0.5": "7821c212c31773f659c24b00e475045b541af671e731c3cbc32de0bd20318663",
-        "0.9": "3a947e4b21053c56b9e17aad26b65732212e859ba01fe68ea6db34cd86cbe51e"
+        "0.1": "150eeea444e0d592504ef6076f77fec3c666e38cc3e4782e41cfe204fb89cffe",
+        "0.5": "4cf8699adc87f6a9c08dae6570f5b0018ca84b88107ffe75132092dfe549c376",
+        "0.9": "2b426611d62017aa7a571b09bc33c730f58fa4474784fcc72c40f86ea8067513"
       },
+      "num_gpu": 1,
+      "num_threads": 4,
       "version": "4.7.0"
     },
-    "selected_from_measured_evidence": "D4",
-    "trajectory_sha256": "468a7eff3e6685a9e4763decb55a8293f30da7a0f3cb406e4561c0584ca79c26"
+    "selected_from_measured_evidence": "D5",
+    "trajectory_sha256": "19bb7245504fe9f3c010e443daa89de27803e6a292bb7ff60dc2b6549f2e42f3"
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "reason": "All required detector metrics are measured on true-onset 15-minute trajectories; no detector met both recall and false-alarm constraints.",
@@ -111,6 +114,6 @@
     "artifacts/experiments/E1/REPORT.md"
   ],
   "run_mode": "full",
-  "selected": "D4",
+  "selected": "D5",
   "status": "ITERATE"
 }

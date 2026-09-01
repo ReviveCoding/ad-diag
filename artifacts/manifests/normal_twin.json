@@ -1,10 +1,10 @@
 {
   "acf": {
     "absolute_distance": {
-      "1": 0.0017348993367618526,
-      "4": 0.0030316253811537575,
-      "672": 0.09530469193865365,
-      "96": 0.10773164111259503
+      "1": 0.002801997018190061,
+      "4": 0.002469983866978054,
+      "672": 0.09920583424985074,
+      "96": 0.10859369027126509
     },
     "lags": [
       1,
@@ -19,10 +19,10 @@
       "96": 0.9154748709448712
     },
     "synthetic": {
-      "1": 0.9830877341084001,
-      "4": 0.9423221591618014,
-      "672": 0.6546953080613463,
-      "96": 0.8077432298322762
+      "1": 0.9820206364269719,
+      "4": 0.9417605176476257,
+      "672": 0.6507941657501493,
+      "96": 0.8068811806736061
     }
   },
   "archetypes": {
@@ -42,7 +42,7 @@
       "mean_cost",
       "cost_std"
     ],
-    "model_sha256": "68e535fa2d0206ab643c1d8b8c613178ce5233162c7764b1edcbe824bc2c1162",
+    "model_sha256": "2b862d65b78ffd345b20694c2d163840928400ba54a8727e054bc78bbb8259d8",
     "selected": "KMeans",
     "selection_contract": "highest seed ARI, then silhouette"
   },
@@ -76,10 +76,10 @@
     "anchor_criteo_campaign",
     "anchor_bat_campaign"
   ],
-  "config_sha256": "dd563ba4fb3dd770a2c32d6541bc5b627850bf57ac240ef93805837f0eeb957b",
-  "created_at": "2026-08-31T22:02:29.811436+00:00",
+  "config_sha256": "2704d2e34a8efcbb5bd107f98bcb95188efc62fb38169252fa2832edc80d2edd",
+  "created_at": "2026-09-01T03:28:13.154325+00:00",
   "days": 28,
-  "duration_seconds": 6.164249263000016,
+  "duration_seconds": 6.065776741000036,
   "field_provenance": {
     "campaign_archetype,available_supply,clicks,conversions,ctr,cvr": "Criteo-derived anchor plus synthetic observed telemetry",
     "eligible_requests,submitted_bids,wins,impressions,deal_match_rate,targeting_coverage": "synthetic observed telemetry",
@@ -96,7 +96,7 @@
   "interval_minutes": 15,
   "kind": "normal_twin",
   "output": "artifacts/telemetry/normal_twin.parquet",
-  "output_sha256": "9b48fa8c3e88d553a053ed5a7d2743d01c63df34e58b9563b8180325d9edfc63",
+  "output_sha256": "6caf05354f62df4f203f8e2d92f7f03f981af73cc8485720b2cc7eb94147b1be",
   "partial": false,
   "rows": 1344000,
   "split_campaign_counts": {
@@ -116,5 +116,5 @@
   "status": "COMPLETE",
   "successful_completion": true,
   "timestamp_sorted": true,
-  "version": "normal-twin-v2"
+  "version": "normal-twin-v4"
 }

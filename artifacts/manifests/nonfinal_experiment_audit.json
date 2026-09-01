@@ -1,10 +1,8 @@
 {
-  "created_at": "2026-09-01T01:30:19.621788+00:00",
+  "created_at": "2026-09-01T04:00:29.906604+00:00",
   "final_splits_accessed": false,
   "findings": {
-    "E0": [
-      "failed acceptance: anchor_quality_gate"
-    ],
+    "E0": [],
     "E1": [
       "failed acceptance: detector_gate"
     ],
@@ -22,7 +20,7 @@
     "E0": {
       "acceptance": {
         "acf_distance": true,
-        "anchor_quality_gate": false,
+        "anchor_quality_gate": true,
         "archetype_stability": true,
         "campaign_disjoint": true,
         "chronological": true,
@@ -31,9 +29,7 @@
         "hourly_profile_correlation": true
       },
       "final_splits_accessed": false,
-      "findings": [
-        "failed acceptance: anchor_quality_gate"
-      ],
+      "findings": [],
       "requirements": {
         "artifacts": "archive/profile/twin/split hashes; config/input/candidate/interval/figure/report",
         "checks": "archetype stability; no future/final features; conversion reconciliation",
@@ -42,7 +38,7 @@
         "metrics": "Wasserstein, KS, quantiles, hourly correlation, ACF; KS<=0.25 and median error<=0.25",
         "models": "Criteo anchors; BAT anchors; 1.344M-row normal twin"
       },
-      "status": "ITERATE"
+      "status": "PASS"
     },
     "E1": {
       "acceptance": {

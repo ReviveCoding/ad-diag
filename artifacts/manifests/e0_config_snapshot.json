@@ -1,6 +1,12 @@
 {
   "contract_sha256": "aa3ad502bf6d0b5683e3d4151a99329f50654741e4ff504194a3502d6f767105",
-  "coverage_code_sha256": "4e9cc8fe5cfcea9efa16c2d00cb0d818cf427144b932eb93e3b7daca15387429",
+  "coverage_code_files": {
+    "src/ad_diag/contract_coverage.py": "b2f63fb10deb3c13aed4fd2f4280762f943e12fba104fd469d20b1d32423d646",
+    "src/ad_diag/detectors.py": "9c38df9707eb5db0a3f3ff41eb218194b59f2120318f1ed88b0d4e54143566c2",
+    "src/ad_diag/digital_twin.py": "32b19c0ba48033c2b4c9e262c55316cfd53f41d9d6e5d4dd99387e3cf79e9373",
+    "src/ad_diag/registry_artifacts.py": "4f0427d7f4ce8278fa34e8a602b8fc9edc9f70d58e53cc005627fba5c4236052"
+  },
+  "coverage_code_sha256": "3771d512dd0bb01885ff7f88e8bd463c67127590e448d4a89efb13ad5c34cb0c",
   "experiments_config_sha256": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
   "final_splits_accessed": false,
   "kind": "experiment_config_snapshot",

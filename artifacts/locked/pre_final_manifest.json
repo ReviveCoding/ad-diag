@@ -1,8 +1,8 @@
 {
   "blockers": [],
-  "created_at": "2026-09-01T03:01:18.458214+00:00",
+  "created_at": "2026-09-01T04:00:30.593185+00:00",
   "experiment_statuses": {
-    "E0": "ITERATE",
+    "E0": "PASS",
     "E1": "ITERATE",
     "E2": "PASS",
     "E3": "PASS",
@@ -21,7 +21,6 @@
     "artifacts/manifests/split_full.json": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
   },
   "incomplete": [
-    "E0",
     "E1"
   ],
   "kind": "pre_final",

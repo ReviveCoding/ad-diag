@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import math
@@ -156,13 +157,24 @@ def _write_svg(path: Path, stage: str, labels: list[str], values: list[float]) -
     _atomic_text(path, "\n".join(elements))
 
 
-def finalize_all() -> dict[str, Any]:
+def finalize_stages(stages: tuple[str, ...], *, update_closure: bool = False) -> dict[str, Any]:
     contract_sha = sha(ROOT / "CODEX_AD_DIAG_MASTER_PROMPT.md")
     config_sha = sha(ROOT / "configs/experiments.yaml")
-    code_sha = sha(ROOT / "src/ad_diag/contract_coverage.py")
+    code_paths = (
+        ROOT / "src/ad_diag/contract_coverage.py",
+        ROOT / "src/ad_diag/detectors.py",
+        ROOT / "src/ad_diag/digital_twin.py",
+        ROOT / "src/ad_diag/registry_artifacts.py",
+    )
+    code_hashes = {str(path.relative_to(ROOT)).replace("\\", "/"): sha(path) for path in code_paths}
+    code_sha = hashlib.sha256(
+        json.dumps(code_hashes, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
     summary: dict[str, Any] = {"created_at": now(), "stages": {}, "final_splits_accessed": False}
-    for index in range(10):
-        stage = f"E{index}"
+    unknown = set(stages) - set(CANDIDATES)
+    if unknown:
+        raise ValueError(f"unknown stages: {sorted(unknown)}")
+    for stage in stages:
         result_path = EXP / stage / "result.json"
         result = load_json(result_path, {})
         if not result:
@@ -187,6 +199,7 @@ def finalize_all() -> dict[str, Any]:
                 "contract_sha256": contract_sha,
                 "experiments_config_sha256": config_sha,
                 "coverage_code_sha256": code_sha,
+                "coverage_code_files": code_hashes,
                 "final_splits_accessed": False,
             },
         )
@@ -244,8 +257,13 @@ def finalize_all() -> dict[str, Any]:
         )
         _atomic_text(EXP / stage / "REPORT.md", report)
         summary["stages"][stage] = {"status": result["status"], "registry_artifacts": registry}
-    atomic_json(MAN / "e0_e9_registry_closure.json", summary)
+    if update_closure:
+        atomic_json(MAN / "e0_e9_registry_closure.json", summary)
     return summary
+
+
+def finalize_all() -> dict[str, Any]:
+    return finalize_stages(tuple(f"E{index}" for index in range(10)), update_closure=True)
 
 
 if __name__ == "__main__":

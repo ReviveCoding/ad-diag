@@ -8,6 +8,6 @@
     "upper_95": 0.10495443589637815
   },
   "kind": "statistical_intervals",
-  "metric": "D4.event_recall",
+  "metric": "D5.event_recall",
   "stage": "E1"
 }

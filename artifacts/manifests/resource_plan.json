@@ -31,6 +31,49 @@
   "kind": "resource_plan",
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "profile": "full",
+  "e0_e1_remediation": {
+    "planned": {
+      "e0": {
+        "backend": "CPU/I/O only",
+        "concurrency": 1,
+        "estimated_peak_ram_gb": [
+          2,
+          4
+        ],
+        "estimated_wall_clock_minutes": [
+          1,
+          5
+        ],
+        "rows": 1344000,
+        "threads": 4
+      },
+      "e1": {
+        "backend": "WSL CUDA LightGBM",
+        "concurrency": 1,
+        "estimated_peak_ram_gb": [
+          2,
+          4
+        ],
+        "estimated_peak_vram_gb": 2,
+        "estimated_wall_clock_minutes": [
+          2,
+          8
+        ],
+        "gpu_device_id": 0,
+        "num_gpu": 1,
+        "threads": 4
+      }
+    },
+    "observed": {
+      "e0_wall_clock_minutes_approx": 1.4,
+      "e1_peak_gpu_memory_mib_observed": 332,
+      "e1_peak_gpu_temperature_c_observed": 69,
+      "e1_wall_clock_minutes_approx": 2.0,
+      "gpu_concurrency": 1,
+      "gpu_device": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "resource_limit_triggered": false
+    }
+  },
   "run_mode": "full",
   "status": "PASS"
 }

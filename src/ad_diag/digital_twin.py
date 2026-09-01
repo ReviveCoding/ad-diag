@@ -19,16 +19,24 @@ from sklearn.metrics import adjusted_rand_score, silhouette_score
 from sklearn.mixture import GaussianMixture
 from sklearn.preprocessing import StandardScaler
 
-from ad_diag.detectors import cusum_flags, ewma_flags, pelt_flags
+from ad_diag.detectors import (
+    alarm_onsets,
+    cusum_flags,
+    ewma_flags,
+    pelt_flags,
+    persistent_flags,
+    seasonal_residual_flags,
+)
 from ad_diag.util import ROOT, atomic_json, load_json, now, sha
 
 TWIN_PATH = ROOT / "artifacts/telemetry/normal_twin.parquet"
 TWIN_MANIFEST = ROOT / "artifacts/manifests/normal_twin.json"
 TRAJECTORY_PATH = ROOT / "artifacts/experiments/E1/fault_trajectories.parquet"
 E1_COVERAGE_MANIFEST = ROOT / "artifacts/manifests/e1_trajectory_coverage.json"
+E1_CALIBRATION_PATH = ROOT / "artifacts/experiments/E1/calibration_candidates.json"
 REQUIRED_GPU = "NVIDIA GeForce RTX 4090 Laptop GPU"
-TWIN_VERSION = "normal-twin-v2"
-E1_VERSION = "trajectory-e1-v2"
+TWIN_VERSION = "normal-twin-v4"
+E1_VERSION = "trajectory-e1-v5"
 TWIN_ROWS = 500 * 28 * 96
 TWIN_COLUMNS = [
     "timestamp",
@@ -76,6 +84,22 @@ def autocorrelation(values: np.ndarray, lags: tuple[int, ...]) -> dict[str, floa
         else 0.0
         for lag in lags
     }
+
+
+def cap_campaign_spend(
+    desired_spend: np.ndarray, campaign_index: np.ndarray, remaining_budget: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """Allocate interval spend without exceeding each campaign's remaining budget."""
+    desired = np.maximum(np.asarray(desired_spend, dtype=float), 0.0)
+    campaign = np.asarray(campaign_index, dtype=np.int64)
+    remaining = np.maximum(np.asarray(remaining_budget, dtype=float), 0.0)
+    desired_total = np.bincount(campaign, weights=desired, minlength=len(remaining))
+    scale = np.minimum(1.0, remaining / np.maximum(desired_total, 1e-12))
+    actual = desired * scale[campaign]
+    spent = np.bincount(campaign, weights=actual, minlength=len(remaining))
+    if np.any(spent > remaining + 1e-9):
+        raise RuntimeError("campaign spend allocation exceeded remaining budget")
+    return actual, spent
 
 
 def _fit_archetypes(criteo: pd.DataFrame) -> tuple[np.ndarray, dict[str, Any]]:
@@ -172,7 +196,10 @@ def generate_normal_twin(force: bool = False) -> dict[str, Any]:
     splits = np.asarray(
         ["train"] * 300 + ["dev"] * 50 + ["calibration"] * 50 + ["policy"] * 50 + ["challenge"] * 50
     )
-    base_supply = np.maximum(c["impressions"].to_numpy(float) / (30 * 96) * 1.35, 5.0)
+    # Criteo's campaign volume is the empirical potential-volume anchor. Preserve
+    # that distribution over this twin's 28-day horizon instead of applying an
+    # arbitrary uplift or a floor that overwhelms small campaigns.
+    base_supply = np.maximum(c["impressions"].to_numpy(float) / (28 * 96), 1e-4)
     ctr_base = np.clip(c["ctr"].to_numpy(float), 1e-5, 0.4)
     cvr_impression = np.clip(c["cvr_per_impression"].to_numpy(float), 1e-7, 0.2)
     cvr_click = np.clip(cvr_impression / np.maximum(ctr_base, 1e-5), 1e-5, 0.8)
@@ -214,8 +241,8 @@ def generate_normal_twin(force: bool = False) -> dict[str, Any]:
                 supply_lambda * targeting * participate_probability * win_probability, 1
             )
             spend_ratio = np.clip(wins / expected_wins, 0, 2)
-            actual_spend = np.minimum(target_spend * spend_ratio, remaining[campaign])
-            spent_by_campaign = np.bincount(campaign, weights=actual_spend, minlength=500)
+            desired_spend = target_spend * spend_ratio
+            actual_spend, spent_by_campaign = cap_campaign_spend(desired_spend, campaign, remaining)
             remaining = np.maximum(remaining - spent_by_campaign, 0)
             aggregate_impressions.extend(
                 np.bincount(interval, weights=impressions, minlength=96).astype(float).tolist()
@@ -383,6 +410,306 @@ def _booster_has_cuda_device_zero(booster: lgb.Booster) -> None:
         raise RuntimeError("trajectory LightGBM did not retain CUDA device 0")
 
 
+def _d0_records(
+    groups: list[tuple[Any, pd.DataFrame]], ratio: float, window: int, consecutive: int
+) -> list[dict[str, Any]]:
+    records: list[dict[str, Any]] = []
+    for event_index, (campaign_id, group) in enumerate(groups):
+        normal = group["impressions"].to_numpy(float)
+        onset = 1344 + (event_index % 24)
+        severity = float(0.30 + 0.012 * (event_index % 40))
+        observed = normal.copy()
+        observed[onset:] *= 1.0 - severity
+        observed = np.floor(observed)
+        x_eval, valid_index = trajectory_features(group, observed)
+        actual = observed[valid_index]
+        onset_valid = onset - int(valid_index[0])
+        started = time.perf_counter_ns()
+        raw_flags = seasonal_residual_flags(actual, x_eval[:, 2], ratio=ratio, window=window)
+        flags = persistent_flags(raw_flags, consecutive=consecutive)
+        latency_ms = (time.perf_counter_ns() - started) / 1e6
+        alarm_events = alarm_onsets(flags)
+        post = alarm_events[
+            (alarm_events >= max(onset_valid, 0)) & (alarm_events < onset_valid + 96)
+        ]
+        detected = len(post) > 0
+        delay = int(post[0] - onset_valid) if detected else None
+        records.append(
+            {
+                "event": event_index,
+                "campaign_id": str(campaign_id),
+                "severity": severity,
+                "detected": detected,
+                "delay": delay,
+                "onset_error": delay,
+                "pre_false_alarms": int(np.sum(alarm_events < onset_valid)),
+                "pre_days": onset_valid / 96,
+                "latency_ms": latency_ms,
+                "max_score": float(
+                    np.nanmax(
+                        1.0
+                        - np.convolve(actual, np.ones(window), mode="full")[: len(actual)][
+                            onset_valid : onset_valid + 96
+                        ]
+                        / np.maximum(
+                            np.convolve(x_eval[:, 2], np.ones(window), mode="full")[: len(actual)][
+                                onset_valid : onset_valid + 96
+                            ],
+                            1,
+                        )
+                    )
+                ),
+            }
+        )
+    return records
+
+
+def _trajectory_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
+    delays = [record["delay"] for record in records if record["delay"] is not None]
+    severities = [record["severity"] for record in records]
+    score = [record["max_score"] for record in records]
+    return {
+        "event_recall": float(np.mean([record["detected"] for record in records])),
+        "false_alarms_per_campaign_day": float(
+            sum(record["pre_false_alarms"] for record in records)
+            / sum(record["pre_days"] for record in records)
+        ),
+        "mean_detection_delay_intervals": float(np.mean(delays)) if delays else None,
+        "median_detection_delay_intervals": float(np.median(delays)) if delays else None,
+        "onset_absolute_error_intervals": float(np.mean(delays)) if delays else None,
+        "severity_rank_correlation": float(spearmanr(severities, score).statistic),
+        "p95_detector_latency_ms": float(
+            np.quantile([record["latency_ms"] for record in records], 0.95)
+        ),
+        "events": len(records),
+    }
+
+
+def _select_d0_calibration(
+    groups: list[tuple[Any, pd.DataFrame]],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    candidates: list[dict[str, Any]] = []
+    for ratio in (0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90):
+        for window in (4, 8, 16, 32, 48, 64, 96):
+            for consecutive in (1, 2):
+                metrics = _trajectory_metrics(_d0_records(groups, ratio, window, consecutive))
+                candidates.append(
+                    {
+                        "ratio": ratio,
+                        "window": window,
+                        "consecutive": consecutive,
+                        "metrics": metrics,
+                    }
+                )
+    eligible = [
+        candidate
+        for candidate in candidates
+        if candidate["metrics"]["event_recall"] >= 0.90
+        and candidate["metrics"]["false_alarms_per_campaign_day"] <= 0.25
+        and candidate["metrics"]["median_detection_delay_intervals"] is not None
+        and candidate["metrics"]["median_detection_delay_intervals"] <= 96
+    ]
+    if eligible:
+        selected = min(
+            eligible,
+            key=lambda candidate: (
+                candidate["metrics"]["median_detection_delay_intervals"],
+                candidate["metrics"]["mean_detection_delay_intervals"],
+                candidate["metrics"]["false_alarms_per_campaign_day"],
+                candidate["window"],
+                candidate["consecutive"],
+                candidate["ratio"],
+            ),
+        )
+    else:
+        safe = [
+            candidate
+            for candidate in candidates
+            if candidate["metrics"]["false_alarms_per_campaign_day"] <= 0.25
+        ]
+        pool = safe or candidates
+        selected = min(
+            pool,
+            key=lambda candidate: (
+                -candidate["metrics"]["event_recall"],
+                candidate["metrics"]["false_alarms_per_campaign_day"],
+                candidate["metrics"]["median_detection_delay_intervals"]
+                if candidate["metrics"]["median_detection_delay_intervals"] is not None
+                else float("inf"),
+                candidate["window"],
+                candidate["consecutive"],
+                candidate["ratio"],
+            ),
+        )
+    return selected, candidates
+
+
+def _quantile_residual_cases(
+    groups: list[tuple[Any, pd.DataFrame]], boosters: dict[str, lgb.Booster]
+) -> list[dict[str, Any]]:
+    cases: list[dict[str, Any]] = []
+    for event_index, (campaign_id, group) in enumerate(groups):
+        normal = group["impressions"].to_numpy(float)
+        onset = 1344 + (event_index % 24)
+        severity = float(0.30 + 0.012 * (event_index % 40))
+        observed = normal.copy()
+        observed[onset:] *= 1.0 - severity
+        observed = np.floor(observed)
+        x_eval, valid_index = trajectory_features(group, observed)
+        actual = observed[valid_index]
+        onset_valid = onset - int(valid_index[0])
+        lower = np.asarray(boosters["0.1"].predict(x_eval), float)
+        median = np.asarray(boosters["0.5"].predict(x_eval), float)
+        residual = (median - actual) / np.maximum(median - lower, 1.0)
+        cases.append(
+            {
+                "event": event_index,
+                "campaign_id": str(campaign_id),
+                "severity": severity,
+                "onset_valid": onset_valid,
+                "residual": residual,
+            }
+        )
+    return cases
+
+
+def _d4_records(
+    cases: list[dict[str, Any]], alpha: float, threshold: float
+) -> list[dict[str, Any]]:
+    records: list[dict[str, Any]] = []
+    for case in cases:
+        residual = case["residual"]
+        onset_valid = case["onset_valid"]
+        started = time.perf_counter_ns()
+        flags = ewma_flags(residual, alpha=alpha, threshold=threshold)
+        latency_ms = (time.perf_counter_ns() - started) / 1e6
+        alarm_events = alarm_onsets(flags)
+        post = alarm_events[
+            (alarm_events >= max(onset_valid, 0)) & (alarm_events < onset_valid + 96)
+        ]
+        detected = len(post) > 0
+        delay = int(post[0] - onset_valid) if detected else None
+        records.append(
+            {
+                "event": case["event"],
+                "campaign_id": case["campaign_id"],
+                "severity": case["severity"],
+                "detected": detected,
+                "delay": delay,
+                "onset_error": delay,
+                "pre_false_alarms": int(np.sum(alarm_events < onset_valid)),
+                "pre_days": onset_valid / 96,
+                "latency_ms": latency_ms,
+                "max_score": float(np.nanmax(residual[onset_valid : onset_valid + 96])),
+            }
+        )
+    return records
+
+
+def _select_d4_calibration(
+    groups: list[tuple[Any, pd.DataFrame]], boosters: dict[str, lgb.Booster]
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    cases = _quantile_residual_cases(groups, boosters)
+    candidates: list[dict[str, Any]] = []
+    for alpha in (0.01, 0.02, 0.05, 0.10, 0.20, 0.35, 0.50):
+        for threshold in (0.05, 0.10, 0.15, 0.20, 0.25, 0.50, 0.75, 1.0, 1.5, 2.0, 3.0):
+            metrics = _trajectory_metrics(_d4_records(cases, alpha, threshold))
+            candidates.append({"alpha": alpha, "threshold": threshold, "metrics": metrics})
+    eligible = [
+        candidate
+        for candidate in candidates
+        if candidate["metrics"]["event_recall"] >= 0.90
+        and candidate["metrics"]["false_alarms_per_campaign_day"] <= 0.25
+        and candidate["metrics"]["median_detection_delay_intervals"] is not None
+        and candidate["metrics"]["median_detection_delay_intervals"] <= 96
+    ]
+    if eligible:
+        selected = min(
+            eligible,
+            key=lambda candidate: (
+                candidate["metrics"]["median_detection_delay_intervals"],
+                candidate["metrics"]["mean_detection_delay_intervals"],
+                candidate["metrics"]["false_alarms_per_campaign_day"],
+                candidate["alpha"],
+                candidate["threshold"],
+            ),
+        )
+    else:
+        safe = [
+            candidate
+            for candidate in candidates
+            if candidate["metrics"]["false_alarms_per_campaign_day"] <= 0.25
+        ]
+        pool = safe or candidates
+        selected = min(
+            pool,
+            key=lambda candidate: (
+                -candidate["metrics"]["event_recall"],
+                candidate["metrics"]["false_alarms_per_campaign_day"],
+                candidate["metrics"]["median_detection_delay_intervals"]
+                if candidate["metrics"]["median_detection_delay_intervals"] is not None
+                else float("inf"),
+                candidate["alpha"],
+                candidate["threshold"],
+            ),
+        )
+    return selected, candidates
+
+
+def _eligible_calibration_candidate(candidate: dict[str, Any]) -> bool:
+    metrics = candidate["metrics"]
+    return bool(
+        metrics["event_recall"] >= 0.90
+        and metrics["false_alarms_per_campaign_day"] <= 0.25
+        and metrics["median_detection_delay_intervals"] is not None
+        and metrics["median_detection_delay_intervals"] <= 96
+    )
+
+
+def persist_e1_calibration_evidence(
+    twin_sha256: str,
+    campaigns: int,
+    d0_selected: dict[str, Any],
+    d0_candidates: list[dict[str, Any]],
+    d4_selected: dict[str, Any],
+    d4_candidates: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    payload = {
+        "kind": "e1_calibration_candidates",
+        "status": "COMPLETE",
+        "version": E1_VERSION,
+        "split": "calibration",
+        "campaigns": campaigns,
+        "twin_sha256": twin_sha256,
+        "dev_metrics_used_for_tuning": False,
+        "d0": {"selected": d0_selected, "candidates": d0_candidates},
+        "d4": {"selected": d4_selected, "candidates": d4_candidates},
+    }
+    atomic_json(E1_CALIBRATION_PATH, payload)
+    artifact = str(E1_CALIBRATION_PATH.relative_to(ROOT)).replace("\\", "/")
+    artifact_sha256 = sha(E1_CALIBRATION_PATH)
+
+    def summary(selected: dict[str, Any], candidates: list[dict[str, Any]]) -> dict[str, Any]:
+        return {
+            "split": "calibration",
+            "campaigns": campaigns,
+            "selected": selected,
+            "candidate_count": len(candidates),
+            "eligible_count": sum(
+                _eligible_calibration_candidate(candidate) for candidate in candidates
+            ),
+            "candidate_artifact": artifact,
+            "candidate_artifact_sha256": artifact_sha256,
+            "selection_contract": "fixed acceptance constraints, then median delay, mean delay, false alarms; if none eligible, maximize recall under false-alarm constraint",
+            "dev_metrics_used_for_tuning": False,
+        }
+
+    return {
+        "d0": summary(d0_selected, d0_candidates),
+        "d4": summary(d4_selected, d4_candidates),
+    }
+
+
 def run_trajectory_tournament() -> dict[str, Any]:
     twin = generate_normal_twin()
     gpu = _cuda_identity()
@@ -450,6 +777,19 @@ def run_trajectory_tournament() -> dict[str, Any]:
     candidates: dict[str, list[dict[str, Any]]] = {
         name: [] for name in ("D0", "D1", "D2", "D3", "D4", "D5")
     }
+    calibration_groups = list(
+        frame.loc[frame["split"] == "calibration"].groupby("campaign_id", sort=True)
+    )
+    d0_calibration, d0_calibration_candidates = _select_d0_calibration(calibration_groups)
+    d4_calibration, d4_calibration_candidates = _select_d4_calibration(calibration_groups, boosters)
+    calibration_evidence = persist_e1_calibration_evidence(
+        twin["output_sha256"],
+        len(calibration_groups),
+        d0_calibration,
+        d0_calibration_candidates,
+        d4_calibration,
+        d4_calibration_candidates,
+    )
     dev_groups = list(frame.loc[frame["split"] == "dev"].groupby("campaign_id", sort=True))
     for event_index, (campaign_id, group) in enumerate(dev_groups):
         normal = group["impressions"].to_numpy(float)
@@ -478,7 +818,16 @@ def run_trajectory_tournament() -> dict[str, Any]:
         for name in ("D0", "D1", "D2", "D3", "D4", "D5"):
             started = time.perf_counter_ns()
             if name == "D0":
-                flags = actual < np.maximum(x_eval[:, 2] * 0.70, 1)
+                raw_flags = seasonal_residual_flags(
+                    actual,
+                    x_eval[:, 2],
+                    ratio=d0_calibration["ratio"],
+                    window=d0_calibration["window"],
+                )
+                flags = persistent_flags(
+                    raw_flags,
+                    consecutive=d0_calibration["consecutive"],
+                )
             elif name == "D1":
                 flags = actual < rolling_median - 4.0 * np.maximum(rolling_mad, 1.0)
             elif name == "D2":
@@ -486,14 +835,21 @@ def run_trajectory_tournament() -> dict[str, Any]:
             elif name == "D3":
                 flags = cusum_flags(residual, drift=0.25, threshold=1.5)
             elif name == "D4":
-                flags = ewma_flags(residual, alpha=0.35, threshold=1.0)
+                flags = ewma_flags(
+                    residual,
+                    alpha=d4_calibration["alpha"],
+                    threshold=d4_calibration["threshold"],
+                )
             else:
                 flags = pelt_flags(residual, penalty=2.0, min_size=3)
             flags = np.asarray(flags, bool)
             latency_ms = (time.perf_counter_ns() - started) / 1e6
-            post = np.flatnonzero(flags[max(onset_valid, 0) : onset_valid + 96])
+            alarm_events = alarm_onsets(flags)
+            post = alarm_events[
+                (alarm_events >= max(onset_valid, 0)) & (alarm_events < onset_valid + 96)
+            ]
             detected = len(post) > 0
-            delay = int(post[0]) if detected else None
+            delay = int(post[0] - onset_valid) if detected else None
             candidates[name].append(
                 {
                     "event": event_index,
@@ -502,7 +858,7 @@ def run_trajectory_tournament() -> dict[str, Any]:
                     "detected": detected,
                     "delay": delay,
                     "onset_error": delay,
-                    "pre_false_alarms": int(flags[:onset_valid].sum()),
+                    "pre_false_alarms": int(np.sum(alarm_events < onset_valid)),
                     "pre_days": onset_valid / 96,
                     "latency_ms": latency_ms,
                     "max_score": float(np.nanmax(residual[onset_valid : onset_valid + 96])),
@@ -526,26 +882,7 @@ def run_trajectory_tournament() -> dict[str, Any]:
     temporary = TRAJECTORY_PATH.with_suffix(".parquet.tmp")
     challenge.to_parquet(temporary, index=False)
     os.replace(temporary, TRAJECTORY_PATH)
-    metrics: dict[str, Any] = {}
-    for name, records in candidates.items():
-        delays = [record["delay"] for record in records if record["delay"] is not None]
-        severities = [record["severity"] for record in records]
-        score = [record["max_score"] for record in records]
-        metrics[name] = {
-            "event_recall": float(np.mean([record["detected"] for record in records])),
-            "false_alarms_per_campaign_day": float(
-                sum(record["pre_false_alarms"] for record in records)
-                / sum(record["pre_days"] for record in records)
-            ),
-            "mean_detection_delay_intervals": float(np.mean(delays)) if delays else None,
-            "median_detection_delay_intervals": float(np.median(delays)) if delays else None,
-            "onset_absolute_error_intervals": float(np.mean(delays)) if delays else None,
-            "severity_rank_correlation": float(spearmanr(severities, score).statistic),
-            "p95_detector_latency_ms": float(
-                np.quantile([record["latency_ms"] for record in records], 0.95)
-            ),
-            "events": len(records),
-        }
+    metrics = {name: _trajectory_metrics(records) for name, records in candidates.items()}
     eligible = [
         name
         for name, value in metrics.items()
@@ -614,6 +951,8 @@ def run_trajectory_tournament() -> dict[str, Any]:
         "eligible": eligible,
         "selected": selected,
         "selection_contract": "constraints, then median onset error, mean delay, p95 compute",
+        "d0_calibration": calibration_evidence["d0"],
+        "d4_calibration": calibration_evidence["d4"],
         "cuda": gpu,
         "lightgbm": {
             "version": lgb.__version__,

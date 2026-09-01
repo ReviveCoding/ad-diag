@@ -1,7 +1,7 @@
 {
   "acceptance": {
     "acf_distance": true,
-    "anchor_quality_gate": false,
+    "anchor_quality_gate": true,
     "archetype_stability": true,
     "campaign_disjoint": true,
     "chronological": true,
@@ -17,16 +17,16 @@
     "artifacts/telemetry/normal_twin.parquet",
     "artifacts/anchors/criteo_conversion_reconciliation.json"
   ],
-  "created_at": "2026-09-01T00:52:30.265657+00:00",
+  "created_at": "2026-09-01T03:28:14.093981+00:00",
   "final_splits_accessed": false,
   "kind": "E0",
   "metrics": {
     "acf_qualification": {
       "absolute_distance": {
-        "1": 0.0017348993367618526,
-        "4": 0.0030316253811537575,
-        "672": 0.09530469193865365,
-        "96": 0.10773164111259503
+        "1": 0.002801997018190061,
+        "4": 0.002469983866978054,
+        "672": 0.09920583424985074,
+        "96": 0.10859369027126509
       },
       "lags": [
         1,
@@ -41,10 +41,10 @@
         "96": 0.9154748709448712
       },
       "synthetic": {
-        "1": 0.9830877341084001,
-        "4": 0.9423221591618014,
-        "672": 0.6546953080613463,
-        "96": 0.8077432298322762
+        "1": 0.9820206364269719,
+        "4": 0.9417605176476257,
+        "672": 0.6507941657501493,
+        "96": 0.8068811806736061
       }
     },
     "anchor_comparisons": {
@@ -56,11 +56,11 @@
         "wasserstein": 0.0
       },
       "bat_budget": {
-        "ks": 0.814,
-        "q10_relative_error": 22.398328690807794,
-        "q50_relative_error": 23.159203980099505,
-        "q90_relative_error": 20.877872619829272,
-        "wasserstein": 12156.950797333335
+        "ks": 0.018,
+        "q10_relative_error": 2.0616954960541438e-16,
+        "q50_relative_error": 1.9639102702048097e-16,
+        "q90_relative_error": 3.1102768035022966e-16,
+        "wasserstein": 1.0197709343628956e-13
       },
       "bat_duration": {
         "ks": 0.0,
@@ -70,25 +70,25 @@
         "wasserstein": 0.0
       },
       "bat_pacing": {
-        "ks": 1.0,
-        "q10_relative_error": 0.9484971243381882,
-        "q50_relative_error": 0.9378565632226161,
-        "q90_relative_error": 0.8774638100476825,
-        "wasserstein": 0.9223406989627507
+        "ks": 0.012,
+        "q10_relative_error": 0.0,
+        "q50_relative_error": 0.0,
+        "q90_relative_error": 0.0,
+        "wasserstein": 0.0043214285714285715
       },
       "bat_price": {
-        "ks": 0.082,
-        "q10_relative_error": 0.00025996873856249996,
-        "q50_relative_error": 0.002619926168242754,
-        "q90_relative_error": 0.006116404321790507,
-        "wasserstein": 0.13481095877643545
+        "ks": 0.086,
+        "q10_relative_error": 0.0008751599871611536,
+        "q50_relative_error": 0.002722746225135766,
+        "q90_relative_error": 0.005181889587714837,
+        "wasserstein": 0.1394735919633599
       },
       "criteo_campaign_volume": {
-        "ks": 0.602,
-        "q10_relative_error": 4.232915963417986,
-        "q50_relative_error": 0.34385947599546063,
-        "q90_relative_error": 0.2609524382403916,
-        "wasserstein": 9930.460000000001
+        "ks": 0.01,
+        "q10_relative_error": 0.0035325980295953215,
+        "q50_relative_error": 0.003996644792026447,
+        "q90_relative_error": 0.0007575444281949931,
+        "wasserstein": 74.17999999999998
       }
     },
     "anchor_qualification_thresholds": {
@@ -116,7 +116,7 @@
         "mean_cost",
         "cost_std"
       ],
-      "model_sha256": "68e535fa2d0206ab643c1d8b8c613178ce5233162c7764b1edcbe824bc2c1162",
+      "model_sha256": "2b862d65b78ffd345b20694c2d163840928400ba54a8727e054bc78bbb8259d8",
       "selected": "KMeans",
       "selection_contract": "highest seed ARI, then silhouette"
     },
@@ -221,7 +221,7 @@
     "normal_twin_campaigns": 500,
     "normal_twin_days": 28,
     "normal_twin_rows": 1344000,
-    "normal_twin_sha256": "9b48fa8c3e88d553a053ed5a7d2743d01c63df34e58b9563b8180325d9edfc63",
+    "normal_twin_sha256": "6caf05354f62df4f203f8e2d92f7f03f981af73cc8485720b2cc7eb94147b1be",
     "weekday_profile_correlation": 0.8251573995512392
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
@@ -235,5 +235,5 @@
     "artifacts/experiments/E0/REPORT.md"
   ],
   "run_mode": "full",
-  "status": "ITERATE"
+  "status": "PASS"
 }

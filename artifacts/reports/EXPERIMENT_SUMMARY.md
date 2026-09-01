@@ -2,7 +2,7 @@
 
 | Experiment | Status |
 |---|---|
-| E0 | ITERATE |
+| E0 | PASS |
 | E1 | ITERATE |
 | E2 | PASS |
 | E3 | PASS |

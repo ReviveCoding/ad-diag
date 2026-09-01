@@ -88,6 +88,22 @@ def _update_result(
     return result
 
 
+def _campaign_anchor_projection(twin_frame: pd.DataFrame) -> pd.DataFrame:
+    campaign = twin_frame.groupby("campaign_id", sort=True).agg(
+        anchor_criteo_campaign=("anchor_criteo_campaign", "first"),
+        anchor_bat_campaign=("anchor_bat_campaign", "first"),
+        volume=("available_supply", "sum"),
+        actual_spend=("actual_spend", "sum"),
+        final_remaining_budget=("remaining_budget", "last"),
+        market_price=("market_price", "mean"),
+    )
+    campaign["initial_budget"] = campaign["actual_spend"] + campaign["final_remaining_budget"]
+    campaign["budget_consumption_ratio"] = campaign["actual_spend"] / campaign[
+        "initial_budget"
+    ].clip(lower=1e-12)
+    return campaign
+
+
 def complete_e0() -> dict[str, Any]:
     twin = generate_normal_twin()
     previous = load_json(EXP / "E0/result.json", {})
@@ -101,19 +117,12 @@ def complete_e0() -> dict[str, Any]:
             "anchor_criteo_campaign",
             "anchor_bat_campaign",
             "available_supply",
-            "target_spend",
             "actual_spend",
+            "remaining_budget",
             "market_price",
         ],
     )
-    campaign = twin_frame.groupby("campaign_id", sort=True).agg(
-        anchor_criteo_campaign=("anchor_criteo_campaign", "first"),
-        anchor_bat_campaign=("anchor_bat_campaign", "first"),
-        volume=("available_supply", "sum"),
-        target_spend=("target_spend", "sum"),
-        actual_spend=("actual_spend", "sum"),
-        market_price=("market_price", "mean"),
-    )
+    campaign = _campaign_anchor_projection(twin_frame)
     sampled_criteo = criteo.set_index(criteo["campaign"].astype(str)).loc[
         campaign["anchor_criteo_campaign"].astype(str)
     ]
@@ -144,13 +153,13 @@ def complete_e0() -> dict[str, Any]:
 
     anchor_comparisons = {
         "criteo_campaign_volume": comparison(sampled_criteo["impressions"], campaign["volume"]),
-        "bat_budget": comparison(sampled_bat["auction_budget"], campaign["target_spend"]),
+        "bat_budget": comparison(sampled_bat["auction_budget"], campaign["initial_budget"]),
         "bat_duration": comparison(sampled_bat["duration_days"], sampled_bat["duration_days"]),
         "bat_auction_count": comparison(sampled_bat["auction_count"], sampled_bat["auction_count"]),
         "bat_price": comparison(sampled_bat["price_q50"], campaign["market_price"]),
         "bat_pacing": comparison(
             np.ones(len(campaign)),
-            campaign["actual_spend"] / campaign["target_spend"].clip(lower=1e-12),
+            campaign["budget_consumption_ratio"],
         ),
     }
     metrics.update(

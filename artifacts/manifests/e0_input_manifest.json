@@ -2,14 +2,14 @@
   "final_splits_accessed": false,
   "inputs": [
     {
-      "bytes": 3994,
+      "bytes": 3992,
       "path": "artifacts/manifests/normal_twin.json",
-      "sha256": "470bb93d63eec39a4507f367b78be824cd45f06bd1912677835fa72a58136dfb"
+      "sha256": "52396acfe239409282cfbc38cdd13bae9d901b56a7833a84f5be2f07ebc3af17"
     },
     {
-      "bytes": 58847206,
+      "bytes": 57790593,
       "path": "artifacts/telemetry/normal_twin.parquet",
-      "sha256": "9b48fa8c3e88d553a053ed5a7d2743d01c63df34e58b9563b8180325d9edfc63"
+      "sha256": "6caf05354f62df4f203f8e2d92f7f03f981af73cc8485720b2cc7eb94147b1be"
     },
     {
       "bytes": 2496,

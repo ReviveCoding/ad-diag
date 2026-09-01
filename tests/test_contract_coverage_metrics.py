@@ -1,13 +1,37 @@
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 
 from ad_diag.contract_coverage import (
+    _campaign_anchor_projection,
     _complete_metrics,
     _paired_bootstrap,
     _tune_thresholds,
     expected_calibration_error,
 )
+
+
+def test_campaign_anchor_projection_reconstructs_budget_and_consumption() -> None:
+    frame = pd.DataFrame(
+        {
+            "campaign_id": ["a", "a", "b", "b"],
+            "anchor_criteo_campaign": ["ca", "ca", "cb", "cb"],
+            "anchor_bat_campaign": ["ba", "ba", "bb", "bb"],
+            "available_supply": [4, 6, 3, 7],
+            "actual_spend": [2.0, 8.0, 1.0, 4.0],
+            "remaining_budget": [8.0, 0.0, 9.0, 5.0],
+            "market_price": [2.0, 4.0, 5.0, 7.0],
+        }
+    )
+    projected = _campaign_anchor_projection(frame)
+    assert projected.loc["a", "initial_budget"] == 10.0
+    assert projected.loc["a", "budget_consumption_ratio"] == 1.0
+    assert projected.loc["b", "initial_budget"] == 10.0
+    assert projected.loc["b", "budget_consumption_ratio"] == 0.5
+    assert projected.loc["a", "volume"] == 10
+
+
 from ad_diag.simulator.core import CAUSES
 
 
