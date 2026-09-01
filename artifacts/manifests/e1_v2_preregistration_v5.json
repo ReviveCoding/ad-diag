@@ -1,0 +1,157 @@
+{
+  "protocol_identifier": "ad-diag-e1-v2-quantile-rearrangement-amendment",
+  "protocol_version": "e1-v2-preregistration-v5",
+  "status": "FROZEN",
+  "parent_v4": {
+    "freeze_commit": "dd98bd1e0941517b98257132bc49daaa2ee620b5",
+    "protocol_identifier": "ad-diag-e1-v2-family-lock-amendment",
+    "protocol_sha256": "4ed6af86b4f27f2435530d0ea7511e067bf3dfe8ca2bd51b9acd2b34c038f7e1",
+    "runner_sha256": "53749bb51df975a13d32c62aa32680c095168329e02d7c0c8b8ccb6b519aee08",
+    "lock_schema_sha256": "dc827f10f35884acba2b5f6d2b8f93064f6cc4f2e1673c62d8e0911bd3c924b1",
+    "failed_run_identity": "8a02d1cdb00a4bb8b9bdca86adbb831d575a1236aed70fec8fa0b3bdc185c99f"
+  },
+  "amendment": {
+    "reason": "The frozen v4 D2 evaluator rejected independently trained crossed q10/q90 predictions, while v4 had no preregistered crossing-resolution rule.",
+    "scope": "deterministic pointwise monotone quantile rearrangement and diagnostic/provenance evidence only",
+    "candidate_execution_occurred": false,
+    "model_fitting_occurred": false,
+    "raw_failed_run_predictions_inspected": false,
+    "crossing_statistics_calculated": false,
+    "validation_accessed": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  },
+  "candidate_runner": {
+    "source": "src/ad_diag/e1_v2_candidate_v5.py",
+    "source_sha256": "848633bc047101aa3b660b0063e76a6e7d7118f63dd49afbff312598cdf44456",
+    "runtime_source": "src/ad_diag/e1_v2_candidate_v5_runtime.py",
+    "runtime_source_sha256": "19bb3fe8dbce3bfcd85e6988c6efdf4a3aa04fed7357609b0e21719af3b74516",
+    "cli": {
+      "verify_protocol": "python -m ad_diag.e1_v2_candidate_v5 verify-amended-protocol",
+      "dry_run": "python -m ad_diag.e1_v2_candidate_v5 dry-run --frozen-commit <commit> --protocol-sha256 <sha256>",
+      "execute": "python -m ad_diag.e1_v2_candidate_v5 execute --frozen-commit <commit> --protocol-sha256 <sha256>",
+      "verify_lock": "python -m ad_diag.e1_v2_candidate_v5 verify-lock --frozen-commit <commit> --protocol-sha256 <sha256>"
+    },
+    "generated_outputs": {
+      "namespace": "artifacts/cache/e1_v2_v5",
+      "candidate_lock": "artifacts/cache/e1_v2_v5/candidate_lock.json",
+      "candidate_metrics": "artifacts/cache/e1_v2_v5/candidate_metrics.json",
+      "candidate_case_evidence": "artifacts/cache/e1_v2_v5/candidate_case_evidence.json",
+      "quantile_prediction_evidence": "artifacts/cache/e1_v2_v5/quantile_prediction_evidence.json",
+      "crossing_diagnostics": "artifacts/cache/e1_v2_v5/quantile_crossing_diagnostics.json",
+      "run_manifest": "artifacts/cache/e1_v2_v5/candidate_run.json",
+      "model_root": "artifacts/cache/e1_v2_v5/models"
+    }
+  },
+  "candidate_lock_schema": {
+    "path": "artifacts/manifests/e1_v2_candidate_lock_schema_v5.json",
+    "sha256": "b117e660005b7309a3770d07f700254d9b4a7f3114e94ad90f529e37808806e1"
+  },
+  "candidate_program": {
+    "unchanged_v4_program_sha256": "8c388ad0a15e0f2ef652954bb18e651554d5c12973527dc7015e33941d7897b8",
+    "identities": {
+      "model_training_search_space_sha256": "7388a95ce3e4ce11e65e72e07a0c72b933d6e3b50f13978b111082ac808951c9",
+      "feature_schema_sha256": "7315f55af1d8d4cd8bd0af4836565c54e01f53a2d7442a1f8ab26813b1d3d6c4",
+      "quantile_crossing_policy_sha256": "2feed31e70c673c0323ad54eb5004b2f49f7d7eea2ff72280ead09b16c5b1c52",
+      "detector_evaluation_program_sha256": "649d9719e5cc795d01cf1e3141b1a263bd45ddf98edc27e7722ed42c4ec3d879",
+      "complete_candidate_program_sha256": "f48fca528adbf5226c9e077c533e89d5a8bdebed9e2501efde213c9cd5db5d3e"
+    },
+    "candidate_counts": {"D0": 98, "D1": 54, "D2": 36, "D3": 144, "D4": 360, "D5": 12, "total": 704},
+    "model_configuration_count": 12,
+    "quantiles_per_configuration": [0.1, 0.5, 0.9],
+    "model_artifact_count": 36
+  },
+  "quantile_crossing_policy": {
+    "identifier": "pointwise-monotone-rearrangement-v1",
+    "finite_values_required": true,
+    "input_order": ["raw_q10", "raw_q50", "raw_q90"],
+    "operation": "stable ascending numeric sort at every prediction point",
+    "output_assignment": ["adjusted_q10", "adjusted_q50", "adjusted_q90"],
+    "postcondition": "adjusted_q10 <= adjusted_q50 <= adjusted_q90",
+    "multiset_preserved": true,
+    "applies_before": ["D2", "D3", "D4"],
+    "selection_use": "diagnostics excluded from eligibility, ranking, and tie-breaking"
+  },
+  "crossing_diagnostics_contract": {
+    "prediction_evidence_schema_sha256": "80a90465adf7dde1122166bcfa97ca30ad26385a46202ebe55610ce76a5196a3",
+    "configuration_records": 12,
+    "case_records": 600,
+    "raw_and_adjusted_predictions_retained": true,
+    "selection_use": false
+  },
+  "cache_reuse": {
+    "source_namespace": "artifacts/cache/e1_v2_v4/models",
+    "target_namespace": "artifacts/cache/e1_v2_v5/models",
+    "source_failed_run_manifest_sha256": "7173b9024f9f862eca25cfe3c574bcfa0391fc6fc83c3e7fa842c0d9400fe0d2",
+    "source_partial_cache_inventory_sha256": "ab78a1a400b3053ac379ed7aefb805b6be7c26ddf6b3f1a3959f468991f44ce1",
+    "reusable_bundle_maximum": 11,
+    "copy_policy": "validated byte-for-byte atomic copy with source and target SHA-256 equality",
+    "candidate_metrics_reusable": false,
+    "predictions_reusable": false,
+    "selections_reusable": false,
+    "evaluation_artifacts_reusable": false,
+    "source_environment": {
+      "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "cuda": "12.8",
+      "nccl": "2.26.2",
+      "lightgbm_version": "4.7.0",
+      "lightgbm_library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9",
+      "device_type": "cuda",
+      "gpu_device_id": 0,
+      "num_gpu": 1
+    },
+    "required_checks": [
+      "parent commit and protocol",
+      "failed-run identity",
+      "train input and campaign hashes",
+      "feature schema",
+      "exact model configuration and seed",
+      "CUDA GPU NCCL LightGBM identities",
+      "COMPLETE bundle marker",
+      "exact manifest plus three-model file set",
+      "model SHA-256",
+      "model deserialization",
+      "no partial or temporary file"
+    ]
+  },
+  "frozen_inputs": {
+    "source_sha256": "6caf05354f62df4f203f8e2d92f7f03f981af73cc8485720b2cc7eb94147b1be",
+    "train_partition_sha256": "8756d7731a0cbb1e5c623f2daa3fcba0f2875657d2862e6b7cb4698e1a97e41f",
+    "train_campaign_ids_sha256": "2cba9600ec78405095811b09910b7613342b0ca04d11f1ff58d0c028e10b2f47",
+    "calibration_partition_sha256": "2f2376c371e203ef1978e591273910660adf620f6b9bfa71f9360aaeed8ab8a3",
+    "calibration_campaign_ids_sha256": "f9d9ff21f5a5912315cdd797a548a77b1fb97d9d10f7777aba136582bf3dad3f",
+    "campaign_overlap": 0
+  },
+  "acceptance_gates": {
+    "event_recall_min": 0.9,
+    "false_alarms_per_campaign_day_max": 0.25,
+    "median_detection_delay_intervals_max": 96
+  },
+  "selection_rules": {
+    "family": {
+      "eligible_rule": "all three frozen acceptance gates pass on calibration",
+      "eligible_tie_break": ["median_detection_delay_intervals", "mean_detection_delay_intervals", "false_alarms_per_campaign_day", "p95_detector_latency_ms", "candidate_identity"],
+      "fallback_pool": "nonzero recall satisfying false-alarm gate, else nonzero recall, else all family candidates",
+      "fallback_tie_break": ["negative_event_recall", "median_detection_delay_intervals", "mean_detection_delay_intervals", "false_alarms_per_campaign_day", "p95_detector_latency_ms", "candidate_identity"],
+      "selection_split": "calibration"
+    },
+    "global": {
+      "candidate_pool": "eligible family champions only",
+      "no_eligible_state": "no_eligible_primary",
+      "tie_break": ["median_detection_delay_intervals", "mean_detection_delay_intervals", "false_alarms_per_campaign_day", "p95_detector_latency_ms", "candidate_identity"]
+    }
+  },
+  "access_attestations": {
+    "candidate_execution_occurred": false,
+    "model_fitting_occurred": false,
+    "raw_failed_run_predictions_inspected": false,
+    "validation_accessed": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  },
+  "unresolved_pre_validation_blocker": {
+    "status": "UNRESOLVED",
+    "description": "The separately versioned nine-fault validation constructor still maps distinct fault labels to identical underdelivery semantics.",
+    "candidate_execution_does_not_authorize_validation": true
+  }
+}
