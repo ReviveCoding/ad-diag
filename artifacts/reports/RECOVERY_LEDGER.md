@@ -22,4 +22,4 @@ Process recovery: no WSL command line containing the repository path and no NVID
 
 Power-driver recovery: Windows reports `ACPI\VPC2004\0` status OK with driver `15.11.30.11` from `oem4.inf`. The post-update tensor and native LightGBM CUDA smokes passed on `cuda:0`; see `artifacts/manifests/power_recovery_verification.json`. No driver mutation was performed.
 
-Git recovery: baseline checkpoint `2349639fa67e25f3b8710fabd53c11cbb715223c`; documentation checkpoint `da581421be3bfdc3bed316b88ce1d598f6d89a7b`; post-update recovery checkpoint `d2f6996a51399f0efdd9be0162f93381bd16989b`.
+Git recovery: baseline checkpoint `2349639fa67e25f3b8710fabd53c11cbb715223c`; documentation checkpoint `da581421be3bfdc3bed316b88ce1d598f6d89a7b`; post-update recovery checkpoint `d2f6996a51399f0efdd9be0162f93381bd16989b`; completed E0-E9 remediation checkpoint `871c28a01cb6becae8ab2829e226d758220bc88e`.
