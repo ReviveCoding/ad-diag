@@ -1,0 +1,193 @@
+{
+  "acceptance_gates": {
+    "event_recall_min": 0.9,
+    "false_alarms_per_campaign_day_max": 0.25,
+    "median_detection_delay_intervals_max": 96
+  },
+  "baseline_commit": "a6801ec76dfa896154ad0dfa464881b212f6158c",
+  "candidate_program": {
+    "allowed_families": {
+      "D0": {
+        "features": ["causal_impressions", "lag_96"],
+        "grid": {
+          "consecutive": [1, 2],
+          "ratio": [0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9],
+          "window": [4, 8, 16, 32, 48, 64, 96]
+        }
+      },
+      "D1": {
+        "features": ["causal_impressions", "trailing_median", "trailing_mad"],
+        "grid": {
+          "consecutive": [1, 2, 4],
+          "multiplier": [2.5, 3.0, 3.5, 4.0, 4.5, 5.0],
+          "window": [48, 96, 192]
+        }
+      },
+      "D2": {
+        "features": ["frozen_trajectory_features"],
+        "grid": {
+          "consecutive": [1, 2, 4],
+          "lower_quantile": [0.05, 0.1, 0.15]
+        }
+      },
+      "D3": {
+        "features": ["frozen_quantile_residual"],
+        "grid": {
+          "drift": [0.1, 0.25, 0.5],
+          "threshold": [1.0, 1.5, 2.0, 3.0]
+        }
+      },
+      "D4": {
+        "features": ["frozen_quantile_residual"],
+        "grid": {
+          "alpha": [0.05, 0.1, 0.2, 0.35, 0.5],
+          "threshold": [0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
+        }
+      },
+      "D5": {
+        "features": ["frozen_quantile_residual"],
+        "grid": {
+          "min_size": [3, 6, 12],
+          "penalty": [1.0, 2.0, 4.0, 8.0]
+        }
+      }
+    },
+    "calibration": {
+      "campaign_disjoint": true,
+      "selection_split": "calibration",
+      "thresholds_are_family_specific": true
+    },
+    "compute_budget": {
+      "cpu_threads_max": 4,
+      "gpu_heavy_processes_max": 1,
+      "lightgbm_boosting_rounds": [60, 90, 140],
+      "lightgbm_learning_rate": [0.03, 0.06],
+      "lightgbm_max_bin": 63,
+      "lightgbm_num_leaves": [15, 31],
+      "lightgbm_training_jobs_max": 24,
+      "peak_ram_gib_max": 8,
+      "peak_vram_gib_max": 2,
+      "temporary_disk_gib_max": 1,
+      "wall_clock_minutes_max": 180
+    },
+    "cuda": {
+      "device_type": "cuda",
+      "gpu_device_id": 0,
+      "gpu_name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "num_gpu": 1,
+      "num_threads": 4,
+      "reject_cpu_opencl_intel_or_fallback": true
+    },
+    "features": [
+      "lag_1",
+      "lag_4",
+      "lag_96",
+      "lag_672",
+      "rolling_4",
+      "rolling_16",
+      "rolling_96",
+      "hour",
+      "day_of_week",
+      "campaign_archetype",
+      "historical_volume",
+      "historical_ctr",
+      "historical_cvr",
+      "budget_ratio"
+    ],
+    "fit_split": "train",
+    "lightgbm_model_seeds": [2026090111, 2026090112, 2026090113],
+    "model_selection": {
+      "dev_metrics_used": false,
+      "eligible_rule": "all three unchanged gates pass on calibration",
+      "fallback_rule": "maximize calibration recall among nonzero-recall candidates satisfying the false-alarm gate, then median delay, mean delay, false alarms, compute, stable lexical identity",
+      "primary_is_locked_before_validation_authorization": true,
+      "tie_break_for_eligible": "median delay, mean delay, false alarms, compute, stable lexical identity",
+      "validation_metrics_used": false
+    },
+    "search_space_frozen": true
+  },
+  "candidate_lock_contract": {
+    "campaign_overlap": 0,
+    "dev_metrics_used_for_selection": false,
+    "fit_split": "train",
+    "ignored_generated_artifact": "artifacts/cache/e1_v2/candidate_lock.json",
+    "required_campaign_hashes": ["train_campaign_ids_sha256", "calibration_campaign_ids_sha256"],
+    "search_space_sha256_algorithm": "canonical JSON SHA-256 of candidate_program.allowed_families",
+    "selection_rule": "preregistered_calibration_only",
+    "selection_split": "calibration",
+    "validation_accessed": false
+  },
+  "development_information": {
+    "all_previously_observed_calibration_results": true,
+    "all_previously_observed_dev_results": true,
+    "all_previously_observed_train_results": true,
+    "future_validation_may_not_change_candidate_lock": true
+  },
+  "kind": "e1_v2_preregistration",
+  "one_shot": {
+    "authorization_receipt_required": true,
+    "candidate_lock_required": true,
+    "command": "python -m ad_diag.e1_v2 evaluate-once --authorization-receipt <receipt.json> --candidate-lock <lock.json> --frozen-commit <commit>",
+    "evaluation_scope": "the single calibration-selected primary; other families cannot replace it",
+    "exact_clean_preregistration_commit_required": true,
+    "interruption_policy": "resume only the identical protocol, commit, candidate, validation bundle, and ledger identity; never alter configuration",
+    "result_publication": "temporary-file, flush, fsync, atomic replace, then COMPLETE ledger",
+    "validation_result_generated": false
+  },
+  "previous_e1_v5": {
+    "dev_metrics": {
+      "event_recall": 0.86,
+      "false_alarms_per_campaign_day": 0.17708546833367492,
+      "median_detection_delay_intervals": 42.0
+    },
+    "result_sha256": "348ac9f2558b13a8042bd72a9d3606ab62ccf2e3e652cdb3ec0773e3a11c8b9b",
+    "selected": "D0",
+    "status": "ITERATE",
+    "trajectory_sha256": "19bb7245504fe9f3c010e443daa89de27803e6a292bb7ff60dc2b6549f2e42f3"
+  },
+  "protocol_version": "e1-v2-preregistration-v1",
+  "replacement_final": {
+    "data_created": false,
+    "data_inspected": false,
+    "protocol_document": "artifacts/reports/SEALED_REPLACEMENT_FINAL_PROTOCOL.md",
+    "required_because_legacy_protected_count_metadata_was_disclosed": true
+  },
+  "status": "FROZEN",
+  "validation": {
+    "campaign_id_algorithm": "e1v2-validation- + first 20 lowercase hex characters of SHA256('ad-diag:e1-v2:campaign:v1\\0' + decimal master seed + '\\0' + zero-based campaign index)",
+    "campaigns": 120,
+    "construction_algorithm": "e1-v2-generator-v1: sort frozen train campaigns lexically; use NumPy PCG64 with the derived construction seed; uniformly sample one source campaign per validation campaign with replacement; draw a lognormal(0,0.15) campaign scale and Poisson(source impressions * scale) independently by interval; inject the preregistered fault; draw clicks binomial(observed impressions, source CTR) and conversions binomial(clicks, source CVR); scale remaining budget by lognormal(0,0.05); emit intervals in chronological order",
+    "days": 28,
+    "evaluated": false,
+    "fault_contract": {
+      "families": 9,
+      "assignment_algorithm": "digest = SHA256('ad-diag:e1-v2:fault:v1\\0' + decimal derived fault-assignment seed + '\\0' + zero-based campaign index); onset = 1344 + big-endian digest[0:2] modulo 672; family = big-endian digest[2:4] modulo 9; severity index = big-endian digest[4:6] modulo 20",
+      "onset_algorithm": "1344 + big-endian digest[0:2] modulo 672",
+      "post_onset_scoring_window_intervals": 96,
+      "severity_grid": [0.3, 0.324, 0.348, 0.372, 0.396, 0.42, 0.444, 0.468, 0.492, 0.516, 0.54, 0.564, 0.588, 0.612, 0.636, 0.66, 0.684, 0.708, 0.732, 0.756],
+      "single_fault_per_campaign": true
+    },
+    "generated": false,
+    "interval_minutes": 15,
+    "intervals_per_campaign": 2688,
+    "leakage_barrier": {
+      "campaign_namespace_disjoint": true,
+      "forbidden_access_purposes": ["training", "calibration", "tuning", "model_selection", "development_reporting"],
+      "generation_after_authorization_only": true,
+      "permitted_access_purposes": ["authorized_construction", "one_shot_evaluation"],
+      "validation_metrics_for_selection": false
+    },
+    "seed_derivation": {
+      "algorithm": "SHA256('ad-diag:e1-v2:v1\\0' + decimal master seed + '\\0' + ASCII purpose), first four digest bytes interpreted as big-endian uint32",
+      "derived": {
+        "bootstrap-ci": 1892406952,
+        "campaign-order": 97066502,
+        "fault-assignment": 795248930,
+        "validation-construction": 3033218192
+      },
+      "master_seed": 2026090101
+    },
+    "source": "fresh E10-independent non-final synthetic generation from frozen train-only telemetry distributions",
+    "total_rows": 322560
+  }
+}
