@@ -2,9 +2,9 @@
   "final_splits_accessed": false,
   "inputs": [
     {
-      "bytes": 6079,
+      "bytes": 6114,
       "path": "artifacts/manifests/e1_trajectory_coverage.json",
-      "sha256": "2ebdf58159f1c599ee94d0c8c39a082561af328f16c657dee24b845950a78861"
+      "sha256": "e900fcc33e0e426e41f30f2998ed322625bb64f965ec38a797ee39981e86be58"
     },
     {
       "bytes": 195066,
@@ -13,6 +13,6 @@
     }
   ],
   "kind": "experiment_input_manifest",
-  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
   "stage": "E1"
 }

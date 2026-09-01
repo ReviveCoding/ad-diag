@@ -4,7 +4,7 @@
     {
       "bytes": 729,
       "path": "artifacts/manifests/c5_router_lock.json",
-      "sha256": "da725d58948332831158fbb0018649fe28aeb9d8fa21580cb0209094ac452f68"
+      "sha256": "c5e857bf93c95b088b416fa10690baae4744be064aa896b0f572e56b9ec7f306"
     },
     {
       "bytes": 89499,
@@ -13,6 +13,6 @@
     }
   ],
   "kind": "experiment_input_manifest",
-  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
   "stage": "E5"
 }

@@ -4,20 +4,20 @@
     {
       "bytes": 17665,
       "path": "artifacts/manifests/e2_calibration.json",
-      "sha256": "db4fe58df3c8642064c13d79f44d3f3f5ac530bdc9928cec13c3d3e17bf969f1"
+      "sha256": "3c579513fd71923f6bfd998a6684af39d1bbd28f31f04bf35e1d780b0f402c29"
     },
     {
-      "bytes": 1524,
+      "bytes": 1559,
       "path": "artifacts/manifests/gpu_worker_benchmark.json",
-      "sha256": "2a5183f659c0d1cc9208d0c8f1ad1220e0b7599be11ce9b86dbb066447a3874d"
+      "sha256": "36c47275bae241933b5f322c7bacad7cf4030d5a4312677ca1fef236db8e3740"
     },
     {
       "bytes": 3355,
       "path": "artifacts/manifests/rca_lock.json",
-      "sha256": "2677aae30aa9017198e8502914ec0d09f61166122c26ef591d0bf98dbc951417"
+      "sha256": "0fa444362d21e6174b38705349c4bcbddd4b2fa143e5645cf933bb87a04a91f0"
     }
   ],
   "kind": "experiment_input_manifest",
-  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
   "stage": "E2"
 }

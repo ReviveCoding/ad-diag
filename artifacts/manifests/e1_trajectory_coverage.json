@@ -59,7 +59,7 @@
   },
   "eligible": [],
   "events": 50,
-  "fallback_rule": "lowest false-alarm rate among nonzero-recall detectors, then recall and compute",
+  "fallback_rule": "maximize recall among nonzero-recall detectors satisfying the fixed false-alarm constraint, then delay and compute",
   "final_splits_accessed": false,
   "forecast_features": [
     "lag_1",
@@ -158,7 +158,7 @@
   "partial": false,
   "raw_campaign_id_feature": false,
   "repeated_prediction_max_abs_difference": 0.0,
-  "selected": "D5",
+  "selected": "D0",
   "selection_contract": "constraints, then median onset error, mean delay, p95 compute",
   "status": "COMPLETE",
   "successful_completion": true,

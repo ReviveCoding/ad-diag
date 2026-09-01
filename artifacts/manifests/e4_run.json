@@ -1,7 +1,7 @@
 {
-  "completed_at": "2026-08-31T20:20:08.875676+00:00",
-  "created_at": "2026-08-31T20:20:08.883122+00:00",
-  "dataset_sha256": "75a62d1c1c6543a8c8ccdbe3133e769574ccfe3afb347af8bff4990b1fa2d43b",
+  "completed_at": "2026-09-01T04:37:00.553463+00:00",
+  "created_at": "2026-09-01T04:37:00.558770+00:00",
+  "dataset_sha256": "4cdb72b787056eb6ed5c11f7d061bf3a34ada01d6d67a6cd5ef262e6f7d2a639",
   "evaluator_schema_version": "e4-evaluator-v2",
   "generation_config": {
     "device": "cuda",
@@ -17,7 +17,7 @@
   "model_id": "Qwen/Qwen3-4B",
   "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
   "output_rows": 1800,
-  "output_sha256": "992368331b472291a18e1e66d94305bb7a70145aae84ad33bace03a5401a45da",
+  "output_sha256": "6ee1c0458644b6b123afbdd58de53979dee0c7e860c6f46359da7140bcd50d80",
   "partial": false,
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "prompt_schema_version": "e4-prompt-v3",
@@ -51,8 +51,8 @@
     "torch_cuda_version": "12.8",
     "torch_version": "2.7.1+cu128"
   },
-  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
-  "started_at": "2026-08-31T20:10:01.401275+00:00",
+  "split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+  "started_at": "2026-09-01T04:36:12.471000+00:00",
   "status": "COMPLETE",
   "successful_completion": true,
   "tokenizer_revision": "1cfa9a7208912126459214e8b04321603b3df60c"

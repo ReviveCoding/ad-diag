@@ -1,6 +1,6 @@
 {
   "b4_cache_reused_from_e6": true,
-  "completed_at": "2026-09-01T00:47:45.096540+00:00",
+  "completed_at": "2026-09-01T04:53:32.748626+00:00",
   "e4_generation_modified": false,
   "final_splits_accessed": false,
   "identity": {
@@ -10,7 +10,7 @@
     "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
     "prompt_schema_version": "e4-prompt-v3",
     "source_split": "policy",
-    "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+    "split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc"
   },
   "kind": "e9_agent_policy",
   "output_sha256": "9276feb66490de14c4e7e00b4a081c7959e7c8cb19a6305ad7c627f419210a00",

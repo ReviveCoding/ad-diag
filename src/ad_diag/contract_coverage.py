@@ -33,7 +33,7 @@ from ad_diag.diagnostic_tools import (
     registry_sha256,
     tool_supported_causes,
 )
-from ad_diag.digital_twin import E1_COVERAGE_MANIFEST, generate_normal_twin
+from ad_diag.digital_twin import E1_COVERAGE_MANIFEST, generate_normal_twin, select_e1_candidate
 from ad_diag.pipeline import (
     CACHE,
     EXP,
@@ -229,42 +229,10 @@ def complete_e1() -> dict[str, Any]:
     if coverage.get("status") != "COMPLETE":
         raise RuntimeError("E1 trajectory coverage is incomplete")
     metrics = coverage["metrics"]
-    eligible = [
-        name
-        for name, value in metrics.items()
-        if value["event_recall"] >= 0.90
-        and value["false_alarms_per_campaign_day"] <= 0.25
-        and value["median_detection_delay_intervals"] is not None
-        and value["median_detection_delay_intervals"] <= 96
-    ]
-    if eligible:
-        selected = min(
-            eligible,
-            key=lambda name: (
-                metrics[name]["median_detection_delay_intervals"],
-                metrics[name]["mean_detection_delay_intervals"],
-                metrics[name]["p95_detector_latency_ms"],
-                name,
-            ),
-        )
-    else:
-        nonzero = [name for name, value in metrics.items() if value["event_recall"] > 0]
-        selected = min(
-            nonzero,
-            key=lambda name: (
-                metrics[name]["false_alarms_per_campaign_day"],
-                -metrics[name]["event_recall"],
-                metrics[name]["p95_detector_latency_ms"],
-                name,
-            ),
-        )
+    selected, eligible, fallback_rule = select_e1_candidate(metrics)
     coverage["eligible"] = eligible
     coverage["selected"] = selected
-    coverage["fallback_rule"] = (
-        None
-        if eligible
-        else "lowest false-alarm rate among nonzero-recall detectors, then recall and compute"
-    )
+    coverage["fallback_rule"] = fallback_rule
     atomic_json(E1_COVERAGE_MANIFEST, coverage)
     acceptance = {
         "all_d0_d5_measured": set(metrics) == {"D0", "D1", "D2", "D3", "D4", "D5"},
@@ -610,7 +578,7 @@ def complete_e2() -> dict[str, Any]:
         "architecture_source_split": "dev",
         "final_splits_accessed": False,
         "policy_metrics": _complete_metrics(y_policy, policy_probability, thresholds),
-        "split_manifest_sha256": sha(MAN / "split_full.json"),
+        "split_manifest_sha256": sha(MAN / "split_full_nonfinal.json"),
     }
     atomic_json(MAN / "e2_calibration.json", calibration_artifact)
     concurrency_artifact = {
@@ -839,6 +807,13 @@ def complete_e4() -> dict[str, Any]:
     _write_parquet_atomic(traces, EXP / "E4/tool_traces.parquet")
     result = load_json(EXP / "E4/result.json", {})
     metrics = dict(result["metrics"])
+    for candidate, group in output.groupby("candidate"):
+        metrics[str(candidate)].update(
+            {
+                "p50_latency_ms": float(group["latency_ms"].quantile(0.50)),
+                "p95_latency_ms": float(group["latency_ms"].quantile(0.95)),
+            }
+        )
     for candidate, group in traces.groupby("candidate"):
         metrics[str(candidate)].update(
             {
@@ -870,6 +845,10 @@ def complete_e4() -> dict[str, Any]:
         "required_tool_metrics": all(
             "relevant_tool_call_rate" in metrics[name]
             and "redundant_tool_call_rate" in metrics[name]
+            for name in ("B3", "B4")
+        ),
+        "latency_quantiles_complete": all(
+            "p50_latency_ms" in metrics[name] and "p95_latency_ms" in metrics[name]
             for name in ("B3", "B4")
         ),
     }
@@ -1023,7 +1002,7 @@ def complete_e5() -> dict[str, Any]:
         "selected": selected,
         "grid_rows": len(candidates),
         "policy_incidents": len(policy),
-        "split_manifest_sha256": sha(MAN / "split_full.json"),
+        "split_manifest_sha256": sha(MAN / "split_full_nonfinal.json"),
         "e4_output_sha256": load_json(MAN / "e4_run.json")["output_sha256"],
         "final_splits_accessed": False,
     }
@@ -1728,7 +1707,6 @@ def _agent_policy_outputs(policy: list[dict[str, Any]]) -> tuple[pd.DataFrame, d
     from ad_diag.agents.runtime import (
         EVALUATOR_SCHEMA_VERSION,
         PROMPT_SCHEMA_VERSION,
-        LocalQwen,
         evaluate_agents_batched,
     )
 
@@ -1742,7 +1720,7 @@ def _agent_policy_outputs(policy: list[dict[str, Any]]) -> tuple[pd.DataFrame, d
         "evaluator_schema_version": EVALUATOR_SCHEMA_VERSION,
         "source_split": "policy",
         "incident_ids_sha256": _hash_json([row["incident_id"] for row in policy]),
-        "split_manifest_sha256": sha(MAN / "split_full.json"),
+        "split_manifest_sha256": sha(MAN / "split_full_nonfinal.json"),
     }
     checkpoint = load_json(checkpoint_path, {})
     if (
@@ -1762,7 +1740,9 @@ def _agent_policy_outputs(policy: list[dict[str, Any]]) -> tuple[pd.DataFrame, d
             "started_at": now(),
         },
     )
-    model = LocalQwen(str(model_info["path"]), str(model_info["revision"]))
+    from ad_diag.pipeline import _qwen_runtime
+
+    model = _qwen_runtime(model_info)
     outputs = evaluate_agents_batched(
         model,
         policy,

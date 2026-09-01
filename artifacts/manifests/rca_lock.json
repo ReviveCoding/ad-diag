@@ -1,5 +1,5 @@
 {
-  "calibration_sha256": "db4fe58df3c8642064c13d79f44d3f3f5ac530bdc9928cec13c3d3e17bf969f1",
+  "calibration_sha256": "3c579513fd71923f6bfd998a6684af39d1bbd28f31f04bf35e1d780b0f402c29",
   "candidate_id": "B2-r0-v1",
   "contract_coverage": "COMPLETE",
   "created_at": "2026-08-31T20:06:48.404960+00:00",
@@ -39,7 +39,7 @@
     "pci_bus_id": "00000000:01:00.0",
     "selected_device_id": 0
   },
-  "gpu_worker_benchmark_sha256": "2a5183f659c0d1cc9208d0c8f1ad1220e0b7599be11ce9b86dbb066447a3874d",
+  "gpu_worker_benchmark_sha256": "36c47275bae241933b5f322c7bacad7cf4030d5a4312677ca1fef236db8e3740",
   "gpu_workers": 2,
   "kind": "rca_lock",
   "lightgbm_build": {

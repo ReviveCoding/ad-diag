@@ -4,7 +4,7 @@
     {
       "bytes": 1621,
       "path": "artifacts/manifests/e9_agent_policy.json",
-      "sha256": "04ccff29d5d0ca153d50b977a1555daee9b73059e4dfcbfd6ccdf6b5ad1c2d47"
+      "sha256": "4d6127c58f7eba73b4e7cab671d8131aad3fff08ac37daf49cdde16e510fae57"
     },
     {
       "bytes": 1213,
@@ -18,6 +18,6 @@
     }
   ],
   "kind": "experiment_input_manifest",
-  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
   "stage": "E9"
 }

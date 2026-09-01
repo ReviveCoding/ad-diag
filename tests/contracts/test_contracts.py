@@ -16,6 +16,12 @@ def test_campaign_disjoint():
         seen |= s
 
 
+def test_selective_generation_materializes_only_requested_nonfinal_roles():
+    rows = generate_incidents("smoke", roles=("train", "dev", "calibration", "policy"))
+    assert len(rows) == 300
+    assert {row["split"] for row in rows} == {"train", "dev", "calibration", "policy"}
+
+
 def test_crn_replay_identical():
     i = generate_incidents("smoke", 400)[0]
     assert replay(i, ["NO_ACTION"], "x") == replay(i, ["NO_ACTION"], "x")

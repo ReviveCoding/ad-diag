@@ -27,6 +27,48 @@ CANDIDATES = {
     "E9": ["B0", "B1", "B2", "B3", "B4", "C5"],
 }
 
+COMMON_CODE_PATHS = (
+    "src/ad_diag/contract_coverage.py",
+    "src/ad_diag/registry_artifacts.py",
+    "src/ad_diag/util.py",
+)
+
+STAGE_CODE_PATHS = {
+    "E0": ("src/ad_diag/digital_twin.py",),
+    "E1": ("src/ad_diag/detectors.py", "src/ad_diag/digital_twin.py"),
+    "E2": ("src/ad_diag/pipeline.py", "src/ad_diag/simulator/core.py"),
+    "E3": ("src/ad_diag/pipeline.py", "src/ad_diag/simulator/core.py"),
+    "E4": (
+        "src/ad_diag/agents/runtime.py",
+        "src/ad_diag/diagnostic_tools.py",
+        "src/ad_diag/pipeline.py",
+        "src/ad_diag/simulator/core.py",
+    ),
+    "E5": ("src/ad_diag/pipeline.py", "src/ad_diag/simulator/core.py"),
+    "E6": (
+        "src/ad_diag/agents/runtime.py",
+        "src/ad_diag/pipeline.py",
+        "src/ad_diag/simulator/core.py",
+    ),
+    "E7": (
+        "src/ad_diag/governance.py",
+        "src/ad_diag/pipeline.py",
+        "src/ad_diag/retrieval/__init__.py",
+        "src/ad_diag/retrieval/runtime.py",
+        "src/ad_diag/simulator/core.py",
+    ),
+    "E8": (
+        "src/ad_diag/governance.py",
+        "src/ad_diag/retrieval/__init__.py",
+        "src/ad_diag/retrieval/runtime.py",
+    ),
+    "E9": (
+        "src/ad_diag/agents/runtime.py",
+        "src/ad_diag/pipeline.py",
+        "src/ad_diag/simulator/core.py",
+    ),
+}
+
 
 def wilson_interval(point: float, n: int, z: float = 1.959963984540054) -> dict[str, Any]:
     if n <= 0 or not 0 <= point <= 1:
@@ -160,21 +202,16 @@ def _write_svg(path: Path, stage: str, labels: list[str], values: list[float]) -
 def finalize_stages(stages: tuple[str, ...], *, update_closure: bool = False) -> dict[str, Any]:
     contract_sha = sha(ROOT / "CODEX_AD_DIAG_MASTER_PROMPT.md")
     config_sha = sha(ROOT / "configs/experiments.yaml")
-    code_paths = (
-        ROOT / "src/ad_diag/contract_coverage.py",
-        ROOT / "src/ad_diag/detectors.py",
-        ROOT / "src/ad_diag/digital_twin.py",
-        ROOT / "src/ad_diag/registry_artifacts.py",
-    )
-    code_hashes = {str(path.relative_to(ROOT)).replace("\\", "/"): sha(path) for path in code_paths}
-    code_sha = hashlib.sha256(
-        json.dumps(code_hashes, sort_keys=True, separators=(",", ":")).encode()
-    ).hexdigest()
     summary: dict[str, Any] = {"created_at": now(), "stages": {}, "final_splits_accessed": False}
     unknown = set(stages) - set(CANDIDATES)
     if unknown:
         raise ValueError(f"unknown stages: {sorted(unknown)}")
     for stage in stages:
+        code_relatives = tuple(dict.fromkeys((*COMMON_CODE_PATHS, *STAGE_CODE_PATHS[stage])))
+        code_hashes = {relative: sha(ROOT / relative) for relative in code_relatives}
+        code_sha = hashlib.sha256(
+            json.dumps(code_hashes, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
         result_path = EXP / stage / "result.json"
         result = load_json(result_path, {})
         if not result:
@@ -209,7 +246,7 @@ def finalize_stages(stages: tuple[str, ...], *, update_closure: bool = False) ->
                 "kind": "experiment_input_manifest",
                 "stage": stage,
                 "inputs": input_rows,
-                "split_manifest_sha256": sha(MAN / "split_full.json"),
+                "split_manifest_sha256": sha(MAN / "split_full_nonfinal.json"),
                 "final_splits_accessed": False,
             },
         )

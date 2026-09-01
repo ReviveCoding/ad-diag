@@ -1,0 +1,70 @@
+{
+  "additional_experiment_run": false,
+  "artifacts": {
+    "calibration": {
+      "dev_metrics_used_for_tuning": false,
+      "path": "artifacts/experiments/E1/calibration_candidates.json",
+      "sha256": "d5f9608a6cc70aad6f4bf749be178339f6aab3cfcd56cff508596d77a22eea1f"
+    },
+    "coverage": {
+      "path": "artifacts/manifests/e1_trajectory_coverage.json",
+      "sha256": "e900fcc33e0e426e41f30f2998ed322625bb64f965ec38a797ee39981e86be58"
+    },
+    "result": {
+      "path": "artifacts/experiments/E1/result.json",
+      "sha256": "60608ef24a01b1da628e164836db8b7689475695ba7aebc494d18e89513d1ae5"
+    },
+    "trajectory": {
+      "path": "artifacts/experiments/E1/fault_trajectories.parquet",
+      "sha256": "19bb7245504fe9f3c010e443daa89de27803e6a292bb7ff60dc2b6549f2e42f3"
+    }
+  },
+  "checkpoint_commit": "9c958e735c5d97fc174de02ce1d3754ab69e19a8",
+  "conclusion": "No omitted detector or remaining independently justified implementation defect was found. E1 remains ITERATE; further changes based on observed dev performance would be dev-set overfitting.",
+  "concrete_defect": "The old fallback minimized false alarms again after the noncompensatory false-alarm constraint was already satisfied, selecting an almost inert detector.",
+  "correction": "Keep false alarms <=0.25 as a hard fallback constraint, then maximize recall; break ties by delay and compute. This matches the pre-existing calibration fallback.",
+  "created_at": "2026-09-01T04:24:47.142256+00:00",
+  "cuda": {
+    "cuda": "12.8",
+    "device_type": "cuda",
+    "gpu_device_id": 0,
+    "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "num_gpu": 1,
+    "torch": "2.7.1+cu128"
+  },
+  "detectors_or_hyperparameters_changed": false,
+  "dev_metrics_used_for_detector_tuning": false,
+  "eligible": [],
+  "fixed_gates": {
+    "event_recall_min": 0.9,
+    "false_alarms_per_campaign_day_max": 0.25,
+    "median_detection_delay_intervals_max": 96
+  },
+  "kind": "e1_independent_defect_audit",
+  "lightgbm": {
+    "device_type": "cuda",
+    "gpu_device_id": 0,
+    "model_hashes": {
+      "0.1": "150eeea444e0d592504ef6076f77fec3c666e38cc3e4782e41cfe204fb89cffe",
+      "0.5": "4cf8699adc87f6a9c08dae6570f5b0018ca84b88107ffe75132092dfe549c376",
+      "0.9": "2b426611d62017aa7a571b09bc33c730f58fa4474784fcc72c40f86ea8067513"
+    },
+    "num_gpu": 1,
+    "num_threads": 4,
+    "version": "4.7.0"
+  },
+  "protected_splits_accessed": false,
+  "selected_fallback": "D0",
+  "selected_metrics": {
+    "event_recall": 0.86,
+    "events": 50,
+    "false_alarms_per_campaign_day": 0.17708546833367492,
+    "mean_detection_delay_intervals": 39.604651162790695,
+    "median_detection_delay_intervals": 42.0,
+    "onset_absolute_error_intervals": 39.604651162790695,
+    "p95_detector_latency_ms": 0.40003154999999996,
+    "severity_rank_correlation": -0.3010346663605718
+  },
+  "status": "ITERATE",
+  "thresholds_changed": false
+}

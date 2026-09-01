@@ -240,9 +240,9 @@ def calibrate() -> None:
 @simulator_app.command("generate")
 def generate(profile: str = "full") -> None:
     resource_plan(profile)
-    incidents = _pipeline_call("generate_full_benchmark", profile)
+    incidents = _pipeline_call("generate_nonfinal_benchmark", profile)
     if not isinstance(incidents, list):
-        raise TypeError("generate_full_benchmark returned a non-list result")
+        raise TypeError("generate_nonfinal_benchmark returned a non-list result")
     typer.echo(f"{len(incidents)} incidents generated")
 
 
@@ -349,7 +349,7 @@ def preflight() -> None:
     incomplete = [key for key, value in statuses.items() if value != "PASS"]
     status = "HOLD" if blockers or incomplete else "READY"
     entries = [
-        MAN / "split_full.json",
+        MAN / "split_full_nonfinal.json",
         MAN / "lightgbm_backend_lock.json",
         MAN / "rca_lock.json",
         MAN / "detector_lock.json",
@@ -391,7 +391,7 @@ def evidence_verify() -> None:
         MAN / "hardware.json",
         MAN / "resource_plan.json",
         MAN / "data_lock.json",
-        MAN / "split_full.json",
+        MAN / "split_full_nonfinal.json",
         MAN / "lightgbm_backend_lock.json",
         LOCK / "pre_final_manifest.json",
     ]
@@ -405,7 +405,35 @@ def evidence_verify() -> None:
         for key, value in statuses.items()
         if value == "PASS" and not load_json(EXP / key / "result.json", {}).get("metrics")
     ]
-    status = "PASS" if not missing and not placeholder else "HOLD"
+    hash_mismatches: list[str] = []
+    missing_registry_artifacts: list[str] = []
+    current_split_sha = sha(MAN / "split_full_nonfinal.json")
+    for index in range(10):
+        stage = f"E{index}"
+        result = load_json(EXP / stage / "result.json", {})
+        for relative in result.get("registry_artifacts", []):
+            if not (ROOT / relative).is_file():
+                missing_registry_artifacts.append(str(relative))
+        input_manifest = load_json(MAN / f"e{index}_input_manifest.json", {})
+        if input_manifest.get("split_manifest_sha256") != current_split_sha:
+            hash_mismatches.append(f"{stage}:split_manifest")
+        for row in input_manifest.get("inputs", []):
+            path = ROOT / str(row["path"])
+            if not path.is_file() or sha(path) != row.get("sha256"):
+                hash_mismatches.append(f"{stage}:{row['path']}")
+        config = load_json(MAN / f"e{index}_config_snapshot.json", {})
+        for relative, expected in config.get("coverage_code_files", {}).items():
+            path = ROOT / str(relative)
+            if not path.is_file() or sha(path) != expected:
+                hash_mismatches.append(f"{stage}:{relative}")
+    status = (
+        "PASS"
+        if not missing
+        and not placeholder
+        and not hash_mismatches
+        and not missing_registry_artifacts
+        else "HOLD"
+    )
     atomic_json(
         MAN / "evidence_verification.json",
         artifact_manifest(
@@ -413,7 +441,11 @@ def evidence_verify() -> None:
             status,
             missing=missing,
             empty_pass_artifacts=placeholder,
+            hash_mismatches=hash_mismatches,
+            missing_registry_artifacts=missing_registry_artifacts,
             experiment_statuses=statuses,
+            verified_stage_scope=[f"E{index}" for index in range(10)],
+            protected_splits_accessed=False,
         ),
     )
     typer.echo(status)
@@ -421,6 +453,8 @@ def evidence_verify() -> None:
 
 @report_app.command("build")
 def report_build() -> None:
+    from ad_diag.registry_artifacts import _atomic_text
+
     reports = ROOT / "artifacts" / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     results = {f"E{i}": load_json(EXP / f"E{i}" / "result.json", {}) for i in range(10)}
@@ -438,14 +472,21 @@ def report_build() -> None:
         "# Technical report\n\n"
         "Scope: offline, Criteo-and-BAT-calibrated semi-synthetic advertising benchmark. "
         "The verified Criteo archive and BAT revision are recorded in the data lock.\n\n"
-        "Safe baseline checkpoint: `2349639fa67e25f3b8710fabd53c11cbb715223c`.\n\n"
-        "Post-update recovery checkpoint: `d2f6996a51399f0efdd9be0162f93381bd16989b`.\n\n"
+        "Verified E0/E1 remediation checkpoint: "
+        "`9c958e735c5d97fc174de02ce1d3754ab69e19a8`.\n\n"
         f"Report-build Git HEAD: `{current_head}`.\n\n"
         "| Experiment | Status |\n|---|---|\n"
         f"{summary}\n\n"
         "The requirement matrix under `artifacts/reports/E0_E9_REQUIREMENT_MATRIX.md` "
         "records every acceptance decision. This Full-mode report reads only E0-E9 "
-        "evidence. Metrics are sourced from each experiment result JSON.\n"
+        "evidence. Metrics are sourced from each experiment result JSON. E0 is PASS; "
+        "E1 remains scientifically ITERATE under the unchanged recall gate; E2-E9 are PASS. "
+        "Consequently the guarded Full-mode decision remains HOLD.\n\n"
+        "Recovery disclosure: a legacy combined split manifest was inadvertently read during "
+        "the initial dependency audit. No protected incident record, label, result, model "
+        "output, or cache was opened. The loader was then changed to reject protected or "
+        "unscoped requests before filesystem access, and all current evidence uses the "
+        "partitioned non-final cache. No E10 transaction or E11 evaluation was run.\n"
     )
     files = {
         "TECHNICAL_REPORT.md": technical,
@@ -453,15 +494,15 @@ def report_build() -> None:
         "EXPERIMENT_SUMMARY.md": "# Experiment summary\n\n| Experiment | Status |\n|---|---|\n"
         + summary
         + "\n",
-        "FAILURE_ANALYSIS.md": "# Failure analysis\n\nIncomplete experiment requirements and negative results are preserved explicitly in each result artifact.\n",
-        "REPRODUCIBILITY_REPORT.md": "# Reproducibility\n\nWSL CUDA backend, raw identities, model hashes, splits, and experiment evidence are recorded under artifacts/manifests.\n",
+        "FAILURE_ANALYSIS.md": "# Failure analysis\n\nE1 remains ITERATE: D0 recall is 0.86 against the unchanged >=0.90 gate; false alarms and delay pass. Further dev-driven tuning was rejected. See E1_INDEPENDENT_DEFECT_AUDIT.md.\n",
+        "REPRODUCIBILITY_REPORT.md": "# Reproducibility\n\nWSL CUDA backend, raw identities, stage-specific code hashes, non-final split identity, model hashes, interruption-safe checkpoints, and experiment evidence are recorded under artifacts/manifests. E2-E7 and E9 were regenerated after non-final cache partitioning; E8 was hash-validated and reused.\n",
         "DATA_PROVENANCE.md": "# Data provenance\n\nBAT FPA is pinned to revision "
         + "cd15e02054d26a6f1534cab5a7897a7f1bd974b7"
         + ". See data_lock.json.\n",
         "RESUME_EVIDENCE.md": "# Resume evidence\n\nNo sealed E10 evidence exists. No superiority or production-impact claim is authorized.\n",
     }
     for name, content in files.items():
-        (reports / name).write_text(content, encoding="utf-8")
+        _atomic_text(reports / name, content)
     atomic_json(
         LOCK / "FINAL_DECISION.json",
         {

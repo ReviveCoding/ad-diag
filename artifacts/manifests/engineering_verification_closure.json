@@ -1,0 +1,79 @@
+{
+  "code_identity": {
+    "files": {
+      "ad_diag": "f37d6910f50ce34f29b88342ca4554c06d74383029a99ca4f60e58ae3a9cd438",
+      "ad_diag.agents.runtime": "6910539457e0d42b2b09e8ad0b9e2a500a2b943d3274de31cb61fd86c7740bbe",
+      "ad_diag.cli": "d313af1f557f317f57a31c65d5048046f5aff16aa8c3c2caea91391a222c2eec",
+      "ad_diag.criteo_profile": "76df97c077785070519b629320e50f9e4dd0bd8bb76a39a4d2e4bd3ef7a39bd1",
+      "ad_diag.pipeline": "7ef17eec54c3aea23c1014ec7c67092b21a1feb27c4b8dfc49959c7252305749"
+    },
+    "package": "ad-diag",
+    "version": "0.1.0"
+  },
+  "created_at": "2026-09-01T05:16:24.060552+00:00",
+  "cu128_install_contract_sha256": "f7c552c05a5d125c66c28d941be2df245c5146d8d481891ae2a73a41e3aa074e",
+  "cuda": {
+    "available": true,
+    "cuda_version": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "version": "2.7.1+cu128"
+  },
+  "kind": "engineering_verification_closure",
+  "lightgbm": {
+    "backend": "cuda",
+    "cuda_home": null,
+    "elapsed_seconds": 0.56925215199999,
+    "gpu_identity": {
+      "cuda_visible_devices": null,
+      "driver_version": "610.62",
+      "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "pci_bus_id": "00000000:01:00.0",
+      "selected_device_id": 0
+    },
+    "lightgbm_build": {
+      "library_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/lib/lib_lightgbm.so",
+      "library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9",
+      "linux_build": true,
+      "module_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/__init__.py",
+      "version": "4.7.0"
+    },
+    "lightgbm_version": "4.7.0",
+    "parameters": {
+      "bagging_seed": 20260831,
+      "device_type": "cuda",
+      "feature_fraction_seed": 20260831,
+      "gpu_device_id": 0,
+      "learning_rate": 0.06,
+      "max_bin": 63,
+      "num_gpu": 1,
+      "num_leaves": 31,
+      "num_threads": 4,
+      "objective": "binary",
+      "seed": 20260831,
+      "verbosity": -1
+    },
+    "sklearn_api_mean_prediction": 0.4935268403384705,
+    "status": "PASS",
+    "telemetry_after": "18, 308",
+    "telemetry_before": "0, 0",
+    "train_api_mean_prediction": 0.49347447439505154
+  },
+  "mypy": "PASS",
+  "mypy_source_files": 38,
+  "pip_check": "PASS",
+  "protected_splits_accessed": false,
+  "pytest": {
+    "errors": 0,
+    "failures": 0,
+    "junit_sha256": "c02d1eda3ca39d24f9e866547246f5a63a9777d689372b3ffc20d114565e121f",
+    "seconds": 75.635,
+    "skipped": 0,
+    "tests": 74
+  },
+  "ruff_format": "PASS",
+  "ruff_lint": "PASS",
+  "sdist_sha256": "d232675d6274f69e6a698abad994e94bda026977704a381b4d3cdab4e948659e",
+  "source_installed_clean_identity_equal": true,
+  "status": "PASS",
+  "wheel_sha256": "517d52498acc306781f4239ee434131f522e544af1544cfa88cd6ea385c637a8"
+}

@@ -17,26 +17,28 @@
     "module_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/__init__.py",
     "version": "4.7.0"
   },
+  "num_gpu": 1,
+  "num_threads": 4,
   "runs": [
     {
-      "elapsed_seconds": 1.9840341789999911,
+      "elapsed_seconds": 1.978842931000031,
       "model_hashes": [
-        "59636e8e3ab4ab660c28b8512b303a20bf5b707d44b49883168f0a4aece94278",
-        "3045c949dda36604568dab5f098b61a839b56c03f8e0ae101cff904212bc7446"
+        "e60d57f757e7e61e8eeec431a2cfea72cbc449d498eece15fb25fb3dc89f3c9f",
+        "6da203d7a88bd135e7bcdd81918d14a317353bda01dfbb0c2b4ea65910d2fcec"
       ],
       "peak_memory_mib": 310.0,
-      "peak_utilization_percent": 23.0,
+      "peak_utilization_percent": 24.0,
       "stable": true,
       "workers": 1
     },
     {
-      "elapsed_seconds": 1.0849213159999636,
+      "elapsed_seconds": 1.2158006959999739,
       "model_hashes": [
-        "70d12f0162bf9c1ed6dae0d2f1ddddc97d996986d77e65bd112a0cb43b06bf43",
-        "52206d2d6295633870ee4339295f07cf746791ea678f998ac846eeb79775b3f4"
+        "739f0c25aeefd897493064f8af617714a2e10a5d88dbb4f4a7a367fcf4b9dfb0",
+        "1ae73f2aaa00edd0f77c5ab35f926e6766ec9d62cfacf616b50babd5fbb36494"
       ],
       "peak_memory_mib": 318.0,
-      "peak_utilization_percent": 22.0,
+      "peak_utilization_percent": 20.0,
       "stable": true,
       "workers": 2
     }

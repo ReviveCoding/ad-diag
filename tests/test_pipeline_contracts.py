@@ -63,3 +63,14 @@ def test_cache_files_are_complete_json() -> None:
     for path in list(cache.glob("*.json"))[:100]:
         value = json.loads(path.read_text())
         assert {"text", "tokens", "latency_ms"} <= value.keys()
+
+
+def test_e4_result_persists_latency_quantiles_for_router_lineage() -> None:
+    path = Path("artifacts/experiments/E4/result.json")
+    if not path.exists():
+        pytest.skip("E4 result not materialized")
+    result = json.loads(path.read_text())
+    for candidate in ("B3", "B4"):
+        metrics = result["metrics"][candidate]
+        assert "p50_latency_ms" in metrics
+        assert "p95_latency_ms" in metrics

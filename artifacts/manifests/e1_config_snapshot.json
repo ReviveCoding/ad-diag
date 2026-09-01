@@ -1,12 +1,13 @@
 {
   "contract_sha256": "aa3ad502bf6d0b5683e3d4151a99329f50654741e4ff504194a3502d6f767105",
   "coverage_code_files": {
-    "src/ad_diag/contract_coverage.py": "b2f63fb10deb3c13aed4fd2f4280762f943e12fba104fd469d20b1d32423d646",
+    "src/ad_diag/contract_coverage.py": "53705bf2fd54ec480a6769900bee6412fb5c3c1583dab1be765ce6c5215cb898",
     "src/ad_diag/detectors.py": "9c38df9707eb5db0a3f3ff41eb218194b59f2120318f1ed88b0d4e54143566c2",
-    "src/ad_diag/digital_twin.py": "32b19c0ba48033c2b4c9e262c55316cfd53f41d9d6e5d4dd99387e3cf79e9373",
-    "src/ad_diag/registry_artifacts.py": "4f0427d7f4ce8278fa34e8a602b8fc9edc9f70d58e53cc005627fba5c4236052"
+    "src/ad_diag/digital_twin.py": "bd60eb613c83d5357e38aa5f583c1269f532163fec29247022f156eb67a93d7d",
+    "src/ad_diag/registry_artifacts.py": "c16ae93305ced578d51be74de698f86ae186f831d353e193c1c97718fb6c6fed",
+    "src/ad_diag/util.py": "7fdeba8e41b1b8f3f8aae97610f42a4656a0217598b2123c25a7313e868ec568"
   },
-  "coverage_code_sha256": "3771d512dd0bb01885ff7f88e8bd463c67127590e448d4a89efb13ad5c34cb0c",
+  "coverage_code_sha256": "6fcd5cc8820afe6c31ca32ac7b5492614fb006ecc1a7fe10b00a3e1ed29c0a0f",
   "experiments_config_sha256": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
   "final_splits_accessed": false,
   "kind": "experiment_config_snapshot",

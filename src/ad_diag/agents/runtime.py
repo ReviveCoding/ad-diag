@@ -5,7 +5,7 @@ import json
 import re
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -27,6 +27,40 @@ GENERATION_CONFIG = {
     "device": "cuda",
     "thinking": False,
 }
+
+
+class QwenRuntime(Protocol):
+    revision: str
+    runtime_identity: dict[str, Any]
+
+    def generate_batch(
+        self, prompts: list[str], seed: int, max_tokens: int
+    ) -> list[tuple[str, int, float]]: ...
+
+
+class CacheOnlyQwen:
+    """Validate and reuse identity-bound Qwen cache records without loading weights."""
+
+    def __init__(self, revision: str, runtime_identity: dict[str, Any]) -> None:
+        if runtime_identity.get("model_revision") != revision:
+            raise RuntimeError("cached Qwen runtime revision does not match the pinned revision")
+        if runtime_identity.get("cuda_available") is not True:
+            raise RuntimeError("cached Qwen runtime does not prove CUDA availability")
+        if str(runtime_identity.get("device")) != "cuda:0":
+            raise RuntimeError("cached Qwen runtime does not prove cuda:0 placement")
+        if runtime_identity.get("gpu") != "NVIDIA GeForce RTX 4090 Laptop GPU":
+            raise RuntimeError("cached Qwen runtime does not prove the pinned NVIDIA GPU")
+        self.revision = revision
+        self.runtime_identity = runtime_identity
+
+    def generate_batch(
+        self, prompts: list[str], seed: int, max_tokens: int
+    ) -> list[tuple[str, int, float]]:
+        del seed, max_tokens
+        raise RuntimeError(
+            f"identity-validated Qwen cache miss for {len(prompts)} request(s); "
+            "a CUDA generation run is required"
+        )
 
 
 class LocalQwen:
@@ -298,7 +332,7 @@ def supported_causes(evidence: dict[str, Any], threshold: float = 0.5) -> list[s
 
 
 def _resolve_batched(
-    model: LocalQwen,
+    model: QwenRuntime,
     requests: list[dict[str, Any]],
     cache_dir: Path,
     batch_size: int,
@@ -341,7 +375,7 @@ def _resolve_batched(
 
 
 def _resolve_one(
-    model: LocalQwen,
+    model: QwenRuntime,
     prompt: str,
     evidence: dict[str, Any],
     incident_id: str,
@@ -355,7 +389,7 @@ def _resolve_one(
 
 
 def evaluate_agents_batched(
-    model: LocalQwen,
+    model: QwenRuntime,
     incidents: list[dict[str, Any]],
     cache_dir: Path,
     batch_size: int = 16,
@@ -527,7 +561,7 @@ def evaluate_agents_batched(
     return outputs
 
 
-def monolithic(model: LocalQwen, incident: dict[str, Any], cache_dir: Path) -> dict[str, Any]:
+def monolithic(model: QwenRuntime, incident: dict[str, Any], cache_dir: Path) -> dict[str, Any]:
     evidence = incident_evidence(incident, "all")
     supported = supported_causes(evidence)
     prompt = (
@@ -577,7 +611,7 @@ def monolithic(model: LocalQwen, incident: dict[str, Any], cache_dir: Path) -> d
     }
 
 
-def multi_agent(model: LocalQwen, incident: dict[str, Any], cache_dir: Path) -> dict[str, Any]:
+def multi_agent(model: QwenRuntime, incident: dict[str, Any], cache_dir: Path) -> dict[str, Any]:
     budget = ResourceBudget()
     specialist: list[dict[str, Any]] = []
     tokens = 0

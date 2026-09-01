@@ -666,6 +666,68 @@ def _eligible_calibration_candidate(candidate: dict[str, Any]) -> bool:
     )
 
 
+def select_e1_candidate(
+    metrics: dict[str, dict[str, Any]],
+) -> tuple[str, list[str], str | None]:
+    """Apply the fixed noncompensatory gate and a safety-constrained fallback.
+
+    Once no detector is eligible, minimizing false alarms again would select a
+    nearly inert detector. The fallback instead keeps the false-alarm constraint
+    noncompensatory and maximizes recall within that safe set, matching the
+    calibration fallback policy. This does not change any detector or gate.
+    """
+    eligible = [
+        name
+        for name, value in metrics.items()
+        if value["event_recall"] >= 0.90
+        and value["false_alarms_per_campaign_day"] <= 0.25
+        and value["median_detection_delay_intervals"] is not None
+        and value["median_detection_delay_intervals"] <= 96
+    ]
+    if eligible:
+        selected = min(
+            eligible,
+            key=lambda name: (
+                metrics[name]["median_detection_delay_intervals"],
+                metrics[name]["mean_detection_delay_intervals"],
+                metrics[name]["p95_detector_latency_ms"],
+                name,
+            ),
+        )
+        return selected, eligible, None
+
+    safe = [
+        name
+        for name, value in metrics.items()
+        if value["event_recall"] > 0 and value["false_alarms_per_campaign_day"] <= 0.25
+    ]
+    nonzero = [name for name, value in metrics.items() if value["event_recall"] > 0]
+    pool = safe or nonzero or list(metrics)
+    selected = min(
+        pool,
+        key=lambda name: (
+            -metrics[name]["event_recall"],
+            metrics[name]["median_detection_delay_intervals"]
+            if metrics[name]["median_detection_delay_intervals"] is not None
+            else float("inf"),
+            metrics[name]["mean_detection_delay_intervals"]
+            if metrics[name]["mean_detection_delay_intervals"] is not None
+            else float("inf"),
+            metrics[name]["false_alarms_per_campaign_day"],
+            metrics[name]["p95_detector_latency_ms"],
+            name,
+        ),
+    )
+    return (
+        selected,
+        eligible,
+        (
+            "maximize recall among nonzero-recall detectors satisfying the fixed false-alarm "
+            "constraint, then delay and compute"
+        ),
+    )
+
+
 def persist_e1_calibration_evidence(
     twin_sha256: str,
     campaigns: int,
@@ -883,35 +945,7 @@ def run_trajectory_tournament() -> dict[str, Any]:
     challenge.to_parquet(temporary, index=False)
     os.replace(temporary, TRAJECTORY_PATH)
     metrics = {name: _trajectory_metrics(records) for name, records in candidates.items()}
-    eligible = [
-        name
-        for name, value in metrics.items()
-        if value["event_recall"] >= 0.90
-        and value["false_alarms_per_campaign_day"] <= 0.25
-        and value["median_detection_delay_intervals"] is not None
-        and value["median_detection_delay_intervals"] <= 96
-    ]
-    if eligible:
-        selected = min(
-            eligible,
-            key=lambda name: (
-                metrics[name]["median_detection_delay_intervals"],
-                metrics[name]["mean_detection_delay_intervals"],
-                metrics[name]["p95_detector_latency_ms"],
-                name,
-            ),
-        )
-    else:
-        nonzero_recall = [name for name, value in metrics.items() if value["event_recall"] > 0]
-        selected = min(
-            nonzero_recall or list(metrics),
-            key=lambda name: (
-                metrics[name]["false_alarms_per_campaign_day"],
-                -metrics[name]["event_recall"],
-                metrics[name]["p95_detector_latency_ms"],
-                name,
-            ),
-        )
+    selected, eligible, fallback_rule = select_e1_candidate(metrics)
     repeat_prediction = np.asarray(boosters["0.5"].predict(x_train[:4096]), float)
     agreement = float(
         np.max(
@@ -951,6 +985,7 @@ def run_trajectory_tournament() -> dict[str, Any]:
         "eligible": eligible,
         "selected": selected,
         "selection_contract": "constraints, then median onset error, mean delay, p95 compute",
+        "fallback_rule": fallback_rule,
         "d0_calibration": calibration_evidence["d0"],
         "d4_calibration": calibration_evidence["d4"],
         "cuda": gpu,

@@ -1,6 +1,6 @@
 {
   "campaign_overlap": 0,
-  "created_at": "2026-08-31T20:41:25.658285+00:00",
+  "created_at": "2026-09-01T04:41:53.624621+00:00",
   "feature_names": [
     "max_signal",
     "evidence_completeness",
@@ -26,9 +26,9 @@
         "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
         "prompt_schema_version": "e4-prompt-v3",
         "source_split": "calibration",
-        "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+        "split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc"
       },
-      "output_sha256": "5d6676a4f993bf7940f82482511607fc2b83250e342d0d39090cbcc4fdbd723b"
+      "output_sha256": "d12ce87ff2f4622a3e6aec3d5d6853e5fb5b3ff7b4ceca4f3bb474c52b142c13"
     },
     "meta_train": {
       "identity": {
@@ -38,9 +38,9 @@
         "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
         "prompt_schema_version": "e4-prompt-v3",
         "source_split": "train",
-        "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+        "split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc"
       },
-      "output_sha256": "e640de531cb23f57b2e073c5a8d0824ff135b58722a710e17b2ef83b3256a9a3"
+      "output_sha256": "e489a57dd041435a2727abae829183c82d5cab71e2e45f49a91227e0da165f69"
     },
     "policy": {
       "identity": {
@@ -50,9 +50,9 @@
         "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
         "prompt_schema_version": "e4-prompt-v3",
         "source_split": "policy",
-        "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+        "split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc"
       },
-      "output_sha256": "4191566607663a6d1bb3b99116a0282602898dc05097523690d276535a29df8f"
+      "output_sha256": "c86260fe6188c09907aa7fb7a85099768289b30cad22d755c07e3bd9cece358d"
     }
   },
   "source_splits": {
@@ -60,6 +60,6 @@
     "meta_train": 600,
     "policy": 600
   },
-  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
   "status": "PASS"
 }

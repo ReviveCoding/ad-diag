@@ -1,6 +1,6 @@
 {
   "blockers": [],
-  "created_at": "2026-09-01T04:00:30.593185+00:00",
+  "created_at": "2026-09-01T05:16:24.591062+00:00",
   "experiment_statuses": {
     "E0": "PASS",
     "E1": "ITERATE",
@@ -16,9 +16,9 @@
   "hashes": {
     "artifacts/manifests/b2_policy_lock.json": "fc7396afc8ee184d7a82d10c8448abfa3aa3e9c1ddf42ec25ae89f7393ee0ce6",
     "artifacts/manifests/detector_lock.json": "29bb800f05537fee4850b9935058fc5b280902232393ce1eb373202cc0a72b78",
-    "artifacts/manifests/lightgbm_backend_lock.json": "71813f79babb44d057b18c4c0c38b2f8842a8daa23cb39f2c578e73f89b74a7a",
-    "artifacts/manifests/rca_lock.json": "2677aae30aa9017198e8502914ec0d09f61166122c26ef591d0bf98dbc951417",
-    "artifacts/manifests/split_full.json": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+    "artifacts/manifests/lightgbm_backend_lock.json": "4711bf157efa134eac5aa8758d95d833de4c855d8c2eb8cffee06fcb2cdeea65",
+    "artifacts/manifests/rca_lock.json": "0fa444362d21e6174b38705349c4bcbddd4b2fa143e5645cf933bb87a04a91f0",
+    "artifacts/manifests/split_full_nonfinal.json": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc"
   },
   "incomplete": [
     "E1"

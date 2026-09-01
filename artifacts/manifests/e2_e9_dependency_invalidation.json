@@ -1,0 +1,520 @@
+{
+  "checkpoint_commit": "9c958e735c5d97fc174de02ce1d3754ab69e19a8",
+  "closure_at": "2026-09-01T04:56:56.277903+00:00",
+  "closure_valid": true,
+  "created_at": "2026-09-01T04:20:22.072235+00:00",
+  "current_nonfinal_split_manifest": "artifacts/manifests/split_full_nonfinal.json",
+  "current_nonfinal_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+  "e0_e1_dependency_conclusion": "The E0 twin and E1 detector outputs are not material inputs to E2-E9. The independently discovered legacy combined-cache provenance defect invalidates E2-E7 and E9; E8 remains reusable.",
+  "kind": "e2_e9_dependency_invalidation_audit",
+  "protected_splits_accessed_by_audit": false,
+  "stages": {
+    "E2": {
+      "closure_validation": {
+        "coverage_artifact_hashes_match": true,
+        "coverage_artifacts": [
+          {
+            "current_sha256": "3c579513fd71923f6bfd998a6684af39d1bbd28f31f04bf35e1d780b0f402c29",
+            "hash_matches": true,
+            "path": "artifacts/manifests/e2_calibration.json",
+            "recorded_sha256": "3c579513fd71923f6bfd998a6684af39d1bbd28f31f04bf35e1d780b0f402c29"
+          },
+          {
+            "current_sha256": "36c47275bae241933b5f322c7bacad7cf4030d5a4312677ca1fef236db8e3740",
+            "hash_matches": true,
+            "path": "artifacts/manifests/gpu_worker_benchmark.json",
+            "recorded_sha256": "36c47275bae241933b5f322c7bacad7cf4030d5a4312677ca1fef236db8e3740"
+          },
+          {
+            "current_sha256": "0fa444362d21e6174b38705349c4bcbddd4b2fa143e5645cf933bb87a04a91f0",
+            "hash_matches": true,
+            "path": "artifacts/manifests/rca_lock.json",
+            "recorded_sha256": "0fa444362d21e6174b38705349c4bcbddd4b2fa143e5645cf933bb87a04a91f0"
+          }
+        ],
+        "current_input_manifest_sha256": "b75e516a02f4d6ddb58141e65b46ec6c4a6fb30487ad43ed7f86a7e5ebed3cb4",
+        "current_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+        "split_identity_matches": true,
+        "valid": true
+      },
+      "completed_action": "REGENERATED",
+      "coverage_artifact_hashes_match": true,
+      "current_nonfinal_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+      "decision": "Invalidated: the prior run recorded the legacy combined-cache split identity. Regenerate from the role-partitioned non-final cache; identity-valid per-request model outputs may be reused, but the stage manifest/result must be refreshed.",
+      "direct": [
+        "non-final incidents",
+        "R0-R3 models",
+        "CUDA runtime"
+      ],
+      "e0_upstream": false,
+      "e1_upstream": false,
+      "recorded_code_identity": "4e9cc8fe5cfcea9efa16c2d00cb0d818cf427144b932eb93e3b7daca15387429",
+      "recorded_config_identity": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
+      "recorded_coverage_artifacts": [
+        {
+          "current_sha256": "db4fe58df3c8642064c13d79f44d3f3f5ac530bdc9928cec13c3d3e17bf969f1",
+          "hash_matches": true,
+          "path": "artifacts/manifests/e2_calibration.json",
+          "recorded_sha256": "db4fe58df3c8642064c13d79f44d3f3f5ac530bdc9928cec13c3d3e17bf969f1"
+        },
+        {
+          "current_sha256": "2a5183f659c0d1cc9208d0c8f1ad1220e0b7599be11ce9b86dbb066447a3874d",
+          "hash_matches": true,
+          "path": "artifacts/manifests/gpu_worker_benchmark.json",
+          "recorded_sha256": "2a5183f659c0d1cc9208d0c8f1ad1220e0b7599be11ce9b86dbb066447a3874d"
+        },
+        {
+          "current_sha256": "2677aae30aa9017198e8502914ec0d09f61166122c26ef591d0bf98dbc951417",
+          "hash_matches": true,
+          "path": "artifacts/manifests/rca_lock.json",
+          "recorded_sha256": "2677aae30aa9017198e8502914ec0d09f61166122c26ef591d0bf98dbc951417"
+        }
+      ],
+      "recorded_input_manifest": "artifacts/manifests/e2_input_manifest.json",
+      "recorded_split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+      "result_sha256": "9fc35d86fc5ee941f3d3e7e17cd53e7b1685f432c6ce03c9a30a2c23a6cff34b",
+      "result_status": "PASS",
+      "reusable": false,
+      "split_identity_matches": false,
+      "transitive": []
+    },
+    "E3": {
+      "closure_validation": {
+        "coverage_artifact_hashes_match": true,
+        "coverage_artifacts": [
+          {
+            "current_sha256": "b120ca61edb6b8298d8d3d71097ae2104f716d1ee6241703c9d298c9f61ee4e6",
+            "hash_matches": true,
+            "path": "artifacts/manifests/e3_challenge.json",
+            "recorded_sha256": "b120ca61edb6b8298d8d3d71097ae2104f716d1ee6241703c9d298c9f61ee4e6"
+          }
+        ],
+        "current_input_manifest_sha256": "a07855c2ebf9a99a637dfb526402130b8982cae0b52396bd2af552f5c97e866e",
+        "current_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+        "split_identity_matches": true,
+        "valid": true
+      },
+      "completed_action": "REGENERATED",
+      "coverage_artifact_hashes_match": true,
+      "current_nonfinal_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+      "decision": "Invalidated: the prior run recorded the legacy combined-cache split identity. Regenerate from the role-partitioned non-final cache; identity-valid per-request model outputs may be reused, but the stage manifest/result must be refreshed.",
+      "direct": [
+        "non-final incidents",
+        "E2 frozen B2"
+      ],
+      "e0_upstream": false,
+      "e1_upstream": false,
+      "recorded_code_identity": "4e9cc8fe5cfcea9efa16c2d00cb0d818cf427144b932eb93e3b7daca15387429",
+      "recorded_config_identity": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
+      "recorded_coverage_artifacts": [
+        {
+          "current_sha256": "b120ca61edb6b8298d8d3d71097ae2104f716d1ee6241703c9d298c9f61ee4e6",
+          "hash_matches": true,
+          "path": "artifacts/manifests/e3_challenge.json",
+          "recorded_sha256": "b120ca61edb6b8298d8d3d71097ae2104f716d1ee6241703c9d298c9f61ee4e6"
+        }
+      ],
+      "recorded_input_manifest": "artifacts/manifests/e3_input_manifest.json",
+      "recorded_split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+      "result_sha256": "d7775ef7e900507ef90c9f3ac2318675dae07f0020963d717ba74fe31656ce2c",
+      "result_status": "PASS",
+      "reusable": false,
+      "split_identity_matches": false,
+      "transitive": [
+        "E2 calibration and model identity"
+      ]
+    },
+    "E4": {
+      "closure_validation": {
+        "coverage_artifact_hashes_match": true,
+        "coverage_artifacts": [
+          {
+            "current_sha256": "8b9e27448a030403274bbda3dcd6480ec08fb4c40799c9e62fcb42b63f4cf6e1",
+            "hash_matches": true,
+            "path": "artifacts/manifests/e4_run.json",
+            "recorded_sha256": "8b9e27448a030403274bbda3dcd6480ec08fb4c40799c9e62fcb42b63f4cf6e1"
+          },
+          {
+            "current_sha256": "f132b59189c8fc6f4b57178e0541f2f7f3e9f3470d0d4073ee963b634803d8d9",
+            "hash_matches": true,
+            "path": "artifacts/manifests/e4_tool_parity.json",
+            "recorded_sha256": "f132b59189c8fc6f4b57178e0541f2f7f3e9f3470d0d4073ee963b634803d8d9"
+          },
+          {
+            "current_sha256": "4cbc2e6c7adb8fd023122676d672a6b595a8682cd3c7bd9c927514e66a038aa3",
+            "hash_matches": true,
+            "path": "artifacts/experiments/E4/tool_traces.parquet",
+            "recorded_sha256": "4cbc2e6c7adb8fd023122676d672a6b595a8682cd3c7bd9c927514e66a038aa3"
+          }
+        ],
+        "current_input_manifest_sha256": "2cb05fa137820a50a5e07bd6a1b477ac2075d4f3ad34a2e1090bc9eb0f0fcf48",
+        "current_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+        "split_identity_matches": true,
+        "valid": true
+      },
+      "completed_action": "REGENERATED",
+      "coverage_artifact_hashes_match": true,
+      "current_nonfinal_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+      "decision": "Invalidated: the prior run recorded the legacy combined-cache split identity. Regenerate from the role-partitioned non-final cache; identity-valid per-request model outputs may be reused, but the stage manifest/result must be refreshed.",
+      "direct": [
+        "non-final dev incidents",
+        "Qwen identity",
+        "prompt/evaluator schema"
+      ],
+      "e0_upstream": false,
+      "e1_upstream": false,
+      "recorded_code_identity": "4e9cc8fe5cfcea9efa16c2d00cb0d818cf427144b932eb93e3b7daca15387429",
+      "recorded_config_identity": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
+      "recorded_coverage_artifacts": [
+        {
+          "current_sha256": "bad6ca646b20403c991e30879d1ff121ef008d3e99a29c6368b9c87d16712121",
+          "hash_matches": true,
+          "path": "artifacts/manifests/e4_run.json",
+          "recorded_sha256": "bad6ca646b20403c991e30879d1ff121ef008d3e99a29c6368b9c87d16712121"
+        },
+        {
+          "current_sha256": "49b21bbad06b943be677f30cd573803198bc312935a1422f55e7212a700381ef",
+          "hash_matches": true,
+          "path": "artifacts/manifests/e4_tool_parity.json",
+          "recorded_sha256": "49b21bbad06b943be677f30cd573803198bc312935a1422f55e7212a700381ef"
+        },
+        {
+          "current_sha256": "4cbc2e6c7adb8fd023122676d672a6b595a8682cd3c7bd9c927514e66a038aa3",
+          "hash_matches": true,
+          "path": "artifacts/experiments/E4/tool_traces.parquet",
+          "recorded_sha256": "4cbc2e6c7adb8fd023122676d672a6b595a8682cd3c7bd9c927514e66a038aa3"
+        }
+      ],
+      "recorded_input_manifest": "artifacts/manifests/e4_input_manifest.json",
+      "recorded_split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+      "result_sha256": "ae09642154f1f8631f82fa064cccc4c4b7ecaf1925d77630ce8435336e5e97b3",
+      "result_status": "PASS",
+      "reusable": false,
+      "split_identity_matches": false,
+      "transitive": []
+    },
+    "E5": {
+      "closure_validation": {
+        "coverage_artifact_hashes_match": true,
+        "coverage_artifacts": [
+          {
+            "current_sha256": "c5e857bf93c95b088b416fa10690baae4744be064aa896b0f572e56b9ec7f306",
+            "hash_matches": true,
+            "path": "artifacts/manifests/c5_router_lock.json",
+            "recorded_sha256": "c5e857bf93c95b088b416fa10690baae4744be064aa896b0f572e56b9ec7f306"
+          },
+          {
+            "current_sha256": "55d3c67f94655f8eb575211200ba7f0bf3b908706bc8a420322aaa00d994879e",
+            "hash_matches": true,
+            "path": "artifacts/experiments/E5/policy_hybrid_outputs.parquet",
+            "recorded_sha256": "55d3c67f94655f8eb575211200ba7f0bf3b908706bc8a420322aaa00d994879e"
+          }
+        ],
+        "current_input_manifest_sha256": "26d541ceb319aa0af4f1b1969cdccf3bdae70d602bb7e6a36edd8aa9ff876fca",
+        "current_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+        "split_identity_matches": true,
+        "valid": true
+      },
+      "completed_action": "REGENERATED",
+      "coverage_artifact_hashes_match": true,
+      "current_nonfinal_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+      "decision": "Invalidated: the prior run recorded the legacy combined-cache split identity. Regenerate from the role-partitioned non-final cache; identity-valid per-request model outputs may be reused, but the stage manifest/result must be refreshed.",
+      "direct": [
+        "policy incidents",
+        "E2 calibration",
+        "E4 outputs",
+        "E6 policy outputs"
+      ],
+      "e0_upstream": false,
+      "e1_upstream": false,
+      "recorded_code_identity": "4e9cc8fe5cfcea9efa16c2d00cb0d818cf427144b932eb93e3b7daca15387429",
+      "recorded_config_identity": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
+      "recorded_coverage_artifacts": [
+        {
+          "current_sha256": "da725d58948332831158fbb0018649fe28aeb9d8fa21580cb0209094ac452f68",
+          "hash_matches": true,
+          "path": "artifacts/manifests/c5_router_lock.json",
+          "recorded_sha256": "da725d58948332831158fbb0018649fe28aeb9d8fa21580cb0209094ac452f68"
+        },
+        {
+          "current_sha256": "55d3c67f94655f8eb575211200ba7f0bf3b908706bc8a420322aaa00d994879e",
+          "hash_matches": true,
+          "path": "artifacts/experiments/E5/policy_hybrid_outputs.parquet",
+          "recorded_sha256": "55d3c67f94655f8eb575211200ba7f0bf3b908706bc8a420322aaa00d994879e"
+        }
+      ],
+      "recorded_input_manifest": "artifacts/manifests/e5_input_manifest.json",
+      "recorded_split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+      "result_sha256": "9e1bbbf01a13506905fa59c8ac3d66abf018bfcc7bba4b28fbd9c1c10981779e",
+      "result_status": "PASS",
+      "reusable": false,
+      "split_identity_matches": false,
+      "transitive": [
+        "B2 and Qwen identities"
+      ]
+    },
+    "E6": {
+      "closure_validation": {
+        "coverage_artifact_hashes_match": true,
+        "coverage_artifacts": [
+          {
+            "current_sha256": "051d7a8780e36abcf861ac5f6eb416d5dd26f57633b9459437d1cdeeefee93e4",
+            "hash_matches": true,
+            "path": "artifacts/manifests/e6_leakage_audit.json",
+            "recorded_sha256": "051d7a8780e36abcf861ac5f6eb416d5dd26f57633b9459437d1cdeeefee93e4"
+          },
+          {
+            "current_sha256": "a21bf5cab459866c0ae382900910399730b6b666f2e2e0c2c325ff62453558d7",
+            "hash_matches": true,
+            "path": "artifacts/manifests/e6_equal_capacity_comparison.json",
+            "recorded_sha256": "a21bf5cab459866c0ae382900910399730b6b666f2e2e0c2c325ff62453558d7"
+          },
+          {
+            "current_sha256": "a3f8fd89488e80dac838774102e10b06c6c14fab1c84f3644988bf2f58275258",
+            "hash_matches": true,
+            "path": "artifacts/manifests/reliability_dataset.json",
+            "recorded_sha256": "a3f8fd89488e80dac838774102e10b06c6c14fab1c84f3644988bf2f58275258"
+          }
+        ],
+        "current_input_manifest_sha256": "db34fb0dd0df827f86c1313a5322a7a29c449bffdd13712d851c7924939e8f9a",
+        "current_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+        "split_identity_matches": true,
+        "valid": true
+      },
+      "completed_action": "REGENERATED",
+      "coverage_artifact_hashes_match": true,
+      "current_nonfinal_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+      "decision": "Invalidated: the prior run recorded the legacy combined-cache split identity. Regenerate from the role-partitioned non-final cache; identity-valid per-request model outputs may be reused, but the stage manifest/result must be refreshed.",
+      "direct": [
+        "train/calibration/policy incidents",
+        "agent outputs",
+        "E2",
+        "E5"
+      ],
+      "e0_upstream": false,
+      "e1_upstream": false,
+      "recorded_code_identity": "4e9cc8fe5cfcea9efa16c2d00cb0d818cf427144b932eb93e3b7daca15387429",
+      "recorded_config_identity": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
+      "recorded_coverage_artifacts": [
+        {
+          "current_sha256": "051d7a8780e36abcf861ac5f6eb416d5dd26f57633b9459437d1cdeeefee93e4",
+          "hash_matches": true,
+          "path": "artifacts/manifests/e6_leakage_audit.json",
+          "recorded_sha256": "051d7a8780e36abcf861ac5f6eb416d5dd26f57633b9459437d1cdeeefee93e4"
+        },
+        {
+          "current_sha256": "a21bf5cab459866c0ae382900910399730b6b666f2e2e0c2c325ff62453558d7",
+          "hash_matches": true,
+          "path": "artifacts/manifests/e6_equal_capacity_comparison.json",
+          "recorded_sha256": "a21bf5cab459866c0ae382900910399730b6b666f2e2e0c2c325ff62453558d7"
+        },
+        {
+          "current_sha256": "8f874563d49375d83ac22bf2279ff676457153af5c2e1b0a866ecf83d7b054e9",
+          "hash_matches": true,
+          "path": "artifacts/manifests/reliability_dataset.json",
+          "recorded_sha256": "8f874563d49375d83ac22bf2279ff676457153af5c2e1b0a866ecf83d7b054e9"
+        }
+      ],
+      "recorded_input_manifest": "artifacts/manifests/e6_input_manifest.json",
+      "recorded_split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+      "result_sha256": "673aa3c0fe6e3e7d8d4ce5ef7d18a07f0a233126118d8eb95fea0188590a72c7",
+      "result_status": "PASS",
+      "reusable": false,
+      "split_identity_matches": false,
+      "transitive": [
+        "B2, Qwen, router, and reliability feature identities"
+      ]
+    },
+    "E7": {
+      "closure_validation": {
+        "coverage_artifact_hashes_match": true,
+        "coverage_artifacts": [
+          {
+            "current_sha256": "00093aa227d5eb43fc0fe907f731b0ddd357fdb3feb14494dc054c35810a1358",
+            "hash_matches": true,
+            "path": "artifacts/manifests/e7_downstream.json",
+            "recorded_sha256": "00093aa227d5eb43fc0fe907f731b0ddd357fdb3feb14494dc054c35810a1358"
+          },
+          {
+            "current_sha256": "a9c0b693d8622e0f71ec8500e3e058eea26793408e91318074bf1d8094558019",
+            "hash_matches": true,
+            "path": "artifacts/experiments/E7/downstream_evaluation.parquet",
+            "recorded_sha256": "a9c0b693d8622e0f71ec8500e3e058eea26793408e91318074bf1d8094558019"
+          }
+        ],
+        "current_input_manifest_sha256": "b136e0712bdedc95611dc0d56685925788a2e3af91fe791c0a9f469b75ac0ae3",
+        "current_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+        "split_identity_matches": true,
+        "valid": true
+      },
+      "completed_action": "REGENERATED",
+      "coverage_artifact_hashes_match": true,
+      "current_nonfinal_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+      "decision": "Invalidated: the prior run recorded the legacy combined-cache split identity. Regenerate from the role-partitioned non-final cache; identity-valid per-request model outputs may be reused, but the stage manifest/result must be refreshed.",
+      "direct": [
+        "dev/policy incidents",
+        "E2 frozen B2",
+        "versioned corpus",
+        "MiniLM"
+      ],
+      "e0_upstream": false,
+      "e1_upstream": false,
+      "recorded_code_identity": "4e9cc8fe5cfcea9efa16c2d00cb0d818cf427144b932eb93e3b7daca15387429",
+      "recorded_config_identity": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
+      "recorded_coverage_artifacts": [
+        {
+          "current_sha256": "f474b3c25c676d7e9b3036ed0b8c4d22d64af1605c883d66d89ff17e9e64356e",
+          "hash_matches": true,
+          "path": "artifacts/manifests/e7_downstream.json",
+          "recorded_sha256": "f474b3c25c676d7e9b3036ed0b8c4d22d64af1605c883d66d89ff17e9e64356e"
+        },
+        {
+          "current_sha256": "560d1eaf7b0b519b803284e186e79cee4bd4852e38ce8524f2a4ecf041258f61",
+          "hash_matches": true,
+          "path": "artifacts/experiments/E7/downstream_evaluation.parquet",
+          "recorded_sha256": "560d1eaf7b0b519b803284e186e79cee4bd4852e38ce8524f2a4ecf041258f61"
+        }
+      ],
+      "recorded_input_manifest": "artifacts/manifests/e7_input_manifest.json",
+      "recorded_split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+      "result_sha256": "5bd9c1de256f2f561bf43be6fde45eb3b049f3f574a71f99a068716b4dbff944",
+      "result_status": "PASS",
+      "reusable": false,
+      "split_identity_matches": false,
+      "transitive": [
+        "E2 calibration and model identity"
+      ]
+    },
+    "E8": {
+      "closure_validation": {
+        "coverage_artifact_hashes_match": true,
+        "coverage_artifacts": [
+          {
+            "current_sha256": "10c1037d4be694410852266ee2ff04b2509a3686c098fe558c57910223bd850d",
+            "hash_matches": true,
+            "path": "artifacts/manifests/governed_memory_snapshot.json",
+            "recorded_sha256": "10c1037d4be694410852266ee2ff04b2509a3686c098fe558c57910223bd850d"
+          },
+          {
+            "current_sha256": "c0e8971573a03b76dd448ada5f7fe2fa3789d4b5d00e2e4a8186a74d4b97128a",
+            "hash_matches": true,
+            "path": "artifacts/experiments/E8/chronological_memory.parquet",
+            "recorded_sha256": "c0e8971573a03b76dd448ada5f7fe2fa3789d4b5d00e2e4a8186a74d4b97128a"
+          }
+        ],
+        "current_input_manifest_sha256": "92ddbd57ae3b1b4563d69a8b6aaaba2bbb5ceaa91be9f361fc680a8e2f6b234f",
+        "current_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+        "split_identity_matches": true,
+        "valid": true
+      },
+      "completed_action": "REUSED",
+      "coverage_artifact_hashes_match": true,
+      "current_nonfinal_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+      "decision": "Reusable: E8 is a standalone chronological memory-policy simulation; its two material coverage artifacts still match. The old generic split manifest field was not a semantic E8 input.",
+      "direct": [
+        "chronological memory simulation",
+        "frozen memory policy"
+      ],
+      "e0_upstream": false,
+      "e1_upstream": false,
+      "recorded_code_identity": "4e9cc8fe5cfcea9efa16c2d00cb0d818cf427144b932eb93e3b7daca15387429",
+      "recorded_config_identity": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
+      "recorded_coverage_artifacts": [
+        {
+          "current_sha256": "10c1037d4be694410852266ee2ff04b2509a3686c098fe558c57910223bd850d",
+          "hash_matches": true,
+          "path": "artifacts/manifests/governed_memory_snapshot.json",
+          "recorded_sha256": "10c1037d4be694410852266ee2ff04b2509a3686c098fe558c57910223bd850d"
+        },
+        {
+          "current_sha256": "c0e8971573a03b76dd448ada5f7fe2fa3789d4b5d00e2e4a8186a74d4b97128a",
+          "hash_matches": true,
+          "path": "artifacts/experiments/E8/chronological_memory.parquet",
+          "recorded_sha256": "c0e8971573a03b76dd448ada5f7fe2fa3789d4b5d00e2e4a8186a74d4b97128a"
+        }
+      ],
+      "recorded_input_manifest": "artifacts/manifests/e8_input_manifest.json",
+      "recorded_split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+      "result_sha256": "e2f537bc112d83cf417387b70b07f3b38a81f6d63bb89c48ff0946c57c3c723d",
+      "result_status": "PASS",
+      "reusable": true,
+      "split_identity_matches": false,
+      "transitive": []
+    },
+    "E9": {
+      "closure_validation": {
+        "coverage_artifact_hashes_match": true,
+        "coverage_artifacts": [
+          {
+            "current_sha256": "4d6127c58f7eba73b4e7cab671d8131aad3fff08ac37daf49cdde16e510fae57",
+            "hash_matches": true,
+            "path": "artifacts/manifests/e9_agent_policy.json",
+            "recorded_sha256": "4d6127c58f7eba73b4e7cab671d8131aad3fff08ac37daf49cdde16e510fae57"
+          },
+          {
+            "current_sha256": "a4edf465e6a8d986e34cbf15a60eeb5f0673c2228c1fd557f277bf075ce0cba7",
+            "hash_matches": true,
+            "path": "artifacts/manifests/e9_paired_analysis.json",
+            "recorded_sha256": "a4edf465e6a8d986e34cbf15a60eeb5f0673c2228c1fd557f277bf075ce0cba7"
+          },
+          {
+            "current_sha256": "4e0e938d142ee6108638fbf0d572e8fdbc659f8f7336f01d6afff8237493c216",
+            "hash_matches": true,
+            "path": "artifacts/experiments/E9/policy_replay_v2.parquet",
+            "recorded_sha256": "4e0e938d142ee6108638fbf0d572e8fdbc659f8f7336f01d6afff8237493c216"
+          }
+        ],
+        "current_input_manifest_sha256": "788b5adb9f91d9ea2f150f3de767fe933afb0708f10ce276d6b7193fa42bace8",
+        "current_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+        "split_identity_matches": true,
+        "valid": true
+      },
+      "completed_action": "REGENERATED",
+      "coverage_artifact_hashes_match": true,
+      "current_nonfinal_split_manifest_sha256": "1d9269c282e300e4a5b76e33873db3bae2871e6ed864c83415e9eced17d751fc",
+      "decision": "Invalidated: the prior run recorded the legacy combined-cache split identity. Regenerate from the role-partitioned non-final cache; identity-valid per-request model outputs may be reused, but the stage manifest/result must be refreshed.",
+      "direct": [
+        "policy incidents",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "CRN replay"
+      ],
+      "e0_upstream": false,
+      "e1_upstream": false,
+      "recorded_code_identity": "4e9cc8fe5cfcea9efa16c2d00cb0d818cf427144b932eb93e3b7daca15387429",
+      "recorded_config_identity": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
+      "recorded_coverage_artifacts": [
+        {
+          "current_sha256": "04ccff29d5d0ca153d50b977a1555daee9b73059e4dfcbfd6ccdf6b5ad1c2d47",
+          "hash_matches": true,
+          "path": "artifacts/manifests/e9_agent_policy.json",
+          "recorded_sha256": "04ccff29d5d0ca153d50b977a1555daee9b73059e4dfcbfd6ccdf6b5ad1c2d47"
+        },
+        {
+          "current_sha256": "a4edf465e6a8d986e34cbf15a60eeb5f0673c2228c1fd557f277bf075ce0cba7",
+          "hash_matches": true,
+          "path": "artifacts/manifests/e9_paired_analysis.json",
+          "recorded_sha256": "a4edf465e6a8d986e34cbf15a60eeb5f0673c2228c1fd557f277bf075ce0cba7"
+        },
+        {
+          "current_sha256": "4e0e938d142ee6108638fbf0d572e8fdbc659f8f7336f01d6afff8237493c216",
+          "hash_matches": true,
+          "path": "artifacts/experiments/E9/policy_replay_v2.parquet",
+          "recorded_sha256": "4e0e938d142ee6108638fbf0d572e8fdbc659f8f7336f01d6afff8237493c216"
+        }
+      ],
+      "recorded_input_manifest": "artifacts/manifests/e9_input_manifest.json",
+      "recorded_split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+      "result_sha256": "89b19f534c18fae6ae8c660113a56d5d30cc47a598066237bdfaed5bbc0bd4e5",
+      "result_status": "PASS",
+      "reusable": false,
+      "split_identity_matches": false,
+      "transitive": [
+        "B2, B3, B4, C5, router, and reliability identities"
+      ]
+    }
+  }
+}

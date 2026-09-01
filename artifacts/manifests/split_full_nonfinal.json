@@ -1,0 +1,24 @@
+{
+  "authorized_splits": [
+    "calibration",
+    "dev",
+    "policy",
+    "train"
+  ],
+  "campaign_counts": {
+    "calibration": 50,
+    "dev": 70,
+    "policy": 50,
+    "train": 180
+  },
+  "campaign_overlap": 0,
+  "created_at": "2026-09-01T04:16:21.551662+00:00",
+  "incidents": 4500,
+  "kind": "nonfinal_split",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "profile": "full",
+  "protected_splits_accessed": false,
+  "run_mode": "full",
+  "sha256": "4cdb72b787056eb6ed5c11f7d061bf3a34ada01d6d67a6cd5ef262e6f7d2a639",
+  "status": "PASS"
+}

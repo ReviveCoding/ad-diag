@@ -1,6 +1,16 @@
 {
   "contract_sha256": "aa3ad502bf6d0b5683e3d4151a99329f50654741e4ff504194a3502d6f767105",
-  "coverage_code_sha256": "4e9cc8fe5cfcea9efa16c2d00cb0d818cf427144b932eb93e3b7daca15387429",
+  "coverage_code_files": {
+    "src/ad_diag/contract_coverage.py": "53705bf2fd54ec480a6769900bee6412fb5c3c1583dab1be765ce6c5215cb898",
+    "src/ad_diag/governance.py": "65509150abf5d50420a958bbb85a03a2dfb1fe3f20ad08558722fb4417cb3f81",
+    "src/ad_diag/pipeline.py": "7ef17eec54c3aea23c1014ec7c67092b21a1feb27c4b8dfc49959c7252305749",
+    "src/ad_diag/registry_artifacts.py": "c16ae93305ced578d51be74de698f86ae186f831d353e193c1c97718fb6c6fed",
+    "src/ad_diag/retrieval/__init__.py": "aa90f3f659ffa90e6ea27240918162ed5f8cf290fd0c347e4b9625242ffc01e3",
+    "src/ad_diag/retrieval/runtime.py": "280f81b6f294c064a7441499e79b807df5e2f3ddb5e972f243f6d457fe371e53",
+    "src/ad_diag/simulator/core.py": "faf3db7e7e2a9f98e4dbf9334f1db9689842e1ef28370625b7c86b36cb4fb2ad",
+    "src/ad_diag/util.py": "7fdeba8e41b1b8f3f8aae97610f42a4656a0217598b2123c25a7313e868ec568"
+  },
+  "coverage_code_sha256": "40dd40e0cb701fb4eac5c83db116d7fb62f2430556bc8bd47071bfdaf5d9bb9e",
   "experiments_config_sha256": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
   "final_splits_accessed": false,
   "kind": "experiment_config_snapshot",

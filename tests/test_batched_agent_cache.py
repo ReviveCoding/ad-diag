@@ -1,6 +1,8 @@
 from pathlib import Path
 
-from ad_diag.agents.runtime import _request, _resolve_batched
+import pytest
+
+from ad_diag.agents.runtime import CacheOnlyQwen, _request, _resolve_batched
 from ad_diag.util import atomic_json
 
 
@@ -52,3 +54,33 @@ def test_stale_cache_identity_is_rejected(tmp_path: Path) -> None:
     assert model.calls == 1
     assert results[0]["cache_hit"] is False
     assert results[0]["identity"] == current["identity"]
+
+
+def test_cache_only_runtime_rejects_a_cache_miss(tmp_path: Path) -> None:
+    model = CacheOnlyQwen(
+        "revision",
+        {
+            "model_revision": "revision",
+            "cuda_available": True,
+            "device": "cuda:0",
+            "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+        },
+    )
+    with pytest.raises(RuntimeError, match="cache miss"):
+        _resolve_batched(model, [request("missing")], tmp_path, batch_size=8)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("cuda_available", False), ("device", "cpu"), ("gpu", "Intel Arc")],
+)
+def test_cache_only_runtime_requires_prior_pinned_cuda_identity(field: str, value: object) -> None:
+    identity: dict[str, object] = {
+        "model_revision": "revision",
+        "cuda_available": True,
+        "device": "cuda:0",
+        "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    }
+    identity[field] = value
+    with pytest.raises(RuntimeError):
+        CacheOnlyQwen("revision", identity)

@@ -13,8 +13,8 @@
     "artifacts/manifests/c5_router_lock.json",
     "artifacts/experiments/E5/policy_hybrid_outputs.parquet"
   ],
-  "created_at": "2026-09-01T00:54:28.562907+00:00",
-  "e4_lineage": "992368331b472291a18e1e66d94305bb7a70145aae84ad33bace03a5401a45da",
+  "created_at": "2026-09-01T04:48:24.132125+00:00",
+  "e4_lineage": "6ee1c0458644b6b123afbdd58de53979dee0c7e860c6f46359da7140bcd50d80",
   "final_splits_accessed": false,
   "kind": "E5",
   "metrics": {

@@ -64,3 +64,25 @@ def test_calibration_candidates_are_hashed_out_of_compact_manifest(
     assert summaries["d0"]["candidate_count"] == 1
     assert summaries["d0"]["eligible_count"] == 1
     assert "candidates" not in summaries["d0"]
+
+
+def test_e1_fallback_maximizes_recall_inside_fixed_false_alarm_gate() -> None:
+    def row(recall: float, false_alarms: float, delay: float) -> dict[str, float]:
+        return {
+            "event_recall": recall,
+            "false_alarms_per_campaign_day": false_alarms,
+            "median_detection_delay_intervals": delay,
+            "mean_detection_delay_intervals": delay,
+            "p95_detector_latency_ms": 1.0,
+        }
+
+    selected, eligible, fallback = digital_twin.select_e1_candidate(
+        {
+            "high_recall_safe": row(0.86, 0.18, 42.0),
+            "inert_low_alarm": row(0.02, 0.01, 7.0),
+            "high_recall_unsafe": row(0.89, 0.30, 10.0),
+        }
+    )
+    assert eligible == []
+    assert selected == "high_recall_safe"
+    assert fallback is not None

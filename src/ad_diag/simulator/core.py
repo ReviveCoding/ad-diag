@@ -113,16 +113,22 @@ def generate_incidents(
     n: int | None = None,
     bat_campaigns: Path | None = None,
     criteo_anchor_dir: Path | None = None,
+    roles: tuple[str, ...] | None = None,
 ) -> list[dict[str, Any]]:
     if profile not in ROLE_COUNTS:
         raise ValueError(f"unknown profile {profile}")
+    selected_roles = tuple(ROLE_COUNTS[profile]) if roles is None else roles
+    unknown_roles = set(selected_roles) - set(ROLE_COUNTS[profile])
+    if unknown_roles:
+        raise ValueError(f"unknown roles for {profile}: {sorted(unknown_roles)}")
     rng = np.random.default_rng(_seed("ad-diag-incidents-" + profile))
     anchors = _bat_anchors(bat_campaigns)
     criteo = _criteo_anchors(criteo_anchor_dir)
     result: list[dict[str, Any]] = []
     campaign_offset = 0
     scale = 1.0 if profile == "full" else (0.5 if profile == "standard" else 0.1)
-    for role, count in ROLE_COUNTS[profile].items():
+    for role in selected_roles:
+        count = ROLE_COUNTS[profile][role]
         campaign_count = (
             CAMPAIGN_COUNTS[role]
             if profile == "full"

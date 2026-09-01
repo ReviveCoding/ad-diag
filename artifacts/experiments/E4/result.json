@@ -1,5 +1,6 @@
 {
   "acceptance": {
+    "latency_quantiles_complete": true,
     "required_tool_metrics": true,
     "tool_parity": true,
     "true_tools_executed": true,
@@ -12,42 +13,38 @@
     "artifacts/manifests/e4_tool_parity.json",
     "artifacts/experiments/E4/tool_traces.parquet"
   ],
-  "created_at": "2026-08-31T22:30:49.625304+00:00",
+  "created_at": "2026-09-01T04:46:26.696809+00:00",
   "final_splits_accessed": false,
-  "generation_lineage": "992368331b472291a18e1e66d94305bb7a70145aae84ad33bace03a5401a45da",
+  "generation_lineage": "6ee1c0458644b6b123afbdd58de53979dee0c7e860c6f46359da7140bcd50d80",
   "kind": "E4",
   "metrics": {
     "B3": {
       "actual_structured_tool_calls": 3600,
-      "compound_f1_micro": 0.8664987405541562,
-      "evidence_precision": 0.5611111111111111,
+      "compound_exact_rate": 0.7377777777777778,
       "exact_diagnosis_rate": 0.5477777777777778,
       "mean_llm_calls": 1.0,
       "mean_tokens": 40.0,
       "mean_tool_calls": 4.0,
-      "ood_f1_micro": 0.6935483870967742,
+      "ood_exact_rate": 0.4728682170542636,
       "p50_latency_ms": 28829.547418999937,
       "p95_latency_ms": 130092.15042799996,
       "redundant_tool_call_rate": 0.8263888888888888,
       "relevant_tool_call_rate": 0.1736111111111111,
-      "tool_calls_per_incident": 4.0,
-      "unsupported_evidence_rate": 0.4388888888888889
+      "tool_calls_per_incident": 4.0
     },
     "B4": {
       "actual_structured_tool_calls": 3600,
-      "compound_f1_micro": 0.7124463519313304,
-      "evidence_precision": 0.6411111111111111,
+      "compound_exact_rate": 0.2577777777777778,
       "exact_diagnosis_rate": 0.49333333333333335,
       "mean_llm_calls": 2.0944444444444446,
       "mean_tokens": 38.032222222222224,
       "mean_tool_calls": 4.0,
-      "ood_f1_micro": 0.8044280442804428,
+      "ood_exact_rate": 0.6046511627906976,
       "p50_latency_ms": 20978.032306499954,
       "p95_latency_ms": 43456.426298999984,
       "redundant_tool_call_rate": 0.8263888888888888,
       "relevant_tool_call_rate": 0.1736111111111111,
-      "tool_calls_per_incident": 4.0,
-      "unsupported_evidence_rate": 0.3588888888888889
+      "tool_calls_per_incident": 4.0
     },
     "backend": "transformers_cuda_bf16",
     "dev_coverage": 1.0,

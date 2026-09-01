@@ -12,7 +12,7 @@
     "artifacts/manifests/e1_trajectory_coverage.json",
     "artifacts/experiments/E1/fault_trajectories.parquet"
   ],
-  "created_at": "2026-09-01T03:55:11.850747+00:00",
+  "created_at": "2026-09-01T04:24:47.112064+00:00",
   "final_splits_accessed": false,
   "kind": "E1",
   "metrics": {
@@ -100,7 +100,7 @@
       "num_threads": 4,
       "version": "4.7.0"
     },
-    "selected_from_measured_evidence": "D5",
+    "selected_from_measured_evidence": "D0",
     "trajectory_sha256": "19bb7245504fe9f3c010e443daa89de27803e6a292bb7ff60dc2b6549f2e42f3"
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
@@ -114,6 +114,6 @@
     "artifacts/experiments/E1/REPORT.md"
   ],
   "run_mode": "full",
-  "selected": "D5",
+  "selected": "D0",
   "status": "ITERATE"
 }

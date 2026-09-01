@@ -308,13 +308,17 @@ def prepare_bat() -> dict[str, Any]:
     return {"status": "PASS", "campaigns": len(profiles), "raw": raw}
 
 
-def generate_full_benchmark(profile: str = "full") -> list[dict[str, Any]]:
+NONFINAL_SPLITS = frozenset({"train", "dev", "calibration", "policy"})
+
+
+def generate_nonfinal_benchmark(profile: str = "full") -> list[dict[str, Any]]:
     incidents = generate_incidents(
         profile,
         bat_campaigns=BAT_CAMPAIGNS,
         criteo_anchor_dir=ROOT / "artifacts" / "anchors",
+        roles=tuple(role for role in ("train", "dev", "calibration", "policy")),
     )
-    path = CACHE / f"incidents_{profile}.json"
+    path = CACHE / f"incidents_{profile}_nonfinal.json"
     atomic_json(path, incidents)
     campaigns: dict[str, set[str]] = {}
     for row in incidents:
@@ -325,28 +329,32 @@ def generate_full_benchmark(profile: str = "full") -> list[dict[str, Any]]:
         for b in list(campaigns.values())[i + 1 :]
     )
     manifest = artifact_manifest(
-        "split",
+        "nonfinal_split",
         "PASS",
         profile=profile,
         incidents=len(incidents),
+        authorized_splits=sorted(NONFINAL_SPLITS),
         campaign_counts={k: len(v) for k, v in campaigns.items()},
         campaign_overlap=overlap,
         sha256=sha(path),
-        final_accessed=False,
+        protected_splits_accessed=False,
     )
-    atomic_json(MAN / f"split_{profile}.json", manifest)
+    atomic_json(MAN / f"split_{profile}_nonfinal.json", manifest)
     return incidents
 
 
 def load_incidents(
     profile: str = "full", allowed_splits: set[str] | None = None
 ) -> list[dict[str, Any]]:
-    path = CACHE / f"incidents_{profile}.json"
-    incidents = load_json(path, []) if path.exists() else generate_full_benchmark(profile)
     if allowed_splits is None:
-        return incidents
-    if allowed_splits & {"final_iid", "final_ood"}:
-        raise PermissionError("final splits are unavailable to Full-mode fit/tune/evaluation paths")
+        raise PermissionError("Full-mode incident loading requires explicit non-final split scope")
+    forbidden = allowed_splits - NONFINAL_SPLITS
+    if forbidden:
+        raise PermissionError(
+            "protected splits are unavailable to Full-mode fit/tune/evaluation paths"
+        )
+    path = CACHE / f"incidents_{profile}_nonfinal.json"
+    incidents = load_json(path, []) if path.exists() else generate_nonfinal_benchmark(profile)
     return [row for row in incidents if row["split"] in allowed_splits]
 
 
@@ -1070,6 +1078,18 @@ def _agent_rows(split: str, limit: int) -> list[dict[str, Any]]:
     return ordered[:limit]
 
 
+def _qwen_runtime(model_info: dict[str, Any]) -> Any:
+    from ad_diag.agents.runtime import CacheOnlyQwen, LocalQwen
+
+    if os.environ.get("AD_DIAG_QWEN_CACHE_ONLY") == "1":
+        lock = load_json(MAN / "llm_backend_lock.json", {})
+        identity = lock.get("runtime_identity")
+        if not isinstance(identity, dict):
+            raise RuntimeError("cache-only Qwen reuse requires a validated runtime identity")
+        return CacheOnlyQwen(str(model_info["revision"]), identity)
+    return LocalQwen(str(model_info["path"]), str(model_info["revision"]))
+
+
 def run_e4() -> dict[str, Any]:
     downloads = load_json(MAN / "model_downloads.json", {})
     model_info = downloads.get("llm", {})
@@ -1080,7 +1100,6 @@ def run_e4() -> dict[str, Any]:
             EVALUATOR_SCHEMA_VERSION,
             GENERATION_CONFIG,
             PROMPT_SCHEMA_VERSION,
-            LocalQwen,
             evaluate_agents_batched,
         )
     except ImportError as error:
@@ -1098,8 +1117,8 @@ def run_e4() -> dict[str, Any]:
         "prompt_schema_version": PROMPT_SCHEMA_VERSION,
         "evaluator_schema_version": EVALUATOR_SCHEMA_VERSION,
         "generation_config": GENERATION_CONFIG,
-        "dataset_sha256": sha(CACHE / "incidents_full.json"),
-        "split_manifest_sha256": sha(MAN / "split_full.json"),
+        "dataset_sha256": sha(CACHE / "incidents_full_nonfinal.json"),
+        "split_manifest_sha256": sha(MAN / "split_full_nonfinal.json"),
         "incident_ids_sha256": hashlib.sha256(
             json.dumps([str(row["incident_id"]) for row in rows]).encode()
         ).hexdigest(),
@@ -1107,7 +1126,7 @@ def run_e4() -> dict[str, Any]:
         "started_at": datetime.now(timezone.utc).isoformat(),
     }
     atomic_json(MAN / "e4_run.json", artifact_manifest("e4_run", "RUNNING", **run_identity))
-    model = LocalQwen(str(model_info["path"]), str(model_info["revision"]))
+    model = _qwen_runtime(model_info)
     outcomes: list[dict[str, Any]] = []
     batched = evaluate_agents_batched(model, rows, cache, batch_size=64)
     incident_by_id = {str(incident["incident_id"]): incident for incident in rows}
@@ -1291,7 +1310,6 @@ def run_e6() -> dict[str, Any]:
     from ad_diag.agents.runtime import (
         EVALUATOR_SCHEMA_VERSION,
         PROMPT_SCHEMA_VERSION,
-        LocalQwen,
         evaluate_agents_batched,
     )
 
@@ -1326,7 +1344,7 @@ def run_e6() -> dict[str, Any]:
             "incident_ids_sha256": hashlib.sha256(
                 json.dumps([str(row["incident_id"]) for row in rows]).encode()
             ).hexdigest(),
-            "split_manifest_sha256": sha(MAN / "split_full.json"),
+            "split_manifest_sha256": sha(MAN / "split_full_nonfinal.json"),
         }
         checkpoint = load_json(checkpoint_path, {})
         if (
@@ -1351,7 +1369,7 @@ def run_e6() -> dict[str, Any]:
             ),
         )
         if model is None:
-            model = LocalQwen(str(model_info["path"]), str(model_info["revision"]))
+            model = _qwen_runtime(model_info)
         outputs = evaluate_agents_batched(model, rows, cache, batch_size=64, include_b3=False)
         by_id = {str(row["incident_id"]): row for row in rows}
         records = []
@@ -1480,7 +1498,7 @@ def run_e6() -> dict[str, Any]:
         "PASS",
         model_revision=model_info["revision"],
         model_sha256=sha(model_path),
-        split_manifest_sha256=sha(MAN / "split_full.json"),
+        split_manifest_sha256=sha(MAN / "split_full_nonfinal.json"),
         source_splits={name: len(frame) for name, frame in frames.items()},
         source_artifacts={
             name: {

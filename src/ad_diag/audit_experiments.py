@@ -94,7 +94,7 @@ def _missing_registry(result: dict[str, Any]) -> list[str]:
 
 
 def main() -> None:
-    split_hash = sha(ROOT / "artifacts/manifests/split_full.json")
+    split_hash = sha(ROOT / "artifacts/manifests/split_full_nonfinal.json")
     findings: dict[str, list[str]] = {}
     matrix: dict[str, Any] = {}
     for stage, requirements in REQUIREMENTS.items():
