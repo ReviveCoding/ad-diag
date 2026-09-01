@@ -1,0 +1,125 @@
+{
+  "amendment": {
+    "changed_scientific_fields": [],
+    "no_candidate_fitting_occurred_under_v1": true,
+    "no_protected_or_validation_access_occurred_under_v1": true,
+    "reason": "The v1 freeze omitted an executable train/calibration-only D0-D5 candidate runner and atomic candidate-lock writer.",
+    "scope": [
+      "repository-native candidate runner",
+      "atomic candidate-lock writer",
+      "versioned lock schema",
+      "runner isolation and recovery tests"
+    ]
+  },
+  "authorization": {
+    "authorized_freeze_commit_must_equal_clean_HEAD": true,
+    "authorized_protocol_sha256_must_match": true,
+    "candidate_lock_and_run_cache_are_ignored": true,
+    "freeze_commit_recorded_externally_after_commit": true
+  },
+  "candidate_lock_schema": {
+    "path": "artifacts/manifests/e1_v2_candidate_lock_schema_v2.json",
+    "sha256": "f0965c4d1e51663f2e9d6c0383418273153342250c33a0bd578e334f5fd2d677"
+  },
+  "candidate_runner": {
+    "access_contract": {
+      "allowed_roles": ["train", "calibration"],
+      "forbidden_roles": [
+        "dev",
+        "development",
+        "validation",
+        "validation_v2",
+        "final",
+        "e10",
+        "e11",
+        "unscoped",
+        "combined",
+        "combined_cache"
+      ],
+      "reject_before_path_resolution": true
+    },
+    "atomicity": {
+      "candidate_lock_complete_only_after_schema_and_hash_validation": true,
+      "candidate_metrics_atomic": true,
+      "completed_model_bundles_reusable_only_by_exact_identity": true,
+      "interrupted_model_bundles_resume_only_with_matching_identity": true,
+      "lock_immutable_after_complete": true,
+      "model_artifacts_temporary_then_atomic_replace": true,
+      "stale_or_unmanifested_artifacts_rejected": true
+    },
+    "candidate_count": 908,
+    "cli": {
+      "dry_run": "python -m ad_diag.e1_v2_candidate dry-run --frozen-commit <commit> --protocol-sha256 <sha256>",
+      "execute": "python -m ad_diag.e1_v2_candidate execute --frozen-commit <commit> --protocol-sha256 <sha256>",
+      "verify_lock": "python -m ad_diag.e1_v2_candidate verify-lock --frozen-commit <commit> --protocol-sha256 <sha256>",
+      "verify_protocol": "python -m ad_diag.e1_v2_candidate verify-amended-protocol"
+    },
+    "input_interpretation": "The immutable E0 normal-twin is a single Parquet with an explicit split column. The runner uses an Arrow equality filter for exactly one authorized role and asserts the returned role before fitting or measurement. The combined-cache prohibition applies to legacy incident caches and any unscoped candidate input, not this hash-pinned split-bearing E0 source.",
+    "inputs": {
+      "calibration": {
+        "campaign_ids_sha256": "f9d9ff21f5a5912315cdd797a548a77b1fb97d9d10f7777aba136582bf3dad3f",
+        "campaigns": 50,
+        "role": "calibration"
+      },
+      "train": {
+        "campaign_ids_sha256": "2cba9600ec78405095811b09910b7613342b0ca04d11f1ff58d0c028e10b2f47",
+        "campaigns": 300,
+        "role": "train"
+      },
+      "twin_path": "artifacts/telemetry/normal_twin.parquet",
+      "twin_sha256": "6caf05354f62df4f203f8e2d92f7f03f981af73cc8485720b2cc7eb94147b1be",
+      "twin_version": "normal-twin-v4"
+    },
+    "model_job_count": 12,
+    "model_job_interpretation": "One GPU-heavy job is one sequential LightGBM hyperparameter configuration. Each job fits the four declared quantiles 0.05, 0.10, 0.15 and 0.50 without concurrency. All 12 combinations of rounds, learning rate and leaves are executed; the three frozen seeds are assigned cyclically in stable product order. This is within the unchanged maximum of 24 jobs.",
+    "output_contract": {
+      "candidate_lock": "artifacts/cache/e1_v2/candidate_lock.json",
+      "candidate_metrics": "artifacts/cache/e1_v2/candidate_metrics.json",
+      "model_root": "artifacts/cache/e1_v2/models",
+      "run_manifest": "artifacts/cache/e1_v2/candidate_run.json"
+    },
+    "runner_contract": {
+      "calibration_fault_contract": "Reuse the E1-v5 causal calibration construction for every family: one underdelivery event per calibration campaign, onset 1344 + stable campaign index modulo 24, severity 0.30 + 0.012 * stable campaign index modulo 40.",
+      "candidate_ranking_role": "calibration",
+      "candidate_selection_role": "calibration",
+      "feature_schema_source": "historical candidate_program.features",
+      "fit_role": "train",
+      "model_training_sample": "At most 240000 causal train rows sampled without replacement using the first frozen model seed.",
+      "selection_rule_source": "historical candidate_program.model_selection",
+      "validation_or_dev_metrics_emitted": false
+    },
+    "source": "src/ad_diag/e1_v2_candidate.py",
+    "source_sha256": "bfa5493660d46c47ec5d3cb1271b2396683c84952cd70930ab6eb3b95156a8e3"
+  },
+  "candidate_lock_schema_version": "e1-v2-candidate-lock-v2",
+  "historical_protocol": "artifacts/manifests/e1_v2_preregistration.json",
+  "kind": "e1_v2_preregistration_amendment",
+  "protocol_identifier": "ad-diag-e1-v2-candidate-runner-amendment",
+  "protocol_version": "e1-v2-preregistration-v2",
+  "protected_access_attestations": {
+    "E10_accessed": false,
+    "E11_accessed": false,
+    "candidate_lock_created": false,
+    "candidate_models_fitted": false,
+    "dev_accessed": false,
+    "validation_accessed": false,
+    "validation_generated": false
+  },
+  "scientific_field_source": "All scientific blocks remain authoritative in the historical v1 manifest and are imported by hash at runtime.",
+  "status": "FROZEN",
+  "superseded": {
+    "freeze_commit": "264735d9e2da7eaf98bf94afee1c3f1f4df2e0a8",
+    "protocol_path": "artifacts/manifests/e1_v2_preregistration.json",
+    "protocol_sha256": "a311bee4f10c45685dde9989a4386fee0d49ce5726b914b581226a77b748ab23",
+    "remains_historical_evidence": true
+  },
+  "unchanged_scientific_fields": {
+    "acceptance_gates": "3d77b122ec526e40f5a31f15af201a48f13f9010b0a37c9264260945dfa654b6",
+    "candidate_lock_contract": "4fd08751933409dd1f47c257b167046a7af0f06f1ef9eabf3c5f7a87b1069765",
+    "candidate_program": "58f1f769298daca25999fbf614c1f956c2b37ae3e82542f124ab47802bf13b60",
+    "one_shot": "10e2a2b672909e928582f0fb0f4a4a6e7de2bbec33b32e29b96cbd3bb25d1afe",
+    "previous_e1_v5": "3b93e8eb12049dccedc6c274948fd8de698958bfe1cc71694483c925470c794f",
+    "replacement_final": "f1bef8206eb37661e6dcc4837eb0dfac27b8a2bf2b7014f450e848e44896509b",
+    "validation": "f1b9c4d7fdd2278a320e49c708ed808b6faf9a966844ec455dcf4675b26f8283"
+  }
+}

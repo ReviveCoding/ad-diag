@@ -14,12 +14,14 @@ from typing import Protocol, TypedDict
 
 from ad_diag.util import ROOT, atomic_json, load_json, now, sha
 
-PROTOCOL_PATH = ROOT / "artifacts/manifests/e1_v2_preregistration.json"
+HISTORICAL_PROTOCOL_PATH = ROOT / "artifacts/manifests/e1_v2_preregistration.json"
+PROTOCOL_PATH = ROOT / "artifacts/manifests/e1_v2_preregistration_v2.json"
 DEFAULT_CANDIDATE_LOCK = ROOT / "artifacts/cache/e1_v2/candidate_lock.json"
 DEFAULT_VALIDATION_ROOT = ROOT / "data/prepared/e1_v2_validation"
 DEFAULT_RESULT = ROOT / "artifacts/experiments/E1_v2/result.json"
 DEFAULT_LEDGER = ROOT / "artifacts/cache/e1_v2/one_shot_ledger.json"
-PROTOCOL_VERSION = "e1-v2-preregistration-v1"
+PROTOCOL_VERSION = "e1-v2-preregistration-v2"
+HISTORICAL_PROTOCOL_VERSION = "e1-v2-preregistration-v1"
 REQUIRED_GPU = "NVIDIA GeForce RTX 4090 Laptop GPU"
 ALLOWED_ACCESS_PURPOSES = frozenset({"authorized_construction", "one_shot_evaluation"})
 FORBIDDEN_ACCESS_PURPOSES = frozenset(
@@ -131,12 +133,14 @@ def _integer(value: object, label: str) -> int:
     return int(number)
 
 
-def load_frozen_protocol(path: Path = PROTOCOL_PATH) -> Mapping[str, object]:
-    payload = _require_mapping(load_json(path), "preregistration")
+def _validate_scientific_protocol(payload: Mapping[str, object]) -> None:
     if payload.get("kind") != "e1_v2_preregistration":
         raise ValueError("wrong E1-v2 preregistration kind")
-    if payload.get("status") != "FROZEN" or payload.get("protocol_version") != PROTOCOL_VERSION:
-        raise ValueError("E1-v2 preregistration is not frozen at the supported version")
+    if (
+        payload.get("status") != "FROZEN"
+        or payload.get("protocol_version") != HISTORICAL_PROTOCOL_VERSION
+    ):
+        raise ValueError("historical E1-v2 scientific protocol is not frozen")
     validation = _require_mapping(payload.get("validation"), "validation contract")
     if validation.get("generated") is not False or validation.get("evaluated") is not False:
         raise ValueError(
@@ -150,7 +154,31 @@ def load_frozen_protocol(path: Path = PROTOCOL_PATH) -> Mapping[str, object]:
     }
     if dict(acceptance) != expected:
         raise ValueError("E1-v2 acceptance gates differ from the original fixed gates")
-    return payload
+
+
+def load_frozen_protocol(path: Path = PROTOCOL_PATH) -> Mapping[str, object]:
+    """Load v2 authorization metadata with the hash-pinned v1 scientific blocks."""
+    payload = _require_mapping(load_json(path), "preregistration")
+    if payload.get("kind") == "e1_v2_preregistration":
+        _validate_scientific_protocol(payload)
+        return payload
+    if payload.get("kind") != "e1_v2_preregistration_amendment":
+        raise ValueError("wrong E1-v2 preregistration kind")
+    if payload.get("status") != "FROZEN" or payload.get("protocol_version") != PROTOCOL_VERSION:
+        raise ValueError("E1-v2 amendment is not frozen at the supported version")
+    superseded = _require_mapping(payload.get("superseded"), "superseded protocol")
+    historical_path = str(HISTORICAL_PROTOCOL_PATH.relative_to(ROOT)).replace("\\", "/")
+    if superseded.get("protocol_path") != historical_path:
+        raise ValueError("amendment historical protocol path mismatch")
+    if superseded.get("protocol_sha256") != sha(HISTORICAL_PROTOCOL_PATH):
+        raise ValueError("amendment historical protocol hash mismatch")
+    historical = _require_mapping(load_json(HISTORICAL_PROTOCOL_PATH), "historical protocol")
+    _validate_scientific_protocol(historical)
+    merged = dict(historical)
+    merged["protocol_identifier"] = payload.get("protocol_identifier")
+    merged["protocol_version"] = payload.get("protocol_version")
+    merged["amendment"] = payload
+    return merged
 
 
 def validate_candidate_lock(
@@ -239,20 +267,29 @@ def _authorization(
         raise PermissionError(f"authorization receipt does not permit {purpose}")
     if not isinstance(receipt.get("approved_by"), str) or not receipt["approved_by"]:
         raise PermissionError("authorization receipt has no human approver")
-    if candidate.get("kind") != "e1_v2_candidate_lock" or candidate.get("status") != "FROZEN":
-        raise ValueError("candidate lock is not frozen")
+    if candidate.get("kind") != "e1_v2_candidate_lock":
+        raise ValueError("candidate lock has the wrong kind")
     if candidate.get("protocol_sha256") != protocol_sha256:
         raise ValueError("candidate lock is not bound to this protocol")
-    if candidate.get("preregistration_commit") != frozen_commit:
-        raise ValueError("candidate lock is not bound to the authorized commit")
-    if (
-        candidate.get("selection_split") != "calibration"
-        or candidate.get("validation_accessed") is not False
-    ):
-        raise ValueError("candidate selection provenance is not validation-isolated")
-    if candidate.get("dev_metrics_used_for_selection") is not False:
-        raise ValueError("candidate lock used development metrics for selection")
-    validate_candidate_lock(candidate, protocol)
+    if candidate.get("status") == "COMPLETE":
+        from ad_diag.e1_v2_candidate import validate_lock_payload
+
+        if candidate.get("freeze_commit") != frozen_commit:
+            raise ValueError("candidate lock is not bound to the authorized commit")
+        validate_lock_payload(candidate, _require_mapping(protocol["amendment"], "amendment"))
+    else:
+        if candidate.get("status") != "FROZEN":
+            raise ValueError("candidate lock is not frozen")
+        if candidate.get("preregistration_commit") != frozen_commit:
+            raise ValueError("candidate lock is not bound to the authorized commit")
+        if (
+            candidate.get("selection_split") != "calibration"
+            or candidate.get("validation_accessed") is not False
+        ):
+            raise ValueError("candidate selection provenance is not validation-isolated")
+        if candidate.get("dev_metrics_used_for_selection") is not False:
+            raise ValueError("candidate lock used development metrics for selection")
+        validate_candidate_lock(candidate, protocol)
     return protocol, candidate, protocol_sha256, candidate_sha256
 
 
@@ -351,7 +388,24 @@ def _load_boosters(candidate: Mapping[str, object]) -> dict[str, Predictor]:
     gpu = _cuda_identity()
     if gpu["name"] != REQUIRED_GPU:
         raise RuntimeError("E1-v2 requires the pinned NVIDIA device")
-    models = _require_mapping(candidate.get("models"), "candidate models")
+    if candidate.get("status") == "COMPLETE":
+        all_models = _require_mapping(
+            candidate.get("fitted_model_artifact_hashes"), "candidate model hashes"
+        )
+        configuration = _require_mapping(
+            candidate.get("selected_model_configuration"), "selected model configuration"
+        )
+        configuration_id = str(configuration.get("identity"))
+        prefix = f"artifacts/cache/e1_v2/models/{configuration_id}/"
+        models: Mapping[str, object] = {
+            "lower": {"path": prefix + "q0_1.txt", "sha256": all_models.get(prefix + "q0_1.txt")},
+            "median": {
+                "path": prefix + "q0_5.txt",
+                "sha256": all_models.get(prefix + "q0_5.txt"),
+            },
+        }
+    else:
+        models = _require_mapping(candidate.get("models"), "candidate models")
     boosters: dict[str, Predictor] = {}
     for role in ("lower", "median"):
         model = _require_mapping(models.get(role), f"{role} model")

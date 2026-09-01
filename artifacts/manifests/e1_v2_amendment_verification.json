@@ -1,0 +1,43 @@
+{
+  "candidate_execution_run": false,
+  "candidate_lock_created": false,
+  "candidate_lock_schema_sha256": "f0965c4d1e51663f2e9d6c0383418273153342250c33a0bd578e334f5fd2d677",
+  "candidate_runner_sha256": "bfa5493660d46c47ec5d3cb1271b2396683c84952cd70930ab6eb3b95156a8e3",
+  "clean_wheel": {
+    "entrypoint_smoke": "PASS",
+    "module_identity_match": true,
+    "pip_check": "PASS",
+    "protocol_verification": "PASS"
+  },
+  "e10_accessed": false,
+  "e11_accessed": false,
+  "focused_tests": {
+    "passed": 46,
+    "status": "PASS"
+  },
+  "full_tests": {
+    "passed": 120,
+    "status": "PASS"
+  },
+  "mypy": {
+    "source_files": 40,
+    "status": "PASS"
+  },
+  "package": {
+    "sdist_sha256": "76ab478631cd813424dcf4446b1f1cf9f5df5c942c20dba3db1aa4125528ed53",
+    "status": "PASS",
+    "wheel_sha256": "40b2e974ae2978651678c21b6467225fd551359eff5df300286bae68125be8ee"
+  },
+  "parent_freeze_commit": "264735d9e2da7eaf98bf94afee1c3f1f4df2e0a8",
+  "protocol_identifier": "ad-diag-e1-v2-candidate-runner-amendment",
+  "protocol_sha256": "6902d498befb2d8f24c6c1663f5ab6454a877b58564c6812a710abd5c5e9dd90",
+  "protocol_version": "e1-v2-preregistration-v2",
+  "ruff_format": {
+    "files": 58,
+    "status": "PASS"
+  },
+  "ruff_lint": "PASS",
+  "status": "PASS",
+  "validation_accessed": false,
+  "validation_generated": false
+}
