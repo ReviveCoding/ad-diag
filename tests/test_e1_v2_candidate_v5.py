@@ -327,5 +327,22 @@ def test_protected_roles_remain_rejected_before_resolution(role: str) -> None:
         v3.historical.guard_role(role)
 
 
-def test_amendment_did_not_create_execution_artifacts() -> None:
-    assert not v5.CACHE_ROOT.exists()
+def test_failed_v5_run_remains_partial_without_completed_evidence() -> None:
+    run = load_json(v5.RUN_PATH)
+    assert run == {
+        "identity": "f4c1d268c9ce98c3f1de76c3afe4ed33a03015ceae16faf12c8407666625a99e",
+        "kind": "e1_v2_v5_candidate_run",
+        "partial": True,
+        "started_at": "2026-09-01T18:43:46.509660+00:00",
+        "status": "RUNNING",
+    }
+    assert not any(
+        path.exists()
+        for path in (
+            v5.LOCK_PATH,
+            v5.METRICS_PATH,
+            v5.CASE_EVIDENCE_PATH,
+            v5.PREDICTION_EVIDENCE_PATH,
+            v5.CROSSING_DIAGNOSTICS_PATH,
+        )
+    )
