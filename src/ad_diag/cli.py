@@ -13,25 +13,6 @@ import psutil
 import typer
 
 from ad_diag import __version__
-from ad_diag.pipeline import (
-    BAT_CAMPAIGNS,
-    BAT_STATS,
-    EXP,
-    MAN,
-    generate_full_benchmark,
-    prepare_bat,
-    run_e0,
-    run_e1,
-    run_e2,
-    run_e3,
-    run_e4,
-    run_e5,
-    run_e6,
-    run_e7,
-    run_e8,
-    run_e9,
-    verify_cuda_lightgbm,
-)
 from ad_diag.util import ROOT, artifact_manifest, atomic_json, load_json, mode, now, sha
 
 app = typer.Typer(no_args_is_help=True)
@@ -58,7 +39,21 @@ for sub, name in (
     (anchors_app, "anchors"),
 ):
     app.add_typer(sub, name=name)
+MAN = ROOT / "artifacts" / "manifests"
+EXP = ROOT / "artifacts" / "experiments"
 LOCK = ROOT / "artifacts" / "locked"
+BAT_CAMPAIGNS = ROOT / "data" / "raw" / "bat" / "fpa_campaigns.csv"
+BAT_STATS = ROOT / "data" / "raw" / "bat" / "fpa_stats.csv"
+
+
+def _pipeline() -> object:
+    """Load optional scientific dependencies only for commands that use them."""
+    return importlib.import_module("ad_diag.pipeline")
+
+
+def _pipeline_call(name: str, *args: object) -> object:
+    function = getattr(_pipeline(), name)
+    return function(*args)
 
 
 def _command(arguments: list[str]) -> str:
@@ -72,21 +67,21 @@ def _command(arguments: list[str]) -> str:
 
 @app.command("code-identity")
 def code_identity() -> None:
-    modules = [
-        "ad_diag",
-        "ad_diag.cli",
-        "ad_diag.pipeline",
-        "ad_diag.agents.runtime",
-        "ad_diag.criteo_profile",
-    ]
-    module_files = [importlib.import_module(name).__file__ for name in modules]
-    if any(path is None for path in module_files):
-        raise RuntimeError("package identity includes a module without a source file")
-    files = [Path(path).resolve() for path in module_files if path is not None]
+    package_root = Path(__file__).resolve().parent
+    files_by_module = {
+        "ad_diag": package_root / "__init__.py",
+        "ad_diag.cli": package_root / "cli.py",
+        "ad_diag.pipeline": package_root / "pipeline.py",
+        "ad_diag.agents.runtime": package_root / "agents" / "runtime.py",
+        "ad_diag.criteo_profile": package_root / "criteo_profile.py",
+    }
+    missing = [str(path) for path in files_by_module.values() if not path.is_file()]
+    if missing:
+        raise RuntimeError(f"package identity source files are missing: {missing}")
     identity = {
         "package": "ad-diag",
         "version": __version__,
-        "files": {name: sha(path) for name, path in zip(modules, files, strict=True)},
+        "files": {name: sha(path) for name, path in files_by_module.items()},
     }
     typer.echo(json.dumps(identity, sort_keys=True))
 
@@ -130,7 +125,7 @@ def resource_plan(profile: str) -> None:
 
 @hardware_app.command("probe")
 def hardware_probe() -> None:
-    lightgbm = verify_cuda_lightgbm()
+    lightgbm = _pipeline_call("verify_cuda_lightgbm")
     torch_info: dict[str, object] = {"available": False}
     try:
         torch = importlib.import_module("torch")
@@ -179,7 +174,9 @@ def data_status() -> None:
 
 @data_app.command("verify")
 def data_verify() -> None:
-    prepared = prepare_bat()
+    prepared = _pipeline_call("prepare_bat")
+    if not isinstance(prepared, dict):
+        raise TypeError("prepare_bat returned a non-dictionary result")
     status = "PASS" if prepared.get("status") == "PASS" else "BLOCKED"
     atomic_json(MAN / "data_verify.json", artifact_manifest("data_verify", status, detail=prepared))
     typer.echo(status)
@@ -204,7 +201,7 @@ def data_bootstrap(profile: str = "full") -> None:
 
 @data_app.command("prepare")
 def data_prepare() -> None:
-    typer.echo(json.dumps(prepare_bat(), indent=2))
+    typer.echo(json.dumps(_pipeline_call("prepare_bat"), indent=2))
 
 
 @data_app.command("lock")
@@ -224,12 +221,14 @@ def data_ingest(dataset: str, path: Path = typer.Option(...)) -> None:
 
 @anchors_app.command("build")
 def anchors_build() -> None:
-    typer.echo(json.dumps(prepare_bat(), indent=2))
+    typer.echo(json.dumps(_pipeline_call("prepare_bat"), indent=2))
 
 
 @simulator_app.command("calibrate")
 def calibrate() -> None:
-    prepared = prepare_bat()
+    prepared = _pipeline_call("prepare_bat")
+    if not isinstance(prepared, dict):
+        raise TypeError("prepare_bat returned a non-dictionary result")
     status = "PASS" if prepared.get("status") == "PASS" else "BLOCKED"
     atomic_json(
         MAN / "calibration.json",
@@ -241,18 +240,26 @@ def calibrate() -> None:
 @simulator_app.command("generate")
 def generate(profile: str = "full") -> None:
     resource_plan(profile)
-    incidents = generate_full_benchmark(profile)
+    incidents = _pipeline_call("generate_full_benchmark", profile)
+    if not isinstance(incidents, list):
+        raise TypeError("generate_full_benchmark returned a non-list result")
     typer.echo(f"{len(incidents)} incidents generated")
 
 
 @train_app.command("detectors")
 def train_detectors() -> None:
-    typer.echo(run_e1()["status"])
+    result = _pipeline_call("run_e1")
+    if not isinstance(result, dict):
+        raise TypeError("run_e1 returned a non-dictionary result")
+    typer.echo(result["status"])
 
 
 @train_app.command("rca")
 def train_rca() -> None:
-    typer.echo(run_e2()["status"])
+    result = _pipeline_call("run_e2")
+    if not isinstance(result, dict):
+        raise TypeError("run_e2 returned a non-dictionary result")
+    typer.echo(result["status"])
 
 
 @train_app.command("reliability")
@@ -314,26 +321,8 @@ def experiment_run(experiment: str, profile: str = "full") -> None:
     if profile != "full":
         raise typer.BadParameter("this resumed qualification is frozen to full")
     name = experiment.upper()
-    if name == "E0":
-        result = run_e0()
-    elif name == "E1":
-        result = run_e1()
-    elif name == "E2":
-        result = run_e2()
-    elif name == "E3":
-        result = run_e3()
-    elif name == "E4":
-        result = run_e4()
-    elif name == "E5":
-        result = run_e5()
-    elif name == "E6":
-        result = run_e6()
-    elif name == "E7":
-        result = run_e7()
-    elif name == "E8":
-        result = run_e8()
-    elif name == "E9":
-        result = run_e9()
+    if name in {f"E{index}" for index in range(10)}:
+        result = _pipeline_call(f"run_{name.lower()}")
     elif name == "E10":
         raise typer.BadParameter("E10 is not authorized in Full mode")
     elif name == "E11":
@@ -341,6 +330,8 @@ def experiment_run(experiment: str, profile: str = "full") -> None:
         atomic_json(EXP / "E11" / "result.json", result)
     else:
         raise typer.BadParameter("unknown experiment")
+    if not isinstance(result, dict):
+        raise TypeError(f"{name} returned a non-dictionary result")
     typer.echo(result["status"])
 
 
@@ -433,10 +424,29 @@ def report_build() -> None:
     reports = ROOT / "artifacts" / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     results = {f"E{i}": load_json(EXP / f"E{i}" / "result.json", {}) for i in range(10)}
+    current_head = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
     summary = "\n".join(
         f"| {key} | {value.get('status', 'NOT_RUN')} |" for key, value in results.items()
     )
-    technical = f"# Technical report\n\nScope: offline, Criteo-and-BAT-calibrated semi-synthetic advertising benchmark. The verified Criteo archive and BAT revision are recorded in the data lock.\n\n| Experiment | Status |\n|---|---|\n{summary}\n\nThis Full-mode report reads only E0-E9 evidence. Metrics are sourced from each experiment result JSON.\n"
+    technical = (
+        "# Technical report\n\n"
+        "Scope: offline, Criteo-and-BAT-calibrated semi-synthetic advertising benchmark. "
+        "The verified Criteo archive and BAT revision are recorded in the data lock.\n\n"
+        "Safe baseline checkpoint: `2349639fa67e25f3b8710fabd53c11cbb715223c`.\n\n"
+        "Post-update recovery checkpoint: `d2f6996a51399f0efdd9be0162f93381bd16989b`.\n\n"
+        f"Report-build Git HEAD: `{current_head}`.\n\n"
+        "| Experiment | Status |\n|---|---|\n"
+        f"{summary}\n\n"
+        "The requirement matrix under `artifacts/reports/E0_E9_REQUIREMENT_MATRIX.md` "
+        "records every acceptance decision. This Full-mode report reads only E0-E9 "
+        "evidence. Metrics are sourced from each experiment result JSON.\n"
+    )
     files = {
         "TECHNICAL_REPORT.md": technical,
         "EXECUTIVE_SUMMARY.md": "# Executive summary\n\nFull-mode development evidence only; no locked final claim is authorized.\n",

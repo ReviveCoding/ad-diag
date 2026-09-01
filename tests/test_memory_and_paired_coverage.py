@@ -8,6 +8,7 @@ def test_multi_signature_memory_metrics_and_freeze_inputs() -> None:
     assert len(result["signatures"]) == 4
     metrics = result["metrics"]
     assert metrics["peak_memory_size"] <= 4
+    assert metrics["mean_time_to_retire_events"] >= 0
     assert metrics["governed_stale_signature_error"] < metrics["append_only_stale_signature_error"]
     assert all(
         set(signature)

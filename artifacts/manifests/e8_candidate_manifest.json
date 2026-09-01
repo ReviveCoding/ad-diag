@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    "static RAG",
+    "append-only memory",
+    "governed memory"
+  ],
+  "final_splits_accessed": false,
+  "kind": "experiment_candidate_manifest",
+  "stage": "E8"
+}

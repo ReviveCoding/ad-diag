@@ -5482,6 +5482,14 @@
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "reason": "All failure-frontier slices are independently injected and evaluated on campaign-disjoint challenge incidents.",
+  "registry_artifacts": [
+    "artifacts/manifests/e3_config_snapshot.json",
+    "artifacts/manifests/e3_input_manifest.json",
+    "artifacts/manifests/e3_candidate_manifest.json",
+    "artifacts/manifests/e3_statistical_intervals.json",
+    "artifacts/experiments/E3/summary.svg",
+    "artifacts/experiments/E3/REPORT.md"
+  ],
   "run_mode": "full",
   "status": "PASS"
 }

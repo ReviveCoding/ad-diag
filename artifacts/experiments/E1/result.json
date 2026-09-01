@@ -102,6 +102,14 @@
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "reason": "All required detector metrics are measured on true-onset 15-minute trajectories; no detector met both recall and false-alarm constraints.",
+  "registry_artifacts": [
+    "artifacts/manifests/e1_config_snapshot.json",
+    "artifacts/manifests/e1_input_manifest.json",
+    "artifacts/manifests/e1_candidate_manifest.json",
+    "artifacts/manifests/e1_statistical_intervals.json",
+    "artifacts/experiments/E1/summary.svg",
+    "artifacts/experiments/E1/REPORT.md"
+  ],
   "run_mode": "full",
   "selected": "D4",
   "status": "ITERATE"

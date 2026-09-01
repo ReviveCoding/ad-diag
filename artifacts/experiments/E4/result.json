@@ -63,6 +63,14 @@
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "reason": "Verified E4 generations were reused; real deterministic tool execution and parity metrics are now complete.",
+  "registry_artifacts": [
+    "artifacts/manifests/e4_config_snapshot.json",
+    "artifacts/manifests/e4_input_manifest.json",
+    "artifacts/manifests/e4_candidate_manifest.json",
+    "artifacts/manifests/e4_statistical_intervals.json",
+    "artifacts/experiments/E4/summary.svg",
+    "artifacts/experiments/E4/REPORT.md"
+  ],
   "run_mode": "full",
   "scope": "all 900 non-final development incidents",
   "status": "PASS"

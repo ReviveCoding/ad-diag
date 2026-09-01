@@ -1,0 +1,116 @@
+{
+  "created_at": "2026-09-01T01:30:17.916168+00:00",
+  "final_splits_accessed": false,
+  "stages": {
+    "E0": {
+      "registry_artifacts": [
+        "artifacts/manifests/e0_config_snapshot.json",
+        "artifacts/manifests/e0_input_manifest.json",
+        "artifacts/manifests/e0_candidate_manifest.json",
+        "artifacts/manifests/e0_statistical_intervals.json",
+        "artifacts/experiments/E0/summary.svg",
+        "artifacts/experiments/E0/REPORT.md"
+      ],
+      "status": "ITERATE"
+    },
+    "E1": {
+      "registry_artifacts": [
+        "artifacts/manifests/e1_config_snapshot.json",
+        "artifacts/manifests/e1_input_manifest.json",
+        "artifacts/manifests/e1_candidate_manifest.json",
+        "artifacts/manifests/e1_statistical_intervals.json",
+        "artifacts/experiments/E1/summary.svg",
+        "artifacts/experiments/E1/REPORT.md"
+      ],
+      "status": "ITERATE"
+    },
+    "E2": {
+      "registry_artifacts": [
+        "artifacts/manifests/e2_config_snapshot.json",
+        "artifacts/manifests/e2_input_manifest.json",
+        "artifacts/manifests/e2_candidate_manifest.json",
+        "artifacts/manifests/e2_statistical_intervals.json",
+        "artifacts/experiments/E2/summary.svg",
+        "artifacts/experiments/E2/REPORT.md"
+      ],
+      "status": "PASS"
+    },
+    "E3": {
+      "registry_artifacts": [
+        "artifacts/manifests/e3_config_snapshot.json",
+        "artifacts/manifests/e3_input_manifest.json",
+        "artifacts/manifests/e3_candidate_manifest.json",
+        "artifacts/manifests/e3_statistical_intervals.json",
+        "artifacts/experiments/E3/summary.svg",
+        "artifacts/experiments/E3/REPORT.md"
+      ],
+      "status": "PASS"
+    },
+    "E4": {
+      "registry_artifacts": [
+        "artifacts/manifests/e4_config_snapshot.json",
+        "artifacts/manifests/e4_input_manifest.json",
+        "artifacts/manifests/e4_candidate_manifest.json",
+        "artifacts/manifests/e4_statistical_intervals.json",
+        "artifacts/experiments/E4/summary.svg",
+        "artifacts/experiments/E4/REPORT.md"
+      ],
+      "status": "PASS"
+    },
+    "E5": {
+      "registry_artifacts": [
+        "artifacts/manifests/e5_config_snapshot.json",
+        "artifacts/manifests/e5_input_manifest.json",
+        "artifacts/manifests/e5_candidate_manifest.json",
+        "artifacts/manifests/e5_statistical_intervals.json",
+        "artifacts/experiments/E5/summary.svg",
+        "artifacts/experiments/E5/REPORT.md"
+      ],
+      "status": "PASS"
+    },
+    "E6": {
+      "registry_artifacts": [
+        "artifacts/manifests/e6_config_snapshot.json",
+        "artifacts/manifests/e6_input_manifest.json",
+        "artifacts/manifests/e6_candidate_manifest.json",
+        "artifacts/manifests/e6_statistical_intervals.json",
+        "artifacts/experiments/E6/summary.svg",
+        "artifacts/experiments/E6/REPORT.md"
+      ],
+      "status": "PASS"
+    },
+    "E7": {
+      "registry_artifacts": [
+        "artifacts/manifests/e7_config_snapshot.json",
+        "artifacts/manifests/e7_input_manifest.json",
+        "artifacts/manifests/e7_candidate_manifest.json",
+        "artifacts/manifests/e7_statistical_intervals.json",
+        "artifacts/experiments/E7/summary.svg",
+        "artifacts/experiments/E7/REPORT.md"
+      ],
+      "status": "PASS"
+    },
+    "E8": {
+      "registry_artifacts": [
+        "artifacts/manifests/e8_config_snapshot.json",
+        "artifacts/manifests/e8_input_manifest.json",
+        "artifacts/manifests/e8_candidate_manifest.json",
+        "artifacts/manifests/e8_statistical_intervals.json",
+        "artifacts/experiments/E8/summary.svg",
+        "artifacts/experiments/E8/REPORT.md"
+      ],
+      "status": "PASS"
+    },
+    "E9": {
+      "registry_artifacts": [
+        "artifacts/manifests/e9_config_snapshot.json",
+        "artifacts/manifests/e9_input_manifest.json",
+        "artifacts/manifests/e9_candidate_manifest.json",
+        "artifacts/manifests/e9_statistical_intervals.json",
+        "artifacts/experiments/E9/summary.svg",
+        "artifacts/experiments/E9/REPORT.md"
+      ],
+      "status": "PASS"
+    }
+  }
+}

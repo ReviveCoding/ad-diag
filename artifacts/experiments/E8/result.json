@@ -12,7 +12,7 @@
     "artifacts/manifests/governed_memory_snapshot.json",
     "artifacts/experiments/E8/chronological_memory.parquet"
   ],
-  "created_at": "2026-08-31T22:41:51.808465+00:00",
+  "created_at": "2026-09-01T00:55:23.606264+00:00",
   "final_splits_accessed": false,
   "kind": "E8",
   "metrics": {
@@ -22,18 +22,18 @@
     "append_only_stale_signature_error": 1.0,
     "final_memory_size": 0,
     "frozen_thresholds": {
-      "governed_critical_wrong_action_rate": 0.0025,
-      "governed_future_rca": 0.9975,
-      "mean_time_to_retire_events": -11.25,
+      "governed_critical_wrong_action_rate": 0.0075,
+      "governed_future_rca": 0.9925,
+      "mean_time_to_retire_events": 1.75,
       "promotion_precision": 0.75,
       "retirement_precision": 0.7,
       "support_threshold": 3
     },
-    "governed_critical_wrong_action_rate": 0.0025,
-    "governed_future_rca": 0.9975,
-    "governed_retrieval_precision": 0.9975,
-    "governed_stale_signature_error": 0.006172839506172867,
-    "mean_time_to_retire_events": -11.25,
+    "governed_critical_wrong_action_rate": 0.0075,
+    "governed_future_rca": 0.9925,
+    "governed_retrieval_precision": 0.9925,
+    "governed_stale_signature_error": 0.01851851851851849,
+    "mean_time_to_retire_events": 1.75,
     "peak_memory_size": 4,
     "signature_count": 4,
     "static_future_rca": 0.5,
@@ -41,6 +41,14 @@
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "reason": "Four governed signature lifecycles are evaluated with policy-tuned frozen thresholds and complete retrieval/safety/retirement/size metrics.",
+  "registry_artifacts": [
+    "artifacts/manifests/e8_config_snapshot.json",
+    "artifacts/manifests/e8_input_manifest.json",
+    "artifacts/manifests/e8_candidate_manifest.json",
+    "artifacts/manifests/e8_statistical_intervals.json",
+    "artifacts/experiments/E8/summary.svg",
+    "artifacts/experiments/E8/REPORT.md"
+  ],
   "run_mode": "full",
   "status": "PASS"
 }

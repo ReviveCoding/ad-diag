@@ -1,0 +1,13 @@
+{
+  "candidates": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "C5"
+  ],
+  "final_splits_accessed": false,
+  "kind": "experiment_candidate_manifest",
+  "stage": "E9"
+}

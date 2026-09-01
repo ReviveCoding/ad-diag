@@ -1,0 +1,13 @@
+{
+  "final_splits_accessed": false,
+  "inputs": [
+    {
+      "bytes": 691,
+      "path": "artifacts/manifests/e3_challenge.json",
+      "sha256": "b120ca61edb6b8298d8d3d71097ae2104f716d1ee6241703c9d298c9f61ee4e6"
+    }
+  ],
+  "kind": "experiment_input_manifest",
+  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "stage": "E3"
+}

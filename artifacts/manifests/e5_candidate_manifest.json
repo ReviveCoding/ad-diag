@@ -1,0 +1,9 @@
+{
+  "candidates": [
+    "B4 all-agent",
+    "C5 hybrid"
+  ],
+  "final_splits_accessed": false,
+  "kind": "experiment_candidate_manifest",
+  "stage": "E5"
+}

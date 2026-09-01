@@ -1,27 +1,233 @@
 {
-  "created_at": "2026-08-31T20:51:08.419852+00:00",
+  "created_at": "2026-09-01T01:30:19.621788+00:00",
+  "final_splits_accessed": false,
   "findings": {
-    "E2": [
-      "R3 one-versus-two GPU worker benchmark and frozen scheduler are absent",
-      "required calibration curves, ECE, per-label thresholds, and slice metrics are absent"
+    "E0": [
+      "failed acceptance: anchor_quality_gate"
     ],
-    "E3": [
-      "conflicting-evidence and campaign-regime slices are derived rather than independently injected",
-      "unseen compound combinations are not proven disjoint from training combinations"
+    "E1": [
+      "failed acceptance: detector_gate"
     ],
-    "E7": [
-      "downstream RCA, recovery, wrong-remediation, unsupported-evidence, and cost metrics are absent"
-    ],
-    "E8": [
-      "simulation contains only one signature and does not exercise the full governed memory corpus",
-      "retrieval precision, critical wrong action, and memory-size metrics are absent",
-      "policy thresholds lack recorded tuning and freeze provenance"
-    ],
-    "E9": [
-      "required B1, B3, B4, and C5 candidates are absent",
-      "RCA-correctness versus RecoveryRatio scatter/paired analysis is absent",
-      "abstention/escalation protection analysis is absent"
-    ]
+    "E2": [],
+    "E3": [],
+    "E4": [],
+    "E5": [],
+    "E6": [],
+    "E7": [],
+    "E8": [],
+    "E9": []
+  },
+  "kind": "e0_e9_master_contract_audit",
+  "requirements": {
+    "E0": {
+      "acceptance": {
+        "acf_distance": true,
+        "anchor_quality_gate": false,
+        "archetype_stability": true,
+        "campaign_disjoint": true,
+        "chronological": true,
+        "conversion_definitions_reconciled": true,
+        "exact_twin_scale": true,
+        "hourly_profile_correlation": true
+      },
+      "final_splits_accessed": false,
+      "findings": [
+        "failed acceptance: anchor_quality_gate"
+      ],
+      "requirements": {
+        "artifacts": "archive/profile/twin/split hashes; config/input/candidate/interval/figure/report",
+        "checks": "archetype stability; no future/final features; conversion reconciliation",
+        "cuda": "not required",
+        "data": "verified Criteo/BAT; 500 campaign-disjoint chronological campaigns",
+        "metrics": "Wasserstein, KS, quantiles, hourly correlation, ACF; KS<=0.25 and median error<=0.25",
+        "models": "Criteo anchors; BAT anchors; 1.344M-row normal twin"
+      },
+      "status": "ITERATE"
+    },
+    "E1": {
+      "acceptance": {
+        "all_d0_d5_measured": true,
+        "cuda_device_zero_evidence": true,
+        "detector_gate": false,
+        "known_onset_and_delay_measured": true,
+        "reproducibility_tolerance": true
+      },
+      "final_splits_accessed": false,
+      "findings": [
+        "failed acceptance: detector_gate"
+      ],
+      "requirements": {
+        "artifacts": "trajectory/twin/model hashes; config/input/candidate/interval/figure/report",
+        "checks": "past-only features; no raw campaign ID; repeated prediction tolerance",
+        "cuda": "D2-D4 CUDA device 0, num_gpu=1, RTX identity",
+        "data": "known-onset 15-minute trajectories and normal campaign-days",
+        "metrics": "recall>=0.90; false alarms<=0.25/day; delays, onset error, severity, p95 latency",
+        "models": "D0 seasonal; D1 MAD; D2 quantiles; D3 CUSUM; D4 EWMA; D5 PELT"
+      },
+      "status": "ITERATE"
+    },
+    "E2": {
+      "acceptance": {
+        "calibration_curves_logloss_ece": true,
+        "cuda_device_zero": true,
+        "gpu_concurrency_benchmarked": true,
+        "per_fault_and_slice_tables": true,
+        "policy_thresholds_frozen": true,
+        "r0_r3_complete": true
+      },
+      "final_splits_accessed": false,
+      "findings": [],
+      "requirements": {
+        "artifacts": "model/build/split hashes; config/input/candidate/interval/figure/report",
+        "checks": "calibration-only calibration; policy-only thresholds; forbidden features",
+        "cuda": "R2/R3 CUDA device 0; measured 1-vs-2 scheduler benchmark",
+        "data": "train/dev/calibration/policy isolation; per-fault and compound slices",
+        "metrics": "top-1/top-3, macro/micro F1, Jaccard, log loss, Brier, ECE, thresholds",
+        "models": "R0 logistic; R1 random forest; R2 multiclass LGBM; R3 OVR LGBM"
+      },
+      "status": "PASS"
+    },
+    "E3": {
+      "acceptance": {
+        "all_required_slices": true,
+        "campaign_disjoint": true,
+        "independent_injection": true,
+        "no_label_feature": true,
+        "unseen_compound_proven": true
+      },
+      "final_splits_accessed": false,
+      "findings": [],
+      "requirements": {
+        "artifacts": "challenge/split hashes; config/input/candidate/interval/figure/report",
+        "checks": "campaign disjointness; unseen-pair proof; no label feature/final tuning",
+        "cuda": "inherits frozen B2 CUDA evidence",
+        "data": "routine, compound, severity, missing, conflict, unseen pair, regime, corruption",
+        "metrics": "complete calibration and RCA table per independently injected slice",
+        "models": "frozen B2"
+      },
+      "status": "PASS"
+    },
+    "E4": {
+      "acceptance": {
+        "required_tool_metrics": true,
+        "tool_parity": true,
+        "true_tools_executed": true,
+        "verified_900_output_reused": true
+      },
+      "final_splits_accessed": false,
+      "findings": [],
+      "requirements": {
+        "artifacts": "900-output/tool-trace hashes; config/input/candidate/interval/figure/report",
+        "checks": "equal budgets/corpus/evidence; structured tools; identity-validated caches",
+        "cuda": "pinned Qwen BF16 cuda:0 with RTX/model/tokenizer identity",
+        "data": "900 non-final dev incidents; compound and OOD-like slices",
+        "metrics": "F1, tool/evidence precision, redundancy, unsupported evidence, cost, latency",
+        "models": "B3 monolithic; B4 orchestrator plus four specialists"
+      },
+      "status": "PASS"
+    },
+    "E5": {
+      "acceptance": {
+        "b4_vs_hybrid_complete": true,
+        "e4_lineage_valid": true,
+        "isolation_forest_train_only": true,
+        "latency_complete": true,
+        "mahalanobis_ablation": true,
+        "policy_only_tuning": true
+      },
+      "final_splits_accessed": false,
+      "findings": [],
+      "requirements": {
+        "artifacts": "router/output/split hashes; config/input/candidate/interval/figure/report",
+        "checks": "policy-only tau/gamma/c_min; valid E4 lineage; no final data",
+        "cuda": "reuses verified B2/B4 CUDA artifacts",
+        "data": "train-routine OOD fit; policy-only router; hard slices",
+        "metrics": "RCA, hard-slice RCA, invocation, calls, tokens, latency, recovery, safety",
+        "models": "B4; C5 hybrid; IsolationForest; Mahalanobis ablation"
+      },
+      "status": "PASS"
+    },
+    "E6": {
+      "acceptance": {
+        "disjoint_generation_reused": true,
+        "equal_capacity_comparison": true,
+        "feature_ablations_complete": true,
+        "same_reviewer_stream": true,
+        "shuffle_baseline_degrades": true,
+        "strict_allowlist": true
+      },
+      "final_splits_accessed": false,
+      "findings": [],
+      "requirements": {
+        "artifacts": "dataset/model/calibration hashes; config/input/candidate/interval/figure/report",
+        "checks": "predecision allowlist; shuffle; ablations; same reviewer CRN",
+        "cuda": "reuses verified Qwen/B2 artifacts; no fallback",
+        "data": "disjoint 600 train/600 calibration/600 policy agent-output sets",
+        "metrics": "Brier; 5/10/20/30% risk/recovery/safety curves; 20% primary capacity",
+        "models": "reliability critic; forced B4; selective C5; equal-capacity B2"
+      },
+      "status": "PASS"
+    },
+    "E7": {
+      "acceptance": {
+        "cuda_embedding": true,
+        "downstream_metrics_complete": true,
+        "rag0_rag4_complete": true,
+        "retrieval_metrics_complete": true,
+        "temporal_leak_free": true
+      },
+      "final_splits_accessed": false,
+      "findings": [],
+      "requirements": {
+        "artifacts": "corpus/model/output hashes; config/input/candidate/interval/figure/report",
+        "checks": "valid-time/status filtering; zero temporal leaks; non-final tuning",
+        "cuda": "pinned MiniLM full embedding pass on RTX cuda:0",
+        "data": "versioned corpus and 1,500 dev/policy queries",
+        "metrics": "Recall@5, MRR, precision@5, RCA, recovery, safety, evidence, latency/cost",
+        "models": "RAG0 none; RAG1 BM25; RAG2 dense; RAG3 hybrid; RAG4 temporal"
+      },
+      "status": "PASS"
+    },
+    "E8": {
+      "acceptance": {
+        "multiple_signatures": true,
+        "policy_tuned_and_frozen": true,
+        "retrieval_safety_retirement_size": true,
+        "static_append_governed": true
+      },
+      "final_splits_accessed": false,
+      "findings": [],
+      "requirements": {
+        "artifacts": "snapshot/output hashes; config/input/candidate/interval/figure/report",
+        "checks": "frozen policy thresholds; no pre-change retirement; no final data",
+        "cuda": "not required",
+        "data": "four chronological signature lifecycles with engineering changes",
+        "metrics": "future RCA, stale error, retrieval precision, wrong action, retirement, size",
+        "models": "static RAG; append-only memory; governed memory"
+      },
+      "status": "PASS"
+    },
+    "E9": {
+      "acceptance": {
+        "abstention_protection": true,
+        "all_candidates": true,
+        "equal_b2_c5_review_capacity": true,
+        "paired_confidence_intervals": true,
+        "policy_and_challenge_lineage": true,
+        "safety_comparisons": true
+      },
+      "final_splits_accessed": false,
+      "findings": [],
+      "requirements": {
+        "artifacts": "agent/replay/paired hashes; config/input/candidate/interval/figure/report",
+        "checks": "equal B2/C5 review capacity/stream; no final access",
+        "cuda": "B3/B4 Qwen BF16 cuda:0 with RTX runtime identity",
+        "data": "paired non-final policy/challenge CRN replay",
+        "metrics": "RCA/recovery correlation, paired CIs, safety, abstention protection",
+        "models": "B0, B1, B2, B3, B4, C5"
+      },
+      "status": "PASS"
+    }
   },
   "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
 }

@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    "R0",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "final_splits_accessed": false,
+  "kind": "experiment_candidate_manifest",
+  "stage": "E2"
+}

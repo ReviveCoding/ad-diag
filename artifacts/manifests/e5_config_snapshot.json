@@ -1,0 +1,9 @@
+{
+  "contract_sha256": "aa3ad502bf6d0b5683e3d4151a99329f50654741e4ff504194a3502d6f767105",
+  "coverage_code_sha256": "4e9cc8fe5cfcea9efa16c2d00cb0d818cf427144b932eb93e3b7daca15387429",
+  "experiments_config_sha256": "89f6aad5e860ff644371a3dcf97e4fa97e45bb8953f8a1021ef13a0f9972c555",
+  "final_splits_accessed": false,
+  "kind": "experiment_config_snapshot",
+  "profile": "full",
+  "stage": "E5"
+}

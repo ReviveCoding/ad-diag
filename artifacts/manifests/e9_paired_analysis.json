@@ -1,0 +1,44 @@
+{
+  "abstention_protection": {
+    "C5_critical_wrong_action_on_protected": 0.0,
+    "mean_C5_minus_forced_B4_recovery_on_protected": 0.85376,
+    "protected_cases": 125
+  },
+  "agent_policy_sha256": "9276feb66490de14c4e7e00b4a081c7959e7c8cb19a6305ad7c627f419210a00",
+  "final_splits_accessed": false,
+  "kind": "e9_paired_analysis",
+  "paired": {
+    "B0": {
+      "iterations": 2000,
+      "lower_95": 0.0030666666666666663,
+      "mean": 0.0092,
+      "upper_95": 0.01686666666666667
+    },
+    "B1": {
+      "iterations": 2000,
+      "lower_95": -0.08893333333333335,
+      "mean": -0.06746666666666667,
+      "upper_95": -0.046
+    },
+    "B3": {
+      "iterations": 2000,
+      "lower_95": -0.4477525000000001,
+      "mean": -0.4101666666666667,
+      "upper_95": -0.3741141666666668
+    },
+    "B4": {
+      "iterations": 2000,
+      "lower_95": -0.41400000000000003,
+      "mean": -0.3810333333333334,
+      "upper_95": -0.3473
+    },
+    "C5": {
+      "iterations": 2000,
+      "lower_95": -0.04906666666666667,
+      "mean": -0.0345,
+      "upper_95": -0.020700000000000003
+    }
+  },
+  "policy_replay_sha256": "4e0e938d142ee6108638fbf0d572e8fdbc659f8f7336f01d6afff8237493c216",
+  "status": "COMPLETE"
+}

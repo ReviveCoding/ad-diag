@@ -3,6 +3,7 @@
     "b4_vs_hybrid_complete": true,
     "e4_lineage_valid": true,
     "isolation_forest_train_only": true,
+    "latency_complete": true,
     "mahalanobis_ablation": true,
     "policy_only_tuning": true
   },
@@ -12,7 +13,7 @@
     "artifacts/manifests/c5_router_lock.json",
     "artifacts/experiments/E5/policy_hybrid_outputs.parquet"
   ],
-  "created_at": "2026-08-31T22:30:51.501739+00:00",
+  "created_at": "2026-09-01T00:54:28.562907+00:00",
   "e4_lineage": "992368331b472291a18e1e66d94305bb7a70145aae84ad33bace03a5401a45da",
   "final_splits_accessed": false,
   "kind": "E5",
@@ -20,6 +21,9 @@
     "B4_all_agent": {
       "critical_wrong_action_rate": 0.0,
       "exact_diagnosis_rate": 0.49333333333333335,
+      "latency_source": "measured E4 B4 development distribution",
+      "p50_latency_ms": 20978.032306499954,
+      "p95_latency_ms": 43456.426298999984,
       "recovery_ratio": 0.5297666666666667
     },
     "C5_hybrid": {
@@ -27,7 +31,10 @@
       "critical_wrong_action_rate": 0.0,
       "exact_diagnosis_rate": 0.835,
       "hard_slice_exact_rate": 0.7906976744186046,
+      "latency_source": "mixture bound from measured E4 B4 development distribution",
       "llm_calls_per_incident": 0.3874722222222222,
+      "p50_latency_ms": 0.0,
+      "p95_latency_ms": 43456.426298999984,
       "recovery_ratio": 0.7981,
       "tokens_per_incident": 7.035961111111111
     },
@@ -53,6 +60,14 @@
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "reason": "C5 routing and OOD thresholds are tuned only on policy data with Isolation Forest and Mahalanobis evidence.",
+  "registry_artifacts": [
+    "artifacts/manifests/e5_config_snapshot.json",
+    "artifacts/manifests/e5_input_manifest.json",
+    "artifacts/manifests/e5_candidate_manifest.json",
+    "artifacts/manifests/e5_statistical_intervals.json",
+    "artifacts/experiments/E5/summary.svg",
+    "artifacts/experiments/E5/REPORT.md"
+  ],
   "run_mode": "full",
   "status": "PASS"
 }

@@ -16,8 +16,10 @@ Recovery basis: content hashes, completion markers, identity manifests, and task
 | `artifacts/experiments/E6/policy_agent_reliability.parquet` | E6 | `4191566607663a6d1bb3b99116a0282602898dc05097523690d276535a29df8f` | COMPLETE | yes | Recomputed hash matches the 600-row policy manifest. |
 | `artifacts/experiments/E7/downstream_evaluation.parquet` | E7 | `560d1eaf7b0b519b803284e186e79cee4bd4852e38ce8524f2a4ecf041258f61` | COMPLETE | yes | Recomputed hash matches downstream manifest; CUDA device identity recorded. |
 | `artifacts/experiments/E8/chronological_memory.parquet` | E8 | `07b6092d47e8f2adefee6764c8b23af12c42f3a262ca0aefd6644318ab616fb2` | COMPLETE | yes | Recomputed hash; four governed signature lifecycles and frozen policy evidence. |
-| `artifacts/manifests/e9_agent_policy.json` | E9 | not final | RUNNING / partial | no (marker); caches only | Update interrupted after Qwen model load. No COMPLETE marker or final parquet exists. Atomic per-call caches may be reused after identity validation. |
+| `artifacts/experiments/E9/policy_replay_v2.parquet` | E9 | `4e0e938d142ee6108638fbf0d572e8fdbc659f8f7336f01d6afff8237493c216` | COMPLETE | yes | The cache-aware recovery completed 1,200 policy rows and atomically finalized the artifact. Its Qwen identity and output hash are recorded in `e9_agent_policy.json`. |
 
-Process recovery: no WSL command line containing the repository path and no NVIDIA compute process was running after the update. The interrupted E9 process is therefore terminated, not attachable, and must be resumed through its cache-aware runner rather than duplicated.
+Process recovery: no WSL command line containing the repository path and no NVIDIA compute process was running after the update. The interrupted E9 process was terminated and was resumed once through its identity-validated cache-aware runner; the recovered result is now COMPLETE.
+
+Power-driver recovery: Windows reports `ACPI\VPC2004\0` status OK with driver `15.11.30.11` from `oem4.inf`. The post-update tensor and native LightGBM CUDA smokes passed on `cuda:0`; see `artifacts/manifests/power_recovery_verification.json`. No driver mutation was performed.
 
 Git recovery: baseline checkpoint `2349639fa67e25f3b8710fabd53c11cbb715223c`; documentation checkpoint `da581421be3bfdc3bed316b88ce1d598f6d89a7b`; post-update recovery checkpoint `d2f6996a51399f0efdd9be0162f93381bd16989b`.

@@ -1,6 +1,7 @@
 {
   "acceptance": {
     "acf_distance": true,
+    "anchor_quality_gate": false,
     "archetype_stability": true,
     "campaign_disjoint": true,
     "chronological": true,
@@ -16,7 +17,7 @@
     "artifacts/telemetry/normal_twin.parquet",
     "artifacts/anchors/criteo_conversion_reconciliation.json"
   ],
-  "created_at": "2026-08-31T22:26:27.101505+00:00",
+  "created_at": "2026-09-01T00:52:30.265657+00:00",
   "final_splits_accessed": false,
   "kind": "E0",
   "metrics": {
@@ -89,6 +90,10 @@
         "q90_relative_error": 0.2609524382403916,
         "wasserstein": 9930.460000000001
       }
+    },
+    "anchor_qualification_thresholds": {
+      "max_ks": 0.25,
+      "max_q50_relative_error": 0.25
     },
     "bat_campaigns": 10296,
     "budget_ks": 0.009599844599844642,
@@ -220,7 +225,15 @@
     "weekday_profile_correlation": 0.8251573995512392
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
-  "reason": "All E0 evidence is implemented; acceptance reflects measured anchor, archetype, chronology, campaign isolation, and ACF results.",
+  "reason": "E0 coverage is complete; measured public-anchor qualification remains ITERATE when any fixed KS or median-quantile error gate fails.",
+  "registry_artifacts": [
+    "artifacts/manifests/e0_config_snapshot.json",
+    "artifacts/manifests/e0_input_manifest.json",
+    "artifacts/manifests/e0_candidate_manifest.json",
+    "artifacts/manifests/e0_statistical_intervals.json",
+    "artifacts/experiments/E0/summary.svg",
+    "artifacts/experiments/E0/REPORT.md"
+  ],
   "run_mode": "full",
-  "status": "PASS"
+  "status": "ITERATE"
 }

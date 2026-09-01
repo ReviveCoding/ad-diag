@@ -1,0 +1,18 @@
+{
+  "final_splits_accessed": false,
+  "inputs": [
+    {
+      "bytes": 3261,
+      "path": "artifacts/manifests/e7_downstream.json",
+      "sha256": "f474b3c25c676d7e9b3036ed0b8c4d22d64af1605c883d66d89ff17e9e64356e"
+    },
+    {
+      "bytes": 29954,
+      "path": "artifacts/experiments/E7/downstream_evaluation.parquet",
+      "sha256": "560d1eaf7b0b519b803284e186e79cee4bd4852e38ce8524f2a4ecf041258f61"
+    }
+  ],
+  "kind": "experiment_input_manifest",
+  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "stage": "E7"
+}

@@ -1,0 +1,23 @@
+{
+  "final_splits_accessed": false,
+  "inputs": [
+    {
+      "bytes": 2025,
+      "path": "artifacts/manifests/e4_run.json",
+      "sha256": "bad6ca646b20403c991e30879d1ff121ef008d3e99a29c6368b9c87d16712121"
+    },
+    {
+      "bytes": 636,
+      "path": "artifacts/manifests/e4_tool_parity.json",
+      "sha256": "49b21bbad06b943be677f30cd573803198bc312935a1422f55e7212a700381ef"
+    },
+    {
+      "bytes": 96958,
+      "path": "artifacts/experiments/E4/tool_traces.parquet",
+      "sha256": "4cbc2e6c7adb8fd023122676d672a6b595a8682cd3c7bd9c927514e66a038aa3"
+    }
+  ],
+  "kind": "experiment_input_manifest",
+  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "stage": "E4"
+}

@@ -1,0 +1,18 @@
+{
+  "final_splits_accessed": false,
+  "inputs": [
+    {
+      "bytes": 729,
+      "path": "artifacts/manifests/c5_router_lock.json",
+      "sha256": "da725d58948332831158fbb0018649fe28aeb9d8fa21580cb0209094ac452f68"
+    },
+    {
+      "bytes": 89499,
+      "path": "artifacts/experiments/E5/policy_hybrid_outputs.parquet",
+      "sha256": "55d3c67f94655f8eb575211200ba7f0bf3b908706bc8a420322aaa00d994879e"
+    }
+  ],
+  "kind": "experiment_input_manifest",
+  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "stage": "E5"
+}

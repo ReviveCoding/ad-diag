@@ -6235,6 +6235,14 @@
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "reason": "R0-R3, calibration, thresholds, per-fault/slice tables, and bounded CUDA worker evidence are complete.",
+  "registry_artifacts": [
+    "artifacts/manifests/e2_config_snapshot.json",
+    "artifacts/manifests/e2_input_manifest.json",
+    "artifacts/manifests/e2_candidate_manifest.json",
+    "artifacts/manifests/e2_statistical_intervals.json",
+    "artifacts/experiments/E2/summary.svg",
+    "artifacts/experiments/E2/REPORT.md"
+  ],
   "run_mode": "full",
   "selected": "R0",
   "status": "PASS"

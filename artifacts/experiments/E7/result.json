@@ -101,6 +101,14 @@
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "reason": "RAG0-RAG4 retrieval and downstream RCA, recovery, safety, evidence, latency, and cost evidence are complete.",
+  "registry_artifacts": [
+    "artifacts/manifests/e7_config_snapshot.json",
+    "artifacts/manifests/e7_input_manifest.json",
+    "artifacts/manifests/e7_candidate_manifest.json",
+    "artifacts/manifests/e7_statistical_intervals.json",
+    "artifacts/experiments/E7/summary.svg",
+    "artifacts/experiments/E7/REPORT.md"
+  ],
   "run_mode": "full",
   "status": "PASS"
 }

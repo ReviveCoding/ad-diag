@@ -1,0 +1,23 @@
+{
+  "final_splits_accessed": false,
+  "inputs": [
+    {
+      "bytes": 1210,
+      "path": "artifacts/manifests/e6_leakage_audit.json",
+      "sha256": "051d7a8780e36abcf861ac5f6eb416d5dd26f57633b9459437d1cdeeefee93e4"
+    },
+    {
+      "bytes": 496,
+      "path": "artifacts/manifests/e6_equal_capacity_comparison.json",
+      "sha256": "a21bf5cab459866c0ae382900910399730b6b666f2e2e0c2c325ff62453558d7"
+    },
+    {
+      "bytes": 2639,
+      "path": "artifacts/manifests/reliability_dataset.json",
+      "sha256": "8f874563d49375d83ac22bf2279ff676457153af5c2e1b0a866ecf83d7b054e9"
+    }
+  ],
+  "kind": "experiment_input_manifest",
+  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "stage": "E6"
+}

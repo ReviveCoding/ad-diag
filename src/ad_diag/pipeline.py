@@ -85,6 +85,10 @@ def _validate_cuda_configuration(parameters: dict[str, Any]) -> None:
         raise RuntimeError("CUDA-required LightGBM configuration must use device_type='cuda'")
     if parameters.get("gpu_device_id") != 0:
         raise RuntimeError("CUDA-required LightGBM configuration must lock gpu_device_id=0")
+    if parameters.get("num_gpu") != 1:
+        raise RuntimeError("CUDA-required LightGBM configuration must lock num_gpu=1")
+    if parameters.get("num_threads") != 4:
+        raise RuntimeError("CUDA-required LightGBM configuration must lock num_threads=4")
     if "gpu_platform_id" in parameters:
         raise RuntimeError("OpenCL gpu_platform_id is forbidden for CUDA-required LightGBM")
 
@@ -166,6 +170,8 @@ def verify_cuda_lightgbm() -> dict[str, Any]:
         n_estimators=8,
         device_type="cuda",
         gpu_device_id=0,
+        num_gpu=1,
+        num_threads=4,
         max_bin=63,
         verbosity=-1,
         random_state=20260831,
@@ -471,6 +477,7 @@ def _gpu_params(objective: str = "binary") -> dict[str, Any]:
         "objective": objective,
         "device_type": "cuda",
         "gpu_device_id": 0,
+        "num_gpu": 1,
         "max_bin": 63,
         "num_leaves": 31,
         "learning_rate": 0.06,
@@ -590,6 +597,8 @@ def run_e1() -> dict[str, Any]:
             metrics=metrics,
             device_type="cuda",
             gpu_device_id=0,
+            num_gpu=1,
+            num_threads=4,
             gpu_identity=gpu_identity,
             lightgbm_build=build_identity,
             reason=reason,
@@ -676,6 +685,8 @@ def run_e2() -> dict[str, Any]:
         "gpu_elapsed_seconds": r3_time,
         "device_type": "cuda",
         "gpu_device_id": 0,
+        "num_gpu": 1,
+        "num_threads": 4,
         "gpu_identity": gpu_identity,
         "lightgbm_build": build_identity,
     }
@@ -710,6 +721,8 @@ def run_e2() -> dict[str, Any]:
         reason="GPU concurrency benchmark and full calibration/slice contract remain incomplete",
         device_type="cuda",
         gpu_device_id=0,
+        num_gpu=1,
+        num_threads=4,
         gpu_identity=gpu_identity,
         lightgbm_build=build_identity,
     )

@@ -23,6 +23,8 @@ def test_core_lightgbm_params_cannot_fallback_to_cpu() -> None:
     parameters = _gpu_params()
     assert parameters["device_type"] == "cuda"
     assert parameters["gpu_device_id"] == 0
+    assert parameters["num_gpu"] == 1
+    assert parameters["num_threads"] == 4
     assert parameters["max_bin"] == 63
     assert parameters["seed"] == 20260831
 
@@ -30,10 +32,18 @@ def test_core_lightgbm_params_cannot_fallback_to_cpu() -> None:
 @pytest.mark.parametrize(
     "parameters",
     [
-        {"device_type": "gpu", "gpu_device_id": 0},
-        {"device_type": "cpu", "gpu_device_id": 0},
-        {"device_type": "cuda", "gpu_device_id": -1},
-        {"device_type": "cuda", "gpu_device_id": 0, "gpu_platform_id": 0},
+        {"device_type": "gpu", "gpu_device_id": 0, "num_gpu": 1, "num_threads": 4},
+        {"device_type": "cpu", "gpu_device_id": 0, "num_gpu": 1, "num_threads": 4},
+        {"device_type": "cuda", "gpu_device_id": -1, "num_gpu": 1, "num_threads": 4},
+        {"device_type": "cuda", "gpu_device_id": 0, "num_gpu": 2, "num_threads": 4},
+        {"device_type": "cuda", "gpu_device_id": 0, "num_gpu": 1, "num_threads": 2},
+        {
+            "device_type": "cuda",
+            "gpu_device_id": 0,
+            "num_gpu": 1,
+            "num_threads": 4,
+            "gpu_platform_id": 0,
+        },
     ],
 )
 def test_opencl_cpu_and_unlocked_devices_fail_cuda_gate(parameters: dict[str, object]) -> None:

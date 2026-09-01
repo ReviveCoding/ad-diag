@@ -1,0 +1,18 @@
+{
+  "final_splits_accessed": false,
+  "inputs": [
+    {
+      "bytes": 2685,
+      "path": "artifacts/manifests/governed_memory_snapshot.json",
+      "sha256": "10c1037d4be694410852266ee2ff04b2509a3686c098fe558c57910223bd850d"
+    },
+    {
+      "bytes": 7064,
+      "path": "artifacts/experiments/E8/chronological_memory.parquet",
+      "sha256": "c0e8971573a03b76dd448ada5f7fe2fa3789d4b5d00e2e4a8186a74d4b97128a"
+    }
+  ],
+  "kind": "experiment_input_manifest",
+  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "stage": "E8"
+}

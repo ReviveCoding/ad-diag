@@ -1,0 +1,59 @@
+{
+  "cuda_available": true,
+  "device": "cuda:0",
+  "device_count": 1,
+  "e10_accessed": false,
+  "e11_accessed": false,
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "lightgbm": {
+    "backend": "cuda",
+    "cuda_home": "/usr/local/cuda-12.8",
+    "elapsed_seconds": 0.3753763140000501,
+    "gpu_identity": {
+      "cuda_visible_devices": null,
+      "driver_version": "610.62",
+      "name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "pci_bus_id": "00000000:01:00.0",
+      "selected_device_id": 0
+    },
+    "lightgbm_build": {
+      "library_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/lib/lib_lightgbm.so",
+      "library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9",
+      "linux_build": true,
+      "module_path": "/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/lib/python3.10/site-packages/lightgbm/__init__.py",
+      "version": "4.7.0"
+    },
+    "lightgbm_version": "4.7.0",
+    "parameters": {
+      "bagging_seed": 20260831,
+      "device_type": "cuda",
+      "feature_fraction_seed": 20260831,
+      "gpu_device_id": 0,
+      "learning_rate": 0.06,
+      "max_bin": 63,
+      "num_gpu": 1,
+      "num_leaves": 31,
+      "num_threads": 4,
+      "objective": "binary",
+      "seed": 20260831,
+      "verbosity": -1
+    },
+    "sklearn_api_mean_prediction": 0.49352684034827143,
+    "status": "PASS",
+    "telemetry_after": "19, 312",
+    "telemetry_before": "0, 280",
+    "train_api_mean_prediction": 0.4934744744141971
+  },
+  "resource_limits": {
+    "CMAKE_BUILD_PARALLEL_LEVEL": "2",
+    "MKL_NUM_THREADS": "4",
+    "NUMEXPR_MAX_THREADS": "4",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "TOKENIZERS_PARALLELISM": "false"
+  },
+  "status": "PASS",
+  "tensor_result": 140.0,
+  "torch_cuda": "12.8",
+  "torch_version": "2.7.1+cu128"
+}

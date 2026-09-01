@@ -1,0 +1,45 @@
+{
+  "final_splits_accessed": false,
+  "interval": {
+    "lower_95": 0.8475370108748647,
+    "method": "Wilson score, descriptive 95% interval",
+    "n": 600,
+    "paired_recovery_vs_B2": {
+      "B0": {
+        "iterations": 2000,
+        "lower_95": 0.0030666666666666663,
+        "mean": 0.0092,
+        "upper_95": 0.01686666666666667
+      },
+      "B1": {
+        "iterations": 2000,
+        "lower_95": -0.08893333333333335,
+        "mean": -0.06746666666666667,
+        "upper_95": -0.046
+      },
+      "B3": {
+        "iterations": 2000,
+        "lower_95": -0.4477525000000001,
+        "mean": -0.4101666666666667,
+        "upper_95": -0.3741141666666668
+      },
+      "B4": {
+        "iterations": 2000,
+        "lower_95": -0.41400000000000003,
+        "mean": -0.3810333333333334,
+        "upper_95": -0.3473
+      },
+      "C5": {
+        "iterations": 2000,
+        "lower_95": -0.04906666666666667,
+        "mean": -0.0345,
+        "upper_95": -0.020700000000000003
+      }
+    },
+    "point": 0.8763000000000002,
+    "upper_95": 0.9002751729422246
+  },
+  "kind": "statistical_intervals",
+  "metric": "C5.recovery_ratio_mean",
+  "stage": "E9"
+}

@@ -1,0 +1,23 @@
+{
+  "final_splits_accessed": false,
+  "inputs": [
+    {
+      "bytes": 17665,
+      "path": "artifacts/manifests/e2_calibration.json",
+      "sha256": "db4fe58df3c8642064c13d79f44d3f3f5ac530bdc9928cec13c3d3e17bf969f1"
+    },
+    {
+      "bytes": 1524,
+      "path": "artifacts/manifests/gpu_worker_benchmark.json",
+      "sha256": "2a5183f659c0d1cc9208d0c8f1ad1220e0b7599be11ce9b86dbb066447a3874d"
+    },
+    {
+      "bytes": 3355,
+      "path": "artifacts/manifests/rca_lock.json",
+      "sha256": "2677aae30aa9017198e8502914ec0d09f61166122c26ef591d0bf98dbc951417"
+    }
+  ],
+  "kind": "experiment_input_manifest",
+  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "stage": "E2"
+}

@@ -1,0 +1,13 @@
+{
+  "final_splits_accessed": false,
+  "interval": {
+    "lower_95": 0.8613863693609803,
+    "method": "Wilson score, descriptive 95% interval",
+    "n": 24,
+    "point": 0.9996297791598032,
+    "upper_95": 0.9999991476164897
+  },
+  "kind": "statistical_intervals",
+  "metric": "hourly_profile_correlation",
+  "stage": "E0"
+}

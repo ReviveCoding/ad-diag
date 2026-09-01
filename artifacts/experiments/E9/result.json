@@ -1,33 +1,150 @@
 {
-  "audit": {
-    "findings": [
-      "required B1, B3, B4, and C5 candidates are absent",
-      "RCA-correctness versus RecoveryRatio scatter/paired analysis is absent",
-      "abstention/escalation protection analysis is absent"
-    ],
-    "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37"
+  "acceptance": {
+    "abstention_protection": true,
+    "all_candidates": true,
+    "equal_b2_c5_review_capacity": true,
+    "paired_confidence_intervals": true,
+    "policy_and_challenge_lineage": true,
+    "safety_comparisons": true
   },
-  "created_at": "2026-08-31T20:49:50.007461+00:00",
+  "contract_coverage": "COMPLETE",
+  "contract_version": "e0-e9-contract-v2",
+  "coverage_artifacts": [
+    "artifacts/manifests/e9_agent_policy.json",
+    "artifacts/manifests/e9_paired_analysis.json",
+    "artifacts/experiments/E9/policy_replay_v2.parquet"
+  ],
+  "created_at": "2026-09-01T00:47:45.774813+00:00",
+  "final_splits_accessed": false,
   "kind": "E9",
   "metrics": {
     "B0": {
+      "abstention_rate": 0.0,
       "critical_wrong_action_rate": 0.0,
+      "exact_diagnosis_rate": 1.0,
       "human_escalation_rate": 0.0,
-      "raw_recovered_delivery": 263715.7038851873,
-      "recovery_ratio_mean": 0.92,
-      "residual_gap": 22931.800337842356
+      "macro_f1": 1.0,
+      "mean_llm_calls": 0.0,
+      "mean_tokens": 0.0,
+      "micro_f1": 1.0,
+      "p95_latency_ms": 0.0,
+      "rca_correctness_recovery_correlation": null,
+      "recovery_ratio_mean": 0.92
+    },
+    "B1": {
+      "abstention_rate": 0.08333333333333333,
+      "critical_wrong_action_rate": 0.0,
+      "exact_diagnosis_rate": 0.9166666666666666,
+      "human_escalation_rate": 0.0,
+      "macro_f1": 0.9448515537368893,
+      "mean_llm_calls": 0.0,
+      "mean_tokens": 0.0,
+      "micro_f1": 0.94,
+      "p95_latency_ms": 0.0,
+      "rca_correctness_recovery_correlation": 0.9999999999999984,
+      "recovery_ratio_mean": 0.8433333333333334
     },
     "B2": {
+      "abstention_rate": 0.01,
       "critical_wrong_action_rate": 0.0,
+      "exact_diagnosis_rate": 0.99,
       "human_escalation_rate": 0.2,
-      "raw_recovered_delivery": 260271.70719641744,
-      "rca_micro_f1": 0.9979959919839679,
-      "recovery_ratio_mean": 0.9108,
-      "residual_gap": 26375.797026612185
+      "macro_f1": 0.9906724294348983,
+      "mean_llm_calls": 0.0,
+      "mean_tokens": 0.0,
+      "micro_f1": 0.9906542056074766,
+      "p95_latency_ms": 0.0,
+      "rca_correctness_recovery_correlation": 0.9999999999999974,
+      "recovery_ratio_mean": 0.9108
+    },
+    "B3": {
+      "abstention_rate": 0.44666666666666666,
+      "critical_wrong_action_rate": 0.0,
+      "exact_diagnosis_rate": 0.535,
+      "human_escalation_rate": 0.0,
+      "macro_f1": 0.6733377605828635,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 40.0,
+      "micro_f1": 0.6443686006825938,
+      "p95_latency_ms": 21512.02733699995,
+      "rca_correctness_recovery_correlation": 0.9909171829133118,
+      "recovery_ratio_mean": 0.5006333333333334
+    },
+    "B4": {
+      "abstention_rate": 0.3416666666666667,
+      "critical_wrong_action_rate": 0.0,
+      "exact_diagnosis_rate": 0.49333333333333335,
+      "human_escalation_rate": 0.0,
+      "macro_f1": 0.5455731444461692,
+      "mean_llm_calls": 2.09,
+      "mean_tokens": 38.71333333333333,
+      "micro_f1": 0.6229271809661139,
+      "p95_latency_ms": 42262.261373999994,
+      "rca_correctness_recovery_correlation": 0.9289628015679411,
+      "recovery_ratio_mean": 0.5297666666666667
+    },
+    "C5": {
+      "abstention_rate": 0.015,
+      "critical_wrong_action_rate": 0.0,
+      "exact_diagnosis_rate": 0.92,
+      "human_escalation_rate": 0.2,
+      "macro_f1": 0.9566886702078121,
+      "mean_llm_calls": 0.0,
+      "mean_tokens": 0.0,
+      "micro_f1": 0.9595613433858807,
+      "p95_latency_ms": 0.0,
+      "rca_correctness_recovery_correlation": 0.9459982540691521,
+      "recovery_ratio_mean": 0.8763000000000002
+    },
+    "abstention_escalation_protection": {
+      "C5_critical_wrong_action_on_protected": 0.0,
+      "mean_C5_minus_forced_B4_recovery_on_protected": 0.85376,
+      "protected_cases": 125
+    },
+    "better_rca_not_monotonic_recovery_cases": 0,
+    "paired_recovery_vs_B2": {
+      "B0": {
+        "iterations": 2000,
+        "lower_95": 0.0030666666666666663,
+        "mean": 0.0092,
+        "upper_95": 0.01686666666666667
+      },
+      "B1": {
+        "iterations": 2000,
+        "lower_95": -0.08893333333333335,
+        "mean": -0.06746666666666667,
+        "upper_95": -0.046
+      },
+      "B3": {
+        "iterations": 2000,
+        "lower_95": -0.4477525000000001,
+        "mean": -0.4101666666666667,
+        "upper_95": -0.3741141666666668
+      },
+      "B4": {
+        "iterations": 2000,
+        "lower_95": -0.41400000000000003,
+        "mean": -0.3810333333333334,
+        "upper_95": -0.3473
+      },
+      "C5": {
+        "iterations": 2000,
+        "lower_95": -0.04906666666666667,
+        "mean": -0.0345,
+        "upper_95": -0.020700000000000003
+      }
     }
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
-  "reason": "required B1, B3, B4, and C5 candidates are absent; RCA-correctness versus RecoveryRatio scatter/paired analysis is absent; abstention/escalation protection analysis is absent",
+  "reason": "B0/B1/B2/B3/B4/C5 paired non-final policy analysis, confidence intervals, safety, and abstention protection are complete.",
+  "registry_artifacts": [
+    "artifacts/manifests/e9_config_snapshot.json",
+    "artifacts/manifests/e9_input_manifest.json",
+    "artifacts/manifests/e9_candidate_manifest.json",
+    "artifacts/manifests/e9_statistical_intervals.json",
+    "artifacts/experiments/E9/summary.svg",
+    "artifacts/experiments/E9/REPORT.md"
+  ],
   "run_mode": "full",
-  "status": "ITERATE"
+  "status": "PASS"
 }

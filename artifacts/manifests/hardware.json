@@ -1,14 +1,14 @@
 {
   "cpu": "x86_64",
-  "created_at": "2026-08-31T20:04:47.413099+00:00",
-  "free_disk_bytes": 213268279296,
+  "created_at": "2026-08-31T23:44:32.936964+00:00",
+  "free_disk_bytes": 212624801792,
   "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU, 610.62, 16376 MiB",
   "kernel": "6.6.114.1-microsoft-standard-WSL2",
   "kind": "hardware",
   "lightgbm": {
     "backend": "cuda",
     "cuda_home": "/usr/local/cuda-12.8",
-    "elapsed_seconds": 0.6412673619999794,
+    "elapsed_seconds": 1.6103605660000113,
     "gpu_identity": {
       "cuda_visible_devices": null,
       "driver_version": "610.62",
@@ -31,23 +31,24 @@
       "gpu_device_id": 0,
       "learning_rate": 0.06,
       "max_bin": 63,
+      "num_gpu": 1,
       "num_leaves": 31,
       "num_threads": 4,
       "objective": "binary",
       "seed": 20260831,
       "verbosity": -1
     },
-    "sklearn_api_mean_prediction": 0.4935268403624916,
+    "sklearn_api_mean_prediction": 0.4935268403092481,
     "status": "PASS",
-    "telemetry_after": "15, 308",
+    "telemetry_after": "21, 308",
     "telemetry_before": "0, 0",
-    "train_api_mean_prediction": 0.49347447443749304
+    "train_api_mean_prediction": 0.49347447439333364
   },
   "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0",
   "os": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "python": "3.10.12 (main, Jun 22 2026, 18:55:27) [GCC 11.4.0]",
-  "ram_bytes": 16628318208,
+  "ram_bytes": 16628338688,
   "run_mode": "full",
   "status": "PASS",
   "torch": {

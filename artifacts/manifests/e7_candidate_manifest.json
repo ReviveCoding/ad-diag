@@ -1,0 +1,12 @@
+{
+  "candidates": [
+    "RAG0",
+    "RAG1",
+    "RAG2",
+    "RAG3",
+    "RAG4"
+  ],
+  "final_splits_accessed": false,
+  "kind": "experiment_candidate_manifest",
+  "stage": "E7"
+}

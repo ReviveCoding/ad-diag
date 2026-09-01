@@ -1,8 +1,8 @@
 {
   "backend": "cuda",
-  "created_at": "2026-08-31T20:04:22.545760+00:00",
+  "created_at": "2026-09-01T01:28:23.341988+00:00",
   "cuda_home": "/usr/local/cuda-12.8",
-  "elapsed_seconds": 0.6412673619999794,
+  "elapsed_seconds": 0.3753763140000501,
   "gpu_identity": {
     "cuda_visible_devices": null,
     "driver_version": "610.62",
@@ -26,6 +26,7 @@
     "gpu_device_id": 0,
     "learning_rate": 0.06,
     "max_bin": 63,
+    "num_gpu": 1,
     "num_leaves": 31,
     "num_threads": 4,
     "objective": "binary",
@@ -34,9 +35,9 @@
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "run_mode": "full",
-  "sklearn_api_mean_prediction": 0.4935268403624916,
+  "sklearn_api_mean_prediction": 0.49352684034827143,
   "status": "PASS",
-  "telemetry_after": "15, 308",
-  "telemetry_before": "0, 0",
-  "train_api_mean_prediction": 0.49347447443749304
+  "telemetry_after": "19, 312",
+  "telemetry_before": "0, 280",
+  "train_api_mean_prediction": 0.4934744744141971
 }

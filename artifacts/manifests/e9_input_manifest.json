@@ -1,0 +1,23 @@
+{
+  "final_splits_accessed": false,
+  "inputs": [
+    {
+      "bytes": 1621,
+      "path": "artifacts/manifests/e9_agent_policy.json",
+      "sha256": "04ccff29d5d0ca153d50b977a1555daee9b73059e4dfcbfd6ccdf6b5ad1c2d47"
+    },
+    {
+      "bytes": 1213,
+      "path": "artifacts/manifests/e9_paired_analysis.json",
+      "sha256": "a4edf465e6a8d986e34cbf15a60eeb5f0673c2228c1fd557f277bf075ce0cba7"
+    },
+    {
+      "bytes": 105260,
+      "path": "artifacts/experiments/E9/policy_replay_v2.parquet",
+      "sha256": "4e0e938d142ee6108638fbf0d572e8fdbc659f8f7336f01d6afff8237493c216"
+    }
+  ],
+  "kind": "experiment_input_manifest",
+  "split_manifest_sha256": "b021be69bf9054c67afd61d396965a4a726718b0a15d79f659da399415d1bf37",
+  "stage": "E9"
+}

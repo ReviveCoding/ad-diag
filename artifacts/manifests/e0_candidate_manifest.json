@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    "Criteo anchors",
+    "BAT anchors",
+    "normal telemetry twin"
+  ],
+  "final_splits_accessed": false,
+  "kind": "experiment_candidate_manifest",
+  "stage": "E0"
+}

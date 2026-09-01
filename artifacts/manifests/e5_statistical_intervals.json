@@ -1,0 +1,13 @@
+{
+  "final_splits_accessed": false,
+  "interval": {
+    "lower_95": 0.8031867607910453,
+    "method": "Wilson score, descriptive 95% interval",
+    "n": 600,
+    "point": 0.835,
+    "upper_95": 0.8625508995297752
+  },
+  "kind": "statistical_intervals",
+  "metric": "C5_hybrid.exact_diagnosis_rate",
+  "stage": "E5"
+}

@@ -2,6 +2,12 @@
 set -euo pipefail
 
 cd /mnt/c/Users/bjw-0/Downloads/ad-diag
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export OPENBLAS_NUM_THREADS=4
+export NUMEXPR_MAX_THREADS=4
+export TOKENIZERS_PARALLELISM=false
+export CMAKE_BUILD_PARALLEL_LEVEL=2
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p artifacts/logs
 PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}" \

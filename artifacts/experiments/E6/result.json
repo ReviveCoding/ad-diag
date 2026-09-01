@@ -91,6 +91,14 @@
   },
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "reason": "The low Brier score is audited with a strict pre-decision allowlist, shuffle control, ablations, and equal-capacity B2/C5 evaluation.",
+  "registry_artifacts": [
+    "artifacts/manifests/e6_config_snapshot.json",
+    "artifacts/manifests/e6_input_manifest.json",
+    "artifacts/manifests/e6_candidate_manifest.json",
+    "artifacts/manifests/e6_statistical_intervals.json",
+    "artifacts/experiments/E6/summary.svg",
+    "artifacts/experiments/E6/REPORT.md"
+  ],
   "run_mode": "full",
   "status": "PASS"
 }

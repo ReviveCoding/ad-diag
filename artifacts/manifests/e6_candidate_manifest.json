@@ -1,0 +1,10 @@
+{
+  "candidates": [
+    "forced B4",
+    "selective C5",
+    "equal-capacity B2"
+  ],
+  "final_splits_accessed": false,
+  "kind": "experiment_candidate_manifest",
+  "stage": "E6"
+}

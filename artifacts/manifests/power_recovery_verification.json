@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-08-31T23:44:32.936964+00:00",
+  "kind": "power_recovery_verification",
+  "status": "COMPLETE",
+  "successful_completion": true,
+  "repository": "/mnt/c/Users/bjw-0/Downloads/ad-diag",
+  "lenovo_power_controller": {
+    "device": "ACPI\\VPC2004\\0",
+    "friendly_name": "Lenovo ACPI-Compliant Virtual Power Controller",
+    "status": "OK",
+    "driver_version": "15.11.30.11",
+    "inf": "oem4.inf",
+    "mutation_performed": false
+  },
+  "resource_limits": {
+    "OMP_NUM_THREADS": 4,
+    "MKL_NUM_THREADS": 4,
+    "OPENBLAS_NUM_THREADS": 4,
+    "NUMEXPR_MAX_THREADS": 4,
+    "TOKENIZERS_PARALLELISM": false,
+    "CMAKE_BUILD_PARALLEL_LEVEL": 2,
+    "heavy_gpu_concurrency": 1
+  },
+  "torch_smoke": {
+    "status": "PASS",
+    "version": "2.7.1+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "tensor_result": 141.0
+  },
+  "lightgbm_smoke": {
+    "status": "PASS",
+    "version": "4.7.0",
+    "device_type": "cuda",
+    "gpu_device_id": 0,
+    "num_gpu": 1,
+    "num_threads": 4,
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "driver": "610.62",
+    "library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9"
+  },
+  "evidence_hashes": {
+    "artifacts/manifests/hardware.json": "3cb1c061332dea03ad92db721df68a499cea0d40313422c01caae129a89be770",
+    "artifacts/manifests/lightgbm_backend_lock.json": "1a8a36bc8d437f9960bff2c5ad54fe8fe341a1ded370584f6c97ce35632a3604",
+    "scripts/run_contract_coverage.sh": "d2e1a12ea6cb98be403c6f3071d8d65fd6af0076175cfcf3ca72c05e9283c74d",
+    "src/ad_diag/pipeline.py": "5283187ff6030e638bc28e76952bc80a258e927f948b15f4ce3364e3e9998fb1"
+  },
+  "final_splits_accessed": false
+}

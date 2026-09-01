@@ -1,0 +1,13 @@
+{
+  "final_splits_accessed": false,
+  "interval": {
+    "lower_95": 0.6700094444333219,
+    "method": "Wilson score, descriptive 95% interval",
+    "n": 600,
+    "point": 0.7076333333333334,
+    "upper_95": 0.7426154198590557
+  },
+  "kind": "statistical_intervals",
+  "metric": "20pct_review.recovery_ratio",
+  "stage": "E6"
+}
