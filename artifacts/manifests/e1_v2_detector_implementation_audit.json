@@ -1,0 +1,22 @@
+{
+  "access_attestations": {"E10_accessed": false, "E11_accessed": false, "dev_accessed": false, "validation_accessed": false},
+  "affected_historical_candidates": {"D0": 0, "D1": 0, "D2": 108, "D3": 144, "D4": 360, "D5": 144},
+  "candidate_metrics_sha256": "70d7bbdfd27f4dc739b1fb0172b01f4a55e43ab0a64e1cec21c4eff4e54c84a0",
+  "defects": [
+    {"affected": ["D2", "D3", "D4"], "finding": "Historical bundles fit q05/q10/q15/q50; the master contract requires q10/q50/q90."},
+    {"affected": ["D2"], "finding": "Historical D2 tests only observed < lower instead of q10/q90 interval violation."},
+    {"affected": ["D5"], "finding": "Historical D5 was multiplied across LightGBM configurations although only D2-D4 are LightGBM families."},
+    {"affected": ["D5"], "finding": "Historical PELT flags turned every breakpoint into a persistent suffix; onset extraction therefore retained only the first breakpoint."},
+    {"affected": ["D0", "D1", "D2", "D3", "D4", "D5"], "finding": "Aggregate-only metrics omit per-case slice, resource, and seed-level provenance needed for the requested complete family audit."}
+  ],
+  "historical_candidate_lock_sha256": "33237e8c70e8c367465fb6a39da0a7e128528392c4c13b7286e1f3f24e2cde4",
+  "historical_primary_D0_preserved": true,
+  "kind": "e1_v2_detector_implementation_audit",
+  "master_contract_D5": "PELT using ruptures",
+  "requested_BOCPD_checklist_disposition": "INAPPLICABLE_CONFLICT_WITH_MASTER_CONTRACT",
+  "status": "DEFECT_CONFIRMED_DECISION_BARRIER",
+  "validation_runtime_audit": "The frozen constructor labels nine families but applies the same impressions underdelivery to each. It remains unexecuted and may not be authorized until a separately frozen fault-semantics amendment resolves this ambiguity.",
+  "v3_corrected_candidate_count": 704,
+  "v3_expected_model_bundles": 12,
+  "v3_expected_model_artifacts": 36
+}

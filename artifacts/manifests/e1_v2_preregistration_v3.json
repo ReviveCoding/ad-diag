@@ -1,0 +1,101 @@
+{
+  "amendment": {
+    "reason": "The completed v2 implementation used q05/q10/q15/q50 instead of the master-contract q10/q50/q90 set, implemented D2 as a one-sided lower breach, bound D5 to LightGBM although only D2-D4 are GPU quantile families, and encoded PELT breakpoints as persistent tails that suppress later change events.",
+    "scope": [
+      "train q10/q50/q90 for D2-D4",
+      "two-sided q10/q90 interval violation for D2",
+      "seasonal-residual PELT for D5 without LightGBM",
+      "one impulse per PELT breakpoint",
+      "per-case calibration audit records"
+    ],
+    "historical_primary_lock_immutable": true,
+    "historical_results_are_diagnostic_only_for_affected_families": true,
+    "no_corrected_candidate_fitting_occurred": true,
+    "no_validation_or_protected_access_occurred": true
+  },
+  "authorization": {
+    "exact_clean_freeze_commit_required": true,
+    "exact_protocol_sha256_required": true,
+    "separate_execution_authorization_required": true
+  },
+  "candidate_lock_schema": {
+    "path": "artifacts/manifests/e1_v2_candidate_lock_schema_v3.json",
+    "sha256": "aa978fd1223d6e94069718cd90e25acdb42530ccabf2a44e98e012879c843c78"
+  },
+  "candidate_runner": {
+    "source": "src/ad_diag/e1_v2_candidate_v3.py",
+    "source_sha256": "7ec4f45cf11c9beda883c3a060b642b9ef34cea3984d36bd84b068a273820876",
+    "inputs": {
+      "twin_path": "artifacts/telemetry/normal_twin.parquet",
+      "twin_sha256": "6caf05354f62df4f203f8e2d92f7f03f981af73cc8485720b2cc7eb94147b1be",
+      "train": {
+        "role": "train",
+        "campaigns": 300,
+        "campaign_ids_sha256": "2cba9600ec78405095811b09910b7613342b0ca04d11f1ff58d0c028e10b2f47"
+      },
+      "calibration": {
+        "role": "calibration",
+        "campaigns": 50,
+        "campaign_ids_sha256": "f9d9ff21f5a5912315cdd797a548a77b1fb97d9d10f7777aba136582bf3dad3f"
+      }
+    },
+    "cli": {
+      "verify": "python -m ad_diag.e1_v2_candidate_v3 verify-amended-protocol",
+      "dry_run": "python -m ad_diag.e1_v2_candidate_v3 dry-run --frozen-commit <commit> --protocol-sha256 <sha256>",
+      "execute": "python -m ad_diag.e1_v2_candidate_v3 execute --frozen-commit <commit> --protocol-sha256 <sha256>",
+      "verify_lock": "python -m ad_diag.e1_v2_candidate_v3 verify-lock --frozen-commit <commit> --protocol-sha256 <sha256>"
+    },
+    "output_root": "artifacts/cache/e1_v2_v3",
+    "atomic_and_ignored": true,
+    "dev_validation_final_E10_E11_forbidden": true
+  },
+  "corrected_candidate_program": {
+    "candidate_count": 704,
+    "families": {
+      "D0": {"definition": "seasonal-naive expected trajectory plus static residual threshold", "features": ["causal_impressions", "lag_96"], "grid": {"consecutive": [1, 2], "ratio": [0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9], "window": [4, 8, 16, 32, 48, 64, 96]}},
+      "D1": {"definition": "rolling median plus MAD", "features": ["causal_impressions", "trailing_median", "trailing_mad"], "grid": {"consecutive": [1, 2, 4], "multiplier": [2.5, 3.0, 3.5, 4.0, 4.5, 5.0], "window": [48, 96, 192]}},
+      "D2": {"definition": "q10/q90 LightGBM interval violation", "features": ["frozen_trajectory_features"], "grid": {"consecutive": [1, 2, 4]}},
+      "D3": {"definition": "q10/q50 LightGBM standardized residual plus CUSUM", "features": ["frozen_quantile_residual"], "grid": {"drift": [0.1, 0.25, 0.5], "threshold": [1.0, 1.5, 2.0, 3.0]}},
+      "D4": {"definition": "q10/q50 LightGBM standardized residual plus EWMA", "features": ["frozen_quantile_residual"], "grid": {"alpha": [0.05, 0.1, 0.2, 0.35, 0.5], "threshold": [0.5, 0.75, 1.0, 1.5, 2.0, 3.0]}},
+      "D5": {"definition": "PELT change-point detection using ruptures on causal seasonal residual", "features": ["causal_seasonal_residual"], "grid": {"min_size": [3, 6, 12], "penalty": [1.0, 2.0, 4.0, 8.0]}}
+    },
+    "quantiles": [0.1, 0.5, 0.9],
+    "model_seeds": [2026090111, 2026090112, 2026090113],
+    "compute_budget": {
+      "boosting_rounds": [60, 90, 140],
+      "learning_rate": [0.03, 0.06],
+      "num_leaves": [15, 31],
+      "training_jobs_max": 24,
+      "gpu_heavy_processes_max": 1,
+      "cpu_threads_max": 4,
+      "wall_clock_minutes_max": 180
+    },
+    "fit_role": "train",
+    "selection_role": "calibration",
+    "selection_rule": "unchanged v1 calibration-only eligibility, fallback, and deterministic tie-break",
+    "acceptance_gates": {"event_recall_min": 0.9, "false_alarms_per_campaign_day_max": 0.25, "median_detection_delay_intervals_max": 96},
+    "calibration_fault_contract": "unchanged single causal underdelivery event per calibration campaign",
+    "cuda": {"families": ["D2", "D3", "D4"], "device_type": "cuda", "gpu_device_id": 0, "num_gpu": 1, "num_threads": 4, "gpu_name": "NVIDIA GeForce RTX 4090 Laptop GPU"}
+  },
+  "historical_evidence": {
+    "freeze_commit": "7d447aa72b3a2d73a3439bb653c11ec35ef2159e",
+    "protocol_identifier": "ad-diag-e1-v2-candidate-runner-amendment",
+    "protocol_sha256": "6902d498befb2d8f24c6c1663f5ab6454a877b58564c6812a710abd5c5e9dd90",
+    "candidate_lock_sha256": "33237e8c70e8c367465fb6a39da0a7e128528392c4c13b7286e1f3f24e2cde4",
+    "candidate_metrics_sha256": "70d7bbdfd27f4dc739b1fb0172b01f4a55e43ab0a64e1cec21c4eff4e54c84a0",
+    "selected_D0_identity": "9ddd9d03b35d18eae36db79e48cb1a0ea02ea19df37a98c8fe1aada13466136a",
+    "selected_D0_remains_historical_primary": true,
+    "candidate_count": 908,
+    "access_attestations": {"dev_accessed": false, "validation_accessed": false, "E10_accessed": false, "E11_accessed": false}
+  },
+  "master_contract": {
+    "path": "CODEX_AD_DIAG_MASTER_PROMPT.md",
+    "D5_interpretation": "PELT is authoritative; the later request's BOCPD checklist is inapplicable",
+    "acceptance_gates_unchanged": true,
+    "train_calibration_splits_unchanged": true,
+    "validation_population_not_generated_or_accessed": true
+  },
+  "protocol_identifier": "ad-diag-e1-v2-detector-contract-correction",
+  "protocol_version": "e1-v2-preregistration-v3",
+  "status": "FROZEN"
+}

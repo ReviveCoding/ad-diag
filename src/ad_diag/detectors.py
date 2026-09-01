@@ -10,6 +10,20 @@ def interval_violation(observed: np.ndarray, lower: np.ndarray) -> np.ndarray:
     return np.asarray(observed < lower, dtype=bool)
 
 
+def two_sided_interval_violation(
+    observed: np.ndarray, lower: np.ndarray, upper: np.ndarray
+) -> np.ndarray:
+    """Return q10/q90 interval violations without reordering crossed quantiles."""
+    actual = np.asarray(observed, dtype=float)
+    low = np.asarray(lower, dtype=float)
+    high = np.asarray(upper, dtype=float)
+    if actual.shape != low.shape or actual.shape != high.shape:
+        raise ValueError("observed, lower, and upper must have the same shape")
+    if np.any(low > high):
+        raise ValueError("quantile crossing makes the prediction interval invalid")
+    return np.asarray((actual < low) | (actual > high), dtype=bool)
+
+
 def alarm_onsets(flags: Sequence[bool] | np.ndarray) -> np.ndarray:
     """Return one alarm event at each false-to-true transition."""
     values = np.asarray(flags, dtype=bool)
@@ -90,4 +104,22 @@ def pelt_flags(scores: Sequence[float], penalty: float = 2.0, min_size: int = 3)
     )
     for breakpoint in breakpoints[:-1]:
         result[max(0, breakpoint - 1) :] = True
+    return result
+
+
+def pelt_change_flags(
+    scores: Sequence[float], penalty: float = 2.0, min_size: int = 3
+) -> np.ndarray:
+    """Return one impulse per PELT breakpoint, preserving multiple changes."""
+    values = np.asarray(scores, dtype=float)
+    result: np.ndarray = np.zeros(len(values), dtype=bool)
+    if min_size < 1:
+        raise ValueError("min_size must be at least one")
+    if len(values) < 2 * min_size:
+        return result
+    breakpoints = (
+        rpt.Pelt(model="l2", min_size=min_size).fit(values.reshape(-1, 1)).predict(pen=penalty)
+    )
+    for breakpoint in breakpoints[:-1]:
+        result[max(0, breakpoint - 1)] = True
     return result
