@@ -1,0 +1,141 @@
+{
+  "acceptance_gates": {
+    "event_recall_min": 0.9,
+    "false_alarms_per_campaign_day_max": 0.25,
+    "median_detection_delay_intervals_max": 96
+  },
+  "amendment": {
+    "candidate_execution_occurred": false,
+    "reason": "The v3 lock represented only one global candidate and could not bind one calibration-selected representative for each D0-D5 family or a completed no-eligible-primary state.",
+    "scope": [
+      "strict family-selection lock contract",
+      "eligible-only global primary",
+      "completed no-eligible-primary state",
+      "cryptographically bound per-case evidence",
+      "atomic publication and identity-bound recovery"
+    ],
+    "scientific_program_changed": false,
+    "validation_accessed": false
+  },
+  "candidate_lock_schema": {
+    "path": "artifacts/manifests/e1_v2_candidate_lock_schema_v4.json",
+    "sha256": "dc827f10f35884acba2b5f6d2b8f93064f6cc4f2e1673c62d8e0911bd3c924b1"
+  },
+  "candidate_runner": {
+    "cli": {
+      "dry_run": "python -m ad_diag.e1_v2_candidate_v4 dry-run --frozen-commit <commit> --protocol-sha256 <sha256>",
+      "execute": "python -m ad_diag.e1_v2_candidate_v4 execute --frozen-commit <commit> --protocol-sha256 <sha256>",
+      "verify_lock": "python -m ad_diag.e1_v2_candidate_v4 verify-lock --frozen-commit <commit> --protocol-sha256 <sha256>",
+      "verify_protocol": "python -m ad_diag.e1_v2_candidate_v4 verify-amended-protocol"
+    },
+    "generated_outputs": {
+      "candidate_lock": "artifacts/cache/e1_v2_v4/candidate_lock.json",
+      "candidate_metrics": "artifacts/cache/e1_v2_v4/candidate_metrics.json",
+      "model_root": "artifacts/cache/e1_v2_v4/models",
+      "per_case_evidence": "artifacts/cache/e1_v2_v4/candidate_case_evidence.json",
+      "run_manifest": "artifacts/cache/e1_v2_v4/candidate_run.json"
+    },
+    "source": "src/ad_diag/e1_v2_candidate_v4.py",
+    "source_sha256": "53749bb51df975a13d32c62aa32680c095168329e02d7c0c8b8ccb6b519aee08"
+  },
+  "corrected_candidate_program": {
+    "candidate_count": 704,
+    "families": {
+      "D0": {
+        "definition": "seasonal-naive expected trajectory plus static residual threshold",
+        "features": ["causal_impressions", "lag_96"],
+        "grid": {"consecutive": [1, 2], "ratio": [0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9], "window": [4, 8, 16, 32, 48, 64, 96]}
+      },
+      "D1": {
+        "definition": "rolling median plus MAD",
+        "features": ["causal_impressions", "trailing_median", "trailing_mad"],
+        "grid": {"consecutive": [1, 2, 4], "multiplier": [2.5, 3.0, 3.5, 4.0, 4.5, 5.0], "window": [48, 96, 192]}
+      },
+      "D2": {
+        "definition": "q10/q90 LightGBM interval violation",
+        "features": ["frozen_trajectory_features"],
+        "grid": {"consecutive": [1, 2, 4]}
+      },
+      "D3": {
+        "definition": "q10/q50 LightGBM standardized residual plus CUSUM",
+        "features": ["frozen_quantile_residual"],
+        "grid": {"drift": [0.1, 0.25, 0.5], "threshold": [1.0, 1.5, 2.0, 3.0]}
+      },
+      "D4": {
+        "definition": "q10/q50 LightGBM standardized residual plus EWMA",
+        "features": ["frozen_quantile_residual"],
+        "grid": {"alpha": [0.05, 0.1, 0.2, 0.35, 0.5], "threshold": [0.5, 0.75, 1.0, 1.5, 2.0, 3.0]}
+      },
+      "D5": {
+        "definition": "PELT change-point detection using ruptures on causal seasonal residual",
+        "features": ["causal_seasonal_residual"],
+        "grid": {"min_size": [3, 6, 12], "penalty": [1.0, 2.0, 4.0, 8.0]}
+      }
+    },
+    "quantiles": [0.1, 0.5, 0.9],
+    "model_seeds": [2026090111, 2026090112, 2026090113],
+    "compute_budget": {
+      "boosting_rounds": [60, 90, 140],
+      "learning_rate": [0.03, 0.06],
+      "num_leaves": [15, 31],
+      "training_jobs_max": 24,
+      "gpu_heavy_processes_max": 1,
+      "cpu_threads_max": 4,
+      "wall_clock_minutes_max": 180
+    },
+    "fit_role": "train",
+    "selection_role": "calibration",
+    "selection_rule": "unchanged v1 calibration-only eligibility, fallback, and deterministic tie-break",
+    "acceptance_gates": {"event_recall_min": 0.9, "false_alarms_per_campaign_day_max": 0.25, "median_detection_delay_intervals_max": 96},
+    "calibration_fault_contract": "unchanged single causal underdelivery event per calibration campaign",
+    "cuda": {"families": ["D2", "D3", "D4"], "device_type": "cuda", "gpu_device_id": 0, "num_gpu": 1, "num_threads": 4, "gpu_name": "NVIDIA GeForce RTX 4090 Laptop GPU"}
+  },
+  "parent_v3": {
+    "freeze_commit": "1f18c34cf78d6985a33960c7fe98355ac6977d77",
+    "lock_schema_sha256": "aa978fd1223d6e94069718cd90e25acdb42530ccabf2a44e98e012879c843c78",
+    "protocol_identifier": "ad-diag-e1-v2-detector-contract-correction",
+    "protocol_sha256": "61eedc14722ed2035b61c866b42c39e79a1fa3c0188be98ae0f71971fa905630",
+    "runner_sha256": "7ec4f45cf11c9beda883c3a060b642b9ef34cea3984d36bd84b068a273820876"
+  },
+  "program_equivalence": {
+    "canonical_sha256": "8c388ad0a15e0f2ef652954bb18e651554d5c12973527dc7015e33941d7897b8",
+    "candidate_counts": {"D0": 98, "D1": 54, "D2": 36, "D3": 144, "D4": 360, "D5": 12, "total": 704},
+    "feature_schema_sha256": "7315f55af1d8d4cd8bd0af4836565c54e01f53a2d7442a1f8ab26813b1d3d6c4",
+    "parent_v3_program_sha256": "8c388ad0a15e0f2ef652954bb18e651554d5c12973527dc7015e33941d7897b8"
+  },
+  "protected_access_attestations": {
+    "E10_accessed": false,
+    "E11_accessed": false,
+    "candidate_execution_occurred": false,
+    "dev_accessed": false,
+    "validation_accessed": false,
+    "validation_generated": false
+  },
+  "protocol_identifier": "ad-diag-e1-v2-family-lock-amendment",
+  "protocol_version": "e1-v2-preregistration-v4",
+  "selection_rule_hashes": {
+    "acceptance_gates": "3d77b122ec526e40f5a31f15af201a48f13f9010b0a37c9264260945dfa654b6",
+    "family": "a5f510217874b9c82f49a2e0683ae6d22bf2d707ffb77d9628770757e9301837",
+    "global": "faed4b04985d68396a237f0aca3c8867c60b641cddd3ad17ac2357ab7a3b0435"
+  },
+  "selection_rules": {
+    "family": {
+      "eligible_rule": "all three frozen acceptance gates pass on calibration",
+      "eligible_tie_break": ["median_detection_delay_intervals", "mean_detection_delay_intervals", "false_alarms_per_campaign_day", "p95_detector_latency_ms", "candidate_identity"],
+      "fallback_pool": "nonzero recall satisfying false-alarm gate, else nonzero recall, else all family candidates",
+      "fallback_tie_break": ["negative_event_recall", "median_detection_delay_intervals", "mean_detection_delay_intervals", "false_alarms_per_campaign_day", "p95_detector_latency_ms", "candidate_identity"],
+      "selection_split": "calibration"
+    },
+    "global": {
+      "candidate_pool": "eligible family champions only",
+      "no_eligible_state": "no_eligible_primary",
+      "tie_break": ["median_detection_delay_intervals", "mean_detection_delay_intervals", "false_alarms_per_campaign_day", "p95_detector_latency_ms", "candidate_identity"]
+    }
+  },
+  "status": "FROZEN",
+  "unresolved_pre_validation_blocker": {
+    "candidate_execution_does_not_authorize_validation": true,
+    "description": "The nine-fault validation constructor labels nine families while applying identical impression underdelivery semantics. It requires a separate versioned amendment before validation authorization.",
+    "status": "UNRESOLVED"
+  }
+}

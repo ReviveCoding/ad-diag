@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "hash": {"pattern": "^[0-9a-f]{64}$", "type": "string"},
+    "artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["candidate_metrics", "per_case"]},
+        "path": {"type": "string"},
+        "per_family_counts": {"$ref": "#/$defs/perFamilyCounts"},
+        "schema_sha256": {"type": ["string", "null"]},
+        "sha256": {"$ref": "#/$defs/hash"},
+        "total_count": {"type": "integer"}
+      },
+      "required": ["kind", "path", "sha256", "schema_sha256", "total_count", "per_family_counts"],
+      "type": "object"
+    },
+    "attestations": {
+      "additionalProperties": false,
+      "properties": {
+        "E10_accessed": {"const": false},
+        "E11_accessed": {"const": false},
+        "dev_accessed": {"const": false},
+        "validation_accessed": {"const": false}
+      },
+      "required": ["dev_accessed", "validation_accessed", "E10_accessed", "E11_accessed"],
+      "type": "object"
+    },
+    "candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "calibration_metrics": {"$ref": "#/$defs/metrics"},
+        "candidate_identity": {"$ref": "#/$defs/hash"},
+        "detector_family": {"enum": ["D0", "D1", "D2", "D3", "D4", "D5"]},
+        "eligible": {"type": "boolean"},
+        "failed_gates": {"items": {"enum": ["event_recall", "false_alarms_per_campaign_day", "median_detection_delay_intervals"]}, "type": "array", "uniqueItems": true},
+        "model_configuration": {"oneOf": [{"$ref": "#/$defs/modelConfiguration"}, {"type": "null"}]},
+        "parameters": {"$ref": "#/$defs/parameters"},
+        "ranking_evidence": {
+          "additionalProperties": false,
+          "properties": {
+            "eligible_candidate_count": {"minimum": 0, "type": "integer"},
+            "family_candidate_count": {"minimum": 1, "type": "integer"},
+            "selected_rank": {"const": 1},
+            "tie_break_values": {"items": {"type": ["number", "string"]}, "minItems": 5, "type": "array"}
+          },
+          "required": ["family_candidate_count", "eligible_candidate_count", "selected_rank", "tie_break_values"],
+          "type": "object"
+        },
+        "seeds": {"items": {"type": "integer"}, "type": "array"},
+        "selection_status": {"enum": ["eligible_family_champion", "best_observed_ineligible"]}
+      },
+      "required": ["candidate_identity", "detector_family", "parameters", "model_configuration", "seeds", "calibration_metrics", "failed_gates", "selection_status", "eligible", "ranking_evidence"],
+      "type": "object"
+    },
+    "acceptanceBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "additionalProperties": false,
+          "properties": {
+            "event_recall_min": {"const": 0.9},
+            "false_alarms_per_campaign_day_max": {"const": 0.25},
+            "median_detection_delay_intervals_max": {"const": 96}
+          },
+          "required": ["event_recall_min", "false_alarms_per_campaign_day_max", "median_detection_delay_intervals_max"],
+          "type": "object"
+        },
+        "identity_sha256": {"$ref": "#/$defs/hash"}
+      },
+      "required": ["identity_sha256", "contract"],
+      "type": "object"
+    },
+    "computeBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "additionalProperties": false,
+          "properties": {
+            "boosting_rounds": {"items": {"type": "integer"}, "type": "array"},
+            "cpu_threads_max": {"const": 4},
+            "gpu_heavy_processes_max": {"const": 1},
+            "learning_rate": {"items": {"type": "number"}, "type": "array"},
+            "num_leaves": {"items": {"type": "integer"}, "type": "array"},
+            "training_jobs_max": {"const": 24},
+            "wall_clock_minutes_max": {"const": 180}
+          },
+          "required": ["boosting_rounds", "learning_rate", "num_leaves", "training_jobs_max", "gpu_heavy_processes_max", "cpu_threads_max", "wall_clock_minutes_max"],
+          "type": "object"
+        },
+        "identity_sha256": {"$ref": "#/$defs/hash"}
+      },
+      "required": ["identity_sha256", "contract"],
+      "type": "object"
+    },
+    "familyRuleBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "additionalProperties": false,
+          "properties": {
+            "eligible_rule": {"type": "string"}, "eligible_tie_break": {"items": {"type": "string"}, "type": "array"},
+            "fallback_pool": {"type": "string"}, "fallback_tie_break": {"items": {"type": "string"}, "type": "array"},
+            "selection_split": {"const": "calibration"}
+          },
+          "required": ["eligible_rule", "eligible_tie_break", "fallback_pool", "fallback_tie_break", "selection_split"],
+          "type": "object"
+        },
+        "identity_sha256": {"$ref": "#/$defs/hash"}
+      },
+      "required": ["identity_sha256", "contract"],
+      "type": "object"
+    },
+    "globalRuleBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "additionalProperties": false,
+          "properties": {
+            "candidate_pool": {"type": "string"}, "no_eligible_state": {"const": "no_eligible_primary"},
+            "tie_break": {"items": {"type": "string"}, "type": "array"}
+          },
+          "required": ["candidate_pool", "no_eligible_state", "tie_break"],
+          "type": "object"
+        },
+        "identity_sha256": {"$ref": "#/$defs/hash"}
+      },
+      "required": ["identity_sha256", "contract"],
+      "type": "object"
+    },
+    "cuda": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {"const": true},
+        "cuda": {"type": "string"},
+        "device": {"const": "cuda:0"},
+        "name": {"const": "NVIDIA GeForce RTX 4090 Laptop GPU"},
+        "torch": {"type": "string"}
+      },
+      "required": ["available", "device", "name", "torch", "cuda"],
+      "type": "object"
+    },
+    "familySelections": {
+      "additionalProperties": false,
+      "properties": {
+        "D0": {"$ref": "#/$defs/candidate"}, "D1": {"$ref": "#/$defs/candidate"},
+        "D2": {"$ref": "#/$defs/candidate"}, "D3": {"$ref": "#/$defs/candidate"},
+        "D4": {"$ref": "#/$defs/candidate"}, "D5": {"$ref": "#/$defs/candidate"}
+      },
+      "required": ["D0", "D1", "D2", "D3", "D4", "D5"],
+      "type": "object"
+    },
+    "input": {
+      "additionalProperties": false,
+      "properties": {
+        "campaign_ids_sha256": {"$ref": "#/$defs/hash"},
+        "campaigns": {"type": "integer"},
+        "columns": {"items": {"type": "string"}, "type": "array"},
+        "partition_sha256": {"$ref": "#/$defs/hash"},
+        "role": {"enum": ["train", "calibration"]},
+        "rows": {"type": "integer"},
+        "source": {"type": "string"},
+        "source_sha256": {"$ref": "#/$defs/hash"}
+      },
+      "required": ["role", "source", "source_sha256", "rows", "campaigns", "campaign_ids_sha256", "partition_sha256", "columns"],
+      "type": "object"
+    },
+    "lightgbm": {
+      "additionalProperties": false,
+      "properties": {
+        "device_type": {"const": "cuda"}, "gpu_device_id": {"const": 0},
+        "library_path": {"type": "string"}, "library_sha256": {"$ref": "#/$defs/hash"},
+        "num_gpu": {"const": 1}, "num_threads": {"const": 4}, "version": {"const": "4.7.0"}
+      },
+      "required": ["version", "device_type", "gpu_device_id", "num_gpu", "num_threads", "library_path", "library_sha256"],
+      "type": "object"
+    },
+    "metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "event_recall": {"type": "number"}, "events": {"type": "integer"},
+        "false_alarms_per_campaign_day": {"type": "number"},
+        "mean_detection_delay_intervals": {"type": ["number", "null"]},
+        "median_detection_delay_intervals": {"type": ["number", "null"]},
+        "onset_absolute_error_intervals": {"type": ["number", "null"]},
+        "p95_detector_latency_ms": {"type": "number"}
+      },
+      "required": ["event_recall", "events", "false_alarms_per_campaign_day", "mean_detection_delay_intervals", "median_detection_delay_intervals", "onset_absolute_error_intervals", "p95_detector_latency_ms"],
+      "type": "object"
+    },
+    "modelConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "boosting_rounds": {"type": "integer"}, "identity": {"$ref": "#/$defs/hash"},
+        "learning_rate": {"type": "number"}, "num_leaves": {"type": "integer"}, "seed": {"type": "integer"}
+      },
+      "required": ["boosting_rounds", "learning_rate", "num_leaves", "seed", "identity"],
+      "type": "object"
+    },
+    "parameters": {
+      "oneOf": [
+        {"additionalProperties": false, "properties": {"consecutive": {"type": "integer"}, "ratio": {"type": "number"}, "window": {"type": "integer"}}, "required": ["consecutive", "ratio", "window"], "type": "object"},
+        {"additionalProperties": false, "properties": {"consecutive": {"type": "integer"}, "multiplier": {"type": "number"}, "window": {"type": "integer"}}, "required": ["consecutive", "multiplier", "window"], "type": "object"},
+        {"additionalProperties": false, "properties": {"consecutive": {"type": "integer"}}, "required": ["consecutive"], "type": "object"},
+        {"additionalProperties": false, "properties": {"drift": {"type": "number"}, "threshold": {"type": "number"}}, "required": ["drift", "threshold"], "type": "object"},
+        {"additionalProperties": false, "properties": {"alpha": {"type": "number"}, "threshold": {"type": "number"}}, "required": ["alpha", "threshold"], "type": "object"},
+        {"additionalProperties": false, "properties": {"min_size": {"type": "integer"}, "penalty": {"type": "number"}}, "required": ["min_size", "penalty"], "type": "object"}
+      ]
+    },
+    "parent": {
+      "additionalProperties": false,
+      "properties": {
+        "freeze_commit": {"pattern": "^[0-9a-f]{40}$", "type": "string"},
+        "lock_schema_sha256": {"$ref": "#/$defs/hash"}, "protocol_identifier": {"type": "string"},
+        "protocol_sha256": {"$ref": "#/$defs/hash"}, "runner_sha256": {"$ref": "#/$defs/hash"}
+      },
+      "required": ["freeze_commit", "protocol_identifier", "protocol_sha256", "runner_sha256", "lock_schema_sha256"],
+      "type": "object"
+    },
+    "perFamilyCounts": {
+      "additionalProperties": false,
+      "properties": {"D0": {"type": "integer"}, "D1": {"type": "integer"}, "D2": {"type": "integer"}, "D3": {"type": "integer"}, "D4": {"type": "integer"}, "D5": {"type": "integer"}},
+      "required": ["D0", "D1", "D2", "D3", "D4", "D5"], "type": "object"
+    },
+    "primary": {
+      "oneOf": [
+        {"additionalProperties": false, "properties": {"primary_selection_status": {"const": "no_eligible_primary"}, "selection": {"type": "null"}}, "required": ["primary_selection_status", "selection"], "type": "object"},
+        {"additionalProperties": false, "properties": {"primary_selection_status": {"const": "eligible_primary_selected"}, "selection": {"additionalProperties": false, "properties": {"candidate_identity": {"$ref": "#/$defs/hash"}, "detector_family": {"enum": ["D0", "D1", "D2", "D3", "D4", "D5"]}, "tie_break_values": {"items": {"type": ["number", "string"]}, "type": "array"}}, "required": ["candidate_identity", "detector_family", "tie_break_values"], "type": "object"}}, "required": ["primary_selection_status", "selection"], "type": "object"}
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "kind": "e1_v2_candidate_lock_schema",
+  "properties": {
+    "acceptance_gates": {"$ref": "#/$defs/acceptanceBinding"},
+    "access_attestations": {"$ref": "#/$defs/attestations"},
+    "atomic_completion": {"additionalProperties": false, "properties": {"all_referenced_artifacts_validated_before_publish": {"const": true}, "final_lock_published_last": {"const": true}}, "required": ["final_lock_published_last", "all_referenced_artifacts_validated_before_publish"], "type": "object"},
+    "calibration_input": {"$ref": "#/$defs/input"},
+    "campaign_isolation": {"additionalProperties": false, "properties": {"campaign_disjoint": {"const": true}, "overlap": {"const": 0}}, "required": ["campaign_disjoint", "overlap"], "type": "object"},
+    "candidate_counts": {"additionalProperties": false, "properties": {"per_family": {"$ref": "#/$defs/perFamilyCounts"}, "total": {"const": 704}}, "required": ["total", "per_family"], "type": "object"},
+    "candidate_lock_schema_sha256": {"$ref": "#/$defs/hash"},
+    "candidate_metrics_artifact": {"$ref": "#/$defs/artifact"},
+    "candidate_program_sha256": {"$ref": "#/$defs/hash"},
+    "compute_budget": {"$ref": "#/$defs/computeBinding"},
+    "created_at": {"type": "string"},
+    "cuda": {"$ref": "#/$defs/cuda"},
+    "family_selection_rule": {"$ref": "#/$defs/familyRuleBinding"},
+    "family_selections": {"$ref": "#/$defs/familySelections"},
+    "feature_schema_sha256": {"$ref": "#/$defs/hash"},
+    "fitted_model_artifact_hashes": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "model_configuration_id": {"$ref": "#/$defs/hash"},
+          "path": {"type": "string"},
+          "quantile": {"enum": ["q10", "q50", "q90"]},
+          "sha256": {"$ref": "#/$defs/hash"}
+        },
+        "required": ["path", "sha256", "model_configuration_id", "quantile"],
+        "type": "object"
+      },
+      "maxItems": 36,
+      "minItems": 36,
+      "type": "array"
+    },
+    "freeze_commit": {"pattern": "^[0-9a-f]{40}$", "type": "string"},
+    "global_selection_rule": {"$ref": "#/$defs/globalRuleBinding"},
+    "kind": {"const": "e1_v2_v4_candidate_lock"},
+    "lightgbm": {"$ref": "#/$defs/lightgbm"},
+    "lock_identity": {"$ref": "#/$defs/hash"},
+    "parent_v3": {"$ref": "#/$defs/parent"},
+    "partial": {"const": false},
+    "per_case_evidence_artifact": {"$ref": "#/$defs/artifact"},
+    "primary_selection": {"$ref": "#/$defs/primary"},
+    "protocol_identifier": {"const": "ad-diag-e1-v2-family-lock-amendment"},
+    "protocol_sha256": {"$ref": "#/$defs/hash"},
+    "runner_source_sha256": {"$ref": "#/$defs/hash"},
+    "schema_version": {"const": "e1-v2-candidate-lock-v4"},
+    "search_space_sha256": {"$ref": "#/$defs/hash"},
+    "status": {"const": "COMPLETE"},
+    "successful_completion": {"const": true},
+    "train_input": {"$ref": "#/$defs/input"}
+  },
+  "required": ["kind", "schema_version", "lock_identity", "status", "partial", "successful_completion", "created_at", "freeze_commit", "parent_v3", "protocol_identifier", "protocol_sha256", "runner_source_sha256", "candidate_lock_schema_sha256", "candidate_program_sha256", "search_space_sha256", "feature_schema_sha256", "train_input", "calibration_input", "campaign_isolation", "candidate_counts", "compute_budget", "acceptance_gates", "family_selection_rule", "global_selection_rule", "family_selections", "primary_selection", "fitted_model_artifact_hashes", "candidate_metrics_artifact", "per_case_evidence_artifact", "cuda", "lightgbm", "access_attestations", "atomic_completion"],
+  "type": "object"
+}
