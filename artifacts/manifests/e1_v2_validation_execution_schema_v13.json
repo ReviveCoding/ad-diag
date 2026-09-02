@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_identifier", "protocol_version", "status", "parent_v12_commit", "frozen_bindings", "failed_v12_provenance", "control_flow_contract", "access_attestations"],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nonempty": {"type": "string", "minLength": 1}
+  },
+  "properties": {
+    "protocol_identifier": {"const": "ad-diag-e1-v2-validation-execution-v13"},
+    "protocol_version": {"const": "v13"},
+    "status": {"const": "FROZEN"},
+    "parent_v12_commit": {"const": "feb0af2cbd9271770c75bd95b4f18ff804fbef1a"},
+    "frozen_bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v9_candidate_lock_sha256", "v9_completion_marker_sha256", "v10_manifest_sha256", "v10_1_manifest_sha256", "v11_execution_manifest_sha256", "v12_runner_sha256", "v12_runtime_sha256", "v12_execution_manifest_sha256", "v12_execution_schema_sha256", "v12_record_schema_sha256", "v12_population_schema_sha256"],
+      "properties": {
+        "v9_candidate_lock_sha256": {"$ref": "#/$defs/sha256"},
+        "v9_completion_marker_sha256": {"$ref": "#/$defs/sha256"},
+        "v10_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "v10_1_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "v11_execution_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "v12_runner_sha256": {"$ref": "#/$defs/sha256"},
+        "v12_runtime_sha256": {"$ref": "#/$defs/sha256"},
+        "v12_execution_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "v12_execution_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "v12_record_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "v12_population_schema_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "failed_v12_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempt_status", "failure_class", "exception_type", "exception_message", "partial_staging_generated", "partial_staging_inspected", "validation_performance_observed", "production_population_published", "completion_manifest_published"],
+      "properties": {
+        "attempt_status": {"const": "FAILED_BEFORE_PUBLICATION"},
+        "failure_class": {"const": "PACING_PREALLOCATION_ELIGIBILITY_OMITTED"},
+        "exception_type": {"const": "ValueError"},
+        "exception_message": {"const": "pacing fault exhausted its budget inside its scoring window"},
+        "partial_staging_generated": {"const": true},
+        "partial_staging_inspected": {"const": false},
+        "validation_performance_observed": {"const": false},
+        "production_population_published": {"const": false},
+        "completion_manifest_published": {"const": false}
+      }
+    },
+    "control_flow_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scientific_semantics_changed", "candidate_order", "attempt_limit", "pacing_preallocation_predicate", "ineligible_action", "non_pacing_behavior", "detector_outputs_used", "validation_performance_used"],
+      "properties": {
+        "scientific_semantics_changed": {"const": false},
+        "candidate_order": {"$ref": "#/$defs/nonempty"},
+        "attempt_limit": {"const": 100000},
+        "pacing_preallocation_predicate": {"$ref": "#/$defs/nonempty"},
+        "ineligible_action": {"$ref": "#/$defs/nonempty"},
+        "non_pacing_behavior": {"$ref": "#/$defs/nonempty"},
+        "detector_outputs_used": {"const": false},
+        "validation_performance_used": {"const": false}
+      }
+    },
+    "access_attestations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["production_validation_generated", "partial_staging_generated", "validation_records_inspected", "validation_evaluated", "one_shot_ledger_created", "E10_accessed", "E11_accessed"],
+      "properties": {
+        "production_validation_generated": {"const": false},
+        "partial_staging_generated": {"const": true},
+        "validation_records_inspected": {"const": false},
+        "validation_evaluated": {"const": false},
+        "one_shot_ledger_created": {"const": false},
+        "E10_accessed": {"const": false},
+        "E11_accessed": {"const": false}
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schema_version", "status", "atomic_completion", "constructor_commit", "protocol_identifier", "implementation_identities", "frozen_bindings", "failed_v12_provenance", "construction_seed", "rows", "campaigns", "incidents", "allocation_counts", "population_sha256_algorithm", "population_sha256", "inventory_algorithm", "inventory", "inventory_sha256", "start", "validation_generated", "validation_evaluated", "one_shot_ledger_created", "E10_accessed", "E11_accessed"],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "frozen_bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v9_candidate_lock_sha256", "v9_completion_marker_sha256", "v10_manifest_sha256", "v10_1_manifest_sha256", "v11_execution_manifest_sha256", "v12_runner_sha256", "v12_runtime_sha256", "v12_execution_manifest_sha256", "v12_execution_schema_sha256", "v12_record_schema_sha256", "v12_population_schema_sha256"],
+      "properties": {
+        "v9_candidate_lock_sha256": {"$ref": "#/$defs/sha256"}, "v9_completion_marker_sha256": {"$ref": "#/$defs/sha256"}, "v10_manifest_sha256": {"$ref": "#/$defs/sha256"}, "v10_1_manifest_sha256": {"$ref": "#/$defs/sha256"}, "v11_execution_manifest_sha256": {"$ref": "#/$defs/sha256"}, "v12_runner_sha256": {"$ref": "#/$defs/sha256"}, "v12_runtime_sha256": {"$ref": "#/$defs/sha256"}, "v12_execution_manifest_sha256": {"$ref": "#/$defs/sha256"}, "v12_execution_schema_sha256": {"$ref": "#/$defs/sha256"}, "v12_record_schema_sha256": {"$ref": "#/$defs/sha256"}, "v12_population_schema_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "failed_v12_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempt_status", "failure_class", "exception_type", "exception_message", "partial_staging_generated", "partial_staging_inspected", "validation_performance_observed", "production_population_published", "completion_manifest_published"],
+      "properties": {
+        "attempt_status": {"const": "FAILED_BEFORE_PUBLICATION"}, "failure_class": {"const": "PACING_PREALLOCATION_ELIGIBILITY_OMITTED"}, "exception_type": {"const": "ValueError"}, "exception_message": {"const": "pacing fault exhausted its budget inside its scoring window"}, "partial_staging_generated": {"const": true}, "partial_staging_inspected": {"const": false}, "validation_performance_observed": {"const": false}, "production_population_published": {"const": false}, "completion_manifest_published": {"const": false}
+      }
+    }
+  },
+  "properties": {
+    "kind": {"const": "e1_v2_validation_population_v13"},
+    "schema_version": {"const": "v13"},
+    "status": {"const": "COMPLETE"},
+    "atomic_completion": {"const": true},
+    "constructor_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "protocol_identifier": {"const": "ad-diag-e1-v2-validation-execution-v13"},
+    "implementation_identities": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runner_sha256", "runtime_sha256", "execution_manifest_sha256", "record_schema_sha256", "population_manifest_schema_sha256"],
+      "properties": {
+        "runner_sha256": {"$ref": "#/$defs/sha256"}, "runtime_sha256": {"$ref": "#/$defs/sha256"}, "execution_manifest_sha256": {"$ref": "#/$defs/sha256"}, "record_schema_sha256": {"$ref": "#/$defs/sha256"}, "population_manifest_schema_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "frozen_bindings": {"$ref": "#/$defs/frozen_bindings"},
+    "failed_v12_provenance": {"$ref": "#/$defs/failed_v12_provenance"},
+    "construction_seed": {"const": 2026090101},
+    "rows": {"const": 322560}, "campaigns": {"const": 120}, "incidents": {"const": 120},
+    "allocation_counts": {"const": [14, 14, 14, 13, 13, 13, 13, 13, 13]},
+    "population_sha256_algorithm": {"const": "ad-diag-e1-v2-canonical-jsonl-v11"},
+    "population_sha256": {"$ref": "#/$defs/sha256"},
+    "inventory_algorithm": {"const": "ad-diag-e1-v2-canonical-file-inventory-v1"},
+    "inventory": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "additionalProperties": false, "required": ["path", "size", "sha256"], "properties": {"path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+"}, "size": {"type": "integer", "minimum": 0}, "sha256": {"$ref": "#/$defs/sha256"}}}
+    },
+    "inventory_sha256": {"$ref": "#/$defs/sha256"},
+    "start": {"type": "string", "format": "date-time"},
+    "validation_generated": {"const": true}, "validation_evaluated": {"const": false}, "one_shot_ledger_created": {"const": false}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}
+  }
+}

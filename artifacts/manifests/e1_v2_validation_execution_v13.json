@@ -1,0 +1,49 @@
+{
+  "protocol_identifier": "ad-diag-e1-v2-validation-execution-v13",
+  "protocol_version": "v13",
+  "status": "FROZEN",
+  "parent_v12_commit": "feb0af2cbd9271770c75bd95b4f18ff804fbef1a",
+  "frozen_bindings": {
+    "v9_candidate_lock_sha256": "5e02396ed44760212a474807626bc3acb01eb2fe58e2d9f101519da77a0c350a",
+    "v9_completion_marker_sha256": "f77d486941f93a57f5427705527043ab084d2183d8880497c8c6d4d48b73bdd6",
+    "v10_manifest_sha256": "20b99afb8ae4b940cd0c6c04f9e004c7f3b703e238b6ad252f1c3a4fe6db697c",
+    "v10_1_manifest_sha256": "be5986eced86f5710362432f671c452750a62bf31e49324da393b96a8e5060a6",
+    "v11_execution_manifest_sha256": "9b74f496a41f7a9357c487acea4cafbb4a64c7b34144958b462d43957f79351d",
+    "v12_runner_sha256": "dd5520b5b4547eba9a1ff0d405ef6c56049298ebea4deea7cfc6b9fdfca417bc",
+    "v12_runtime_sha256": "87dcadd9b9481d8dc206ac07d173614d91d69c7660220af9d87cbe3d94763bbe",
+    "v12_execution_manifest_sha256": "ced486c685ec98861aaa142ab4870a02bf155f8746d1a6a05f3f40e89d6eec1e",
+    "v12_execution_schema_sha256": "bc6a25b0a482c057398f83eab8d0c5189152649e8c670b0bd76870c42f3e2915",
+    "v12_record_schema_sha256": "042fbb5c08bbee8a2809973bae2996766ab548d83367171d839dbcd66fe77a91",
+    "v12_population_schema_sha256": "82fceb2e8fc2175633194c3bf3108f76aa540baea255e08225adba6c7b944b98"
+  },
+  "failed_v12_provenance": {
+    "attempt_status": "FAILED_BEFORE_PUBLICATION",
+    "failure_class": "PACING_PREALLOCATION_ELIGIBILITY_OMITTED",
+    "exception_type": "ValueError",
+    "exception_message": "pacing fault exhausted its budget inside its scoring window",
+    "partial_staging_generated": true,
+    "partial_staging_inspected": false,
+    "validation_performance_observed": false,
+    "production_population_published": false,
+    "completion_manifest_published": false
+  },
+  "control_flow_contract": {
+    "scientific_semantics_changed": false,
+    "candidate_order": "ascending frozen validation-only ordinal",
+    "attempt_limit": 100000,
+    "pacing_preallocation_predicate": "Generate the deterministic candidate trajectory using the frozen cause, severity, onset, RNG, and causal equations; require the existing 96-interval pacing RB/no-op validation before acceptance.",
+    "ineligible_action": "Permanently reject the candidate and advance to the next unused ordinal for the same frozen cell.",
+    "non_pacing_behavior": "Unchanged v11 candidate eligibility and v12 generation, integrity, verification, and publication semantics.",
+    "detector_outputs_used": false,
+    "validation_performance_used": false
+  },
+  "access_attestations": {
+    "production_validation_generated": false,
+    "partial_staging_generated": true,
+    "validation_records_inspected": false,
+    "validation_evaluated": false,
+    "one_shot_ledger_created": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  }
+}
