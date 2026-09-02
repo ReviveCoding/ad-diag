@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_identifier", "protocol_version", "status", "parent_v10_1_commit", "frozen_bindings", "execution_contract", "access_attestations"],
+  "properties": {
+    "protocol_identifier": {"const": "ad-diag-e1-v2-validation-execution-v11"},
+    "protocol_version": {"const": "v11"},
+    "status": {"const": "FROZEN"},
+    "parent_v10_1_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "frozen_bindings": {"type": "object", "additionalProperties": false, "required": ["v9_candidate_lock_sha256", "v9_completion_marker_sha256", "v10_manifest_sha256", "v10_1_manifest_sha256"], "properties": {"v9_candidate_lock_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "v9_completion_marker_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "v10_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "v10_1_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+    "execution_contract": {"type": "object", "additionalProperties": false, "required": ["constructor", "population", "publication", "staging_recovery", "one_shot", "evaluator", "cuda"], "properties": {"constructor": {"type": "string"}, "population": {"type": "object", "additionalProperties": false, "required": ["campaigns", "days", "interval_minutes", "rows"], "properties": {"campaigns": {"const": 120}, "days": {"const": 28}, "interval_minutes": {"const": 15}, "rows": {"const": 322560}}}, "publication": {"type": "array", "items": {"type": "string"}}, "staging_recovery": {"type": "string"}, "one_shot": {"type": "array", "items": {"type": "string"}}, "evaluator": {"type": "array", "items": {"type": "string"}}, "cuda": {"type": "object", "additionalProperties": false, "required": ["device_type", "gpu_device_id", "num_gpu", "device_name", "lightgbm_version", "lightgbm_library_sha256"], "properties": {"device_type": {"const": "cuda"}, "gpu_device_id": {"const": 0}, "num_gpu": {"const": 1}, "device_name": {"const": "NVIDIA GeForce RTX 4090 Laptop GPU"}, "lightgbm_version": {"const": "4.7.0"}, "lightgbm_library_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}}},
+    "access_attestations": {"type": "object", "additionalProperties": false, "required": ["validation_generated", "validation_accessed", "one_shot_evaluation_started", "E10_accessed", "E11_accessed"], "properties": {"validation_generated": {"const": false}, "validation_accessed": {"const": false}, "one_shot_evaluation_started": {"const": false}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}}}
+  }
+}

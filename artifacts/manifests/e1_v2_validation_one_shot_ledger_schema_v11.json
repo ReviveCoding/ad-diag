@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "state", "validation_accessed", "E10_accessed", "E11_accessed", "binding", "run_identity"],
+  "properties": {"kind": {"const": "e1_v2_validation_one_shot_v11"}, "state": {"enum": ["IN_PROGRESS", "COMPLETE", "FAILED", "INTERRUPTED"]}, "validation_accessed": {"type": "boolean"}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}, "binding": {"type": "object"}, "run_identity": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+}

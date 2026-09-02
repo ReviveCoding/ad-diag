@@ -1,0 +1,22 @@
+{
+  "protocol_identifier": "ad-diag-e1-v2-validation-execution-v11",
+  "protocol_version": "v11",
+  "status": "FROZEN",
+  "parent_v10_1_commit": "cdd1d582804cf578e14f500befb83eaf08337ebb",
+  "frozen_bindings": {
+    "v9_candidate_lock_sha256": "5e02396ed44760212a474807626bc3acb01eb2fe58e2d9f101519da77a0c350a",
+    "v9_completion_marker_sha256": "f77d486941f93a57f5427705527043ab084d2183d8880497c8c6d4d48b73bdd6",
+    "v10_manifest_sha256": "20b99afb8ae4b940cd0c6c04f9e004c7f3b703e238b6ad252f1c3a4fe6db697c",
+    "v10_1_manifest_sha256": "be5986eced86f5710362432f671c452750a62bf31e49324da393b96a8e5060a6"
+  },
+  "execution_contract": {
+    "constructor": "fresh validation-only anchors and Philox streams; never copy train/calibration rows",
+    "population": {"campaigns": 120, "days": 28, "interval_minutes": 15, "rows": 322560},
+    "publication": ["flock", "same-filesystem staging", "fsync staged rows", "validate", "stage manifest", "atomic directory rename", "atomic completion manifest"],
+    "staging_recovery": "retain and reject unverifiable staging; never silently resume it",
+    "one_shot": ["atomic claim before first validation read", "crash consumes authorization", "append-only terminal audit", "no retry"],
+    "evaluator": ["locked D0 confirmatory only", "D0-D5 descriptive only", "zero fitting/calibration/ranking", "2000 campaign-cluster bootstrap", "linear percentile quantiles"],
+    "cuda": {"device_type": "cuda", "gpu_device_id": 0, "num_gpu": 1, "device_name": "NVIDIA GeForce RTX 4090 Laptop GPU", "lightgbm_version": "4.7.0", "lightgbm_library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9"}
+  },
+  "access_attestations": {"validation_generated": false, "validation_accessed": false, "one_shot_evaluation_started": false, "E10_accessed": false, "E11_accessed": false}
+}
