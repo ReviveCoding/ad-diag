@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_identifier", "protocol_version", "status", "parent_v11_commit", "frozen_bindings", "integrity_contract", "access_attestations"],
+  "properties": {
+    "protocol_identifier": {"const": "ad-diag-e1-v2-validation-execution-v12"},
+    "protocol_version": {"const": "v12"},
+    "status": {"const": "FROZEN"},
+    "parent_v11_commit": {"const": "60e69ccbd5fd5bc9bdef00cb922c48406b6ca68d"},
+    "frozen_bindings": {"type": "object", "additionalProperties": false, "required": ["v9_candidate_lock_sha256", "v9_completion_marker_sha256", "v10_manifest_sha256", "v10_1_manifest_sha256", "v11_execution_manifest_sha256"], "properties": {"v9_candidate_lock_sha256": {"pattern": "^[0-9a-f]{64}$"}, "v9_completion_marker_sha256": {"pattern": "^[0-9a-f]{64}$"}, "v10_manifest_sha256": {"pattern": "^[0-9a-f]{64}$"}, "v10_1_manifest_sha256": {"pattern": "^[0-9a-f]{64}$"}, "v11_execution_manifest_sha256": {"pattern": "^[0-9a-f]{64}$"}}},
+    "integrity_contract": {"type": "object", "additionalProperties": false, "required": ["inventory_algorithm", "logical_population_hash_algorithm", "read_only_verifier", "atomic_publication"], "properties": {"inventory_algorithm": {"const": "ad-diag-e1-v2-canonical-file-inventory-v1"}, "logical_population_hash_algorithm": {"const": "ad-diag-e1-v2-canonical-jsonl-v11"}, "read_only_verifier": {"const": true}, "atomic_publication": {"const": "same-filesystem-stage-verify-rename-v1"}}},
+    "access_attestations": {"type": "object", "additionalProperties": false, "required": ["validation_generated", "validation_accessed", "validation_evaluated", "E10_accessed", "E11_accessed"], "properties": {"validation_generated": {"const": false}, "validation_accessed": {"const": false}, "validation_evaluated": {"const": false}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}}}
+  }
+}

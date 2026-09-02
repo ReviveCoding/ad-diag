@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["timestamp", "campaign_identity", "impressions", "canonical_cause_label", "fault_onset", "fault_end_exclusive", "severity", "I_true", "Click_true", "Conversion_true", "Spend_true", "RB_true", "A_true"],
+  "properties": {
+    "timestamp": {"type": "string", "format": "date-time"},
+    "campaign_identity": {"type": "string", "pattern": "^E1V2V10_1_[0-9]{6}$"},
+    "impressions": {"type": "integer", "minimum": 0},
+    "canonical_cause_label": {"enum": ["BUDGET_EXHAUSTION", "PACING_THROTTLE", "UNDER_BIDDING", "COMPETITION_SHOCK", "SUPPLY_COLLAPSE", "DEAL_ELIGIBILITY_FAILURE", "TARGETING_RESTRICTION", "PERFORMANCE_REGIME_SHIFT", "TELEMETRY_CORRUPTION"]},
+    "fault_onset": {"type": "integer", "minimum": 1344, "maximum": 2015},
+    "fault_end_exclusive": {"type": "integer", "minimum": 1440, "maximum": 2111},
+    "severity": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+    "I_true": {"type": "integer", "minimum": 0}, "Click_true": {"type": "integer", "minimum": 0}, "Conversion_true": {"type": "integer", "minimum": 0},
+    "Spend_true": {"type": "number", "minimum": 0}, "RB_true": {"type": "number", "minimum": 0}, "A_true": {"enum": [0, 1]}
+  }
+}

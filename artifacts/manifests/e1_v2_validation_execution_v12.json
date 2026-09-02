@@ -1,0 +1,26 @@
+{
+  "protocol_identifier": "ad-diag-e1-v2-validation-execution-v12",
+  "protocol_version": "v12",
+  "status": "FROZEN",
+  "parent_v11_commit": "60e69ccbd5fd5bc9bdef00cb922c48406b6ca68d",
+  "frozen_bindings": {
+    "v9_candidate_lock_sha256": "5e02396ed44760212a474807626bc3acb01eb2fe58e2d9f101519da77a0c350a",
+    "v9_completion_marker_sha256": "f77d486941f93a57f5427705527043ab084d2183d8880497c8c6d4d48b73bdd6",
+    "v10_manifest_sha256": "20b99afb8ae4b940cd0c6c04f9e004c7f3b703e238b6ad252f1c3a4fe6db697c",
+    "v10_1_manifest_sha256": "be5986eced86f5710362432f671c452750a62bf31e49324da393b96a8e5060a6",
+    "v11_execution_manifest_sha256": "9b74f496a41f7a9357c487acea4cafbb4a64c7b34144958b462d43957f79351d"
+  },
+  "integrity_contract": {
+    "inventory_algorithm": "ad-diag-e1-v2-canonical-file-inventory-v1",
+    "logical_population_hash_algorithm": "ad-diag-e1-v2-canonical-jsonl-v11",
+    "read_only_verifier": true,
+    "atomic_publication": "same-filesystem-stage-verify-rename-v1"
+  },
+  "access_attestations": {
+    "validation_generated": false,
+    "validation_accessed": false,
+    "validation_evaluated": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  }
+}

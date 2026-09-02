@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schema_version", "status", "atomic_completion", "constructor_commit", "protocol_identifier", "implementation_identities", "frozen_bindings", "construction_seed", "rows", "campaigns", "incidents", "allocation_counts", "population_sha256_algorithm", "population_sha256", "inventory_algorithm", "inventory", "inventory_sha256", "start", "validation_generated", "validation_evaluated", "one_shot_ledger_created", "E10_accessed", "E11_accessed"],
+  "properties": {
+    "kind": {"const": "e1_v2_validation_population_v12"}, "schema_version": {"const": "v12"}, "status": {"const": "COMPLETE"}, "atomic_completion": {"const": true},
+    "constructor_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "protocol_identifier": {"const": "ad-diag-e1-v2-validation-execution-v12"},
+    "implementation_identities": {"type": "object", "additionalProperties": false, "required": ["runner_sha256", "runtime_sha256", "execution_manifest_sha256", "record_schema_sha256", "population_manifest_schema_sha256"], "properties": {"runner_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "runtime_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "execution_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "record_schema_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "population_manifest_schema_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+    "frozen_bindings": {"type": "object", "additionalProperties": false, "required": ["v9_candidate_lock_sha256", "v9_completion_marker_sha256", "v10_manifest_sha256", "v10_1_manifest_sha256", "v11_execution_manifest_sha256"], "properties": {"v9_candidate_lock_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "v9_completion_marker_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "v10_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "v10_1_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "v11_execution_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}, "construction_seed": {"const": 2026090101},
+    "rows": {"const": 322560}, "campaigns": {"const": 120}, "incidents": {"const": 120},
+    "allocation_counts": {"type": "array", "minItems": 9, "maxItems": 9, "items": {"type": "integer", "minimum": 0}},
+    "population_sha256_algorithm": {"const": "ad-diag-e1-v2-canonical-jsonl-v11"}, "population_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "inventory_algorithm": {"const": "ad-diag-e1-v2-canonical-file-inventory-v1"},
+    "inventory": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["path", "size", "sha256"], "properties": {"path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\).+"}, "size": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+    "inventory_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "start": {"type": "string", "format": "date-time"},
+    "validation_generated": {"const": true}, "validation_evaluated": {"const": false}, "one_shot_ledger_created": {"const": false}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}
+  }
+}
