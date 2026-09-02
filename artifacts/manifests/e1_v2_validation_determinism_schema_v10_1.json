@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ad-diag.local/schemas/e1-v2-validation-determinism-v10-1.json",
+  "title": "AD-DIAG E1-v2 validation determinism v10.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_identifier", "protocol_version", "status", "kind", "freeze_commit_recording",
+    "scientific_status_disclosure", "parent_v10", "parent_v9", "tracked_baseline",
+    "unchanged_scientific_identities", "baseline_binding_contract", "count_generation_contract",
+    "rng_contract", "allocation_contract", "budget_semantics_contract", "no_op_contract",
+    "gate_mapping_contract", "bootstrap_contract", "supersession_contract",
+    "access_attestations", "block_hashes"
+  ],
+  "properties": {
+    "protocol_identifier": {"const": "ad-diag-e1-v2-validation-determinism-v10.1"},
+    "protocol_version": {"const": "e1-v2-validation-determinism-v10.1"},
+    "status": {"const": "FROZEN"},
+    "kind": {"const": "e1_v2_validation_deterministic_execution_clarification"},
+    "freeze_commit_recording": {"type": "string", "minLength": 1},
+    "scientific_status_disclosure": {"$ref": "#/$defs/disclosure"},
+    "parent_v10": {"$ref": "#/$defs/parentV10"},
+    "parent_v9": {"$ref": "#/$defs/parentV9"},
+    "tracked_baseline": {"$ref": "#/$defs/trackedBaseline"},
+    "unchanged_scientific_identities": {"$ref": "#/$defs/scientificIdentities"},
+    "baseline_binding_contract": {"$ref": "#/$defs/baselineBinding"},
+    "count_generation_contract": {"$ref": "#/$defs/countGeneration"},
+    "rng_contract": {"$ref": "#/$defs/rngContract"},
+    "allocation_contract": {"$ref": "#/$defs/allocation"},
+    "budget_semantics_contract": {"$ref": "#/$defs/budget"},
+    "no_op_contract": {"$ref": "#/$defs/noOp"},
+    "gate_mapping_contract": {"$ref": "#/$defs/gates"},
+    "bootstrap_contract": {"$ref": "#/$defs/bootstrap"},
+    "supersession_contract": {"$ref": "#/$defs/supersession"},
+    "access_attestations": {"$ref": "#/$defs/access"},
+    "block_hashes": {"$ref": "#/$defs/blockHashes"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nonempty": {"type": "string", "minLength": 1},
+    "stringArray": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "disclosure": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_selection_preceded_v10_and_v10_1", "validation_population_existed_when_authored", "validation_population_accessed_when_authored", "prospective_with_respect_to_validation", "late_bound_relative_to_calibration", "basis", "claim_limit"],
+      "properties": {
+        "candidate_selection_preceded_v10_and_v10_1": {"const": true},
+        "validation_population_existed_when_authored": {"const": false},
+        "validation_population_accessed_when_authored": {"const": false},
+        "prospective_with_respect_to_validation": {"const": true},
+        "late_bound_relative_to_calibration": {"const": true},
+        "basis": {"$ref": "#/$defs/nonempty"}, "claim_limit": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "parentV10": {
+      "type": "object", "additionalProperties": false,
+      "required": ["freeze_commit", "manifest_path", "manifest_sha256", "schema_path", "schema_sha256", "validator_path", "validator_sha256"],
+      "properties": {
+        "freeze_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "manifest_path": {"$ref": "#/$defs/nonempty"}, "manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "schema_path": {"$ref": "#/$defs/nonempty"}, "schema_sha256": {"$ref": "#/$defs/sha256"},
+        "validator_path": {"$ref": "#/$defs/nonempty"}, "validator_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "parentV9": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_lock_path", "candidate_lock_sha256", "completion_marker_path", "completion_marker_sha256"],
+      "properties": {
+        "candidate_lock_path": {"$ref": "#/$defs/nonempty"}, "candidate_lock_sha256": {"$ref": "#/$defs/sha256"},
+        "completion_marker_path": {"$ref": "#/$defs/nonempty"}, "completion_marker_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "trackedBaseline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["generator_path", "generator_sha256", "manifest_path", "manifest_sha256", "master_prompt_path", "master_prompt_sha256", "fresh_generation_rule", "anchor_selection_rule", "archetype_rule", "train_calibration_read_scope"],
+      "properties": {
+        "generator_path": {"$ref": "#/$defs/nonempty"}, "generator_sha256": {"$ref": "#/$defs/sha256"},
+        "manifest_path": {"$ref": "#/$defs/nonempty"}, "manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "master_prompt_path": {"$ref": "#/$defs/nonempty"}, "master_prompt_sha256": {"$ref": "#/$defs/sha256"},
+        "fresh_generation_rule": {"$ref": "#/$defs/nonempty"}, "anchor_selection_rule": {"$ref": "#/$defs/nonempty"},
+        "archetype_rule": {"$ref": "#/$defs/nonempty"}, "train_calibration_read_scope": {"$ref": "#/$defs/stringArray"}
+      }
+    },
+    "scientificIdentities": {
+      "type": "object", "additionalProperties": false,
+      "required": ["training_search_sha256", "detector_evaluation_sha256", "candidate_program_sha256", "feature_schema_sha256", "acceptance_gates_sha256", "family_selection_sha256", "global_selection_sha256"],
+      "properties": {
+        "training_search_sha256": {"$ref": "#/$defs/sha256"}, "detector_evaluation_sha256": {"$ref": "#/$defs/sha256"},
+        "candidate_program_sha256": {"$ref": "#/$defs/sha256"}, "feature_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "acceptance_gates_sha256": {"$ref": "#/$defs/sha256"}, "family_selection_sha256": {"$ref": "#/$defs/sha256"},
+        "global_selection_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "bindingRow": {
+      "type": "object", "additionalProperties": false, "required": ["variable", "kind", "binding"],
+      "properties": {"variable": {"type": "string", "minLength": 1}, "kind": {"enum": ["direct_generator_field", "derivation"]}, "binding": {"$ref": "#/$defs/nonempty"}}
+    },
+    "observedBindings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["campaign_archetype", "available_supply", "eligible_requests", "submitted_bids", "wins", "impressions", "avg_bid", "market_price", "win_rate", "target_spend", "actual_spend", "remaining_budget", "pacing_multiplier", "deal_match_rate", "targeting_coverage", "clicks", "conversions", "ctr", "cvr"],
+      "properties": {
+        "campaign_archetype": {"$ref": "#/$defs/nonempty"}, "available_supply": {"$ref": "#/$defs/nonempty"},
+        "eligible_requests": {"$ref": "#/$defs/nonempty"}, "submitted_bids": {"$ref": "#/$defs/nonempty"},
+        "wins": {"$ref": "#/$defs/nonempty"}, "impressions": {"$ref": "#/$defs/nonempty"},
+        "avg_bid": {"$ref": "#/$defs/nonempty"}, "market_price": {"$ref": "#/$defs/nonempty"},
+        "win_rate": {"$ref": "#/$defs/nonempty"}, "target_spend": {"$ref": "#/$defs/nonempty"},
+        "actual_spend": {"$ref": "#/$defs/nonempty"}, "remaining_budget": {"$ref": "#/$defs/nonempty"},
+        "pacing_multiplier": {"$ref": "#/$defs/nonempty"}, "deal_match_rate": {"$ref": "#/$defs/nonempty"},
+        "targeting_coverage": {"$ref": "#/$defs/nonempty"}, "clicks": {"$ref": "#/$defs/nonempty"},
+        "conversions": {"$ref": "#/$defs/nonempty"}, "ctr": {"$ref": "#/$defs/nonempty"}, "cvr": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "baselineBinding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["numpy_version", "float_dtype", "integer_dtype", "parameter_bank", "bindings", "observed_telemetry_binding"],
+      "properties": {
+        "numpy_version": {"const": "2.2.6"}, "float_dtype": {"const": "float64"}, "integer_dtype": {"const": "int64"},
+        "parameter_bank": {"$ref": "#/$defs/nonempty"},
+        "bindings": {"type": "array", "minItems": 17, "maxItems": 17, "items": {"$ref": "#/$defs/bindingRow"}},
+        "observed_telemetry_binding": {"$ref": "#/$defs/observedBindings"}
+      }
+    },
+    "countGeneration": {
+      "type": "object", "additionalProperties": false, "required": ["algorithm", "steps", "integer_rule", "probability_rule"],
+      "properties": {"algorithm": {"const": "sequential_stochastic_thinning"}, "steps": {"type": "array", "minItems": 9, "maxItems": 9, "items": {"$ref": "#/$defs/nonempty"}}, "integer_rule": {"$ref": "#/$defs/nonempty"}, "probability_rule": {"$ref": "#/$defs/nonempty"}}
+    },
+    "rngContract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["numpy_version", "bit_generator", "protocol_identifier_in_key", "key_material", "digest", "philox_key", "counter_initialization", "stream_names", "common_random_numbers", "forbidden_entropy", "cost_stream_draws", "source_hash_recording"],
+      "properties": {
+        "numpy_version": {"const": "2.2.6"}, "bit_generator": {"const": "numpy.random.Philox"},
+        "protocol_identifier_in_key": {"const": "ad-diag-e1-v2-validation-determinism-v10.1"},
+        "key_material": {"$ref": "#/$defs/nonempty"}, "digest": {"$ref": "#/$defs/nonempty"}, "philox_key": {"$ref": "#/$defs/nonempty"},
+        "counter_initialization": {"const": 0},
+        "stream_names": {"type": "array", "prefixItems": [{"const": "supply"}, {"const": "targeting"}, {"const": "deal"}, {"const": "pacing"}, {"const": "auction_win"}, {"const": "render"}, {"const": "click"}, {"const": "conversion"}, {"const": "cost"}, {"const": "allocation"}, {"const": "bootstrap"}], "items": false, "minItems": 11, "maxItems": 11},
+        "common_random_numbers": {"$ref": "#/$defs/nonempty"}, "forbidden_entropy": {"$ref": "#/$defs/stringArray"},
+        "cost_stream_draws": {"const": 0}, "source_hash_recording": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "allocation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["campaign_id_format", "ordinal_origin", "cell_count", "cell_order", "accepted_campaigns", "accepted_cell_rule", "candidate_rule", "attempt_limit", "failure_rule", "onset_rule", "detector_outputs_used", "calibration_results_used"],
+      "properties": {
+        "campaign_id_format": {"const": "E1V2V10_1_<six-digit zero-padded ordinal>"}, "ordinal_origin": {"const": 0},
+        "cell_count": {"const": 180}, "cell_order": {"$ref": "#/$defs/nonempty"}, "accepted_campaigns": {"const": 120},
+        "accepted_cell_rule": {"$ref": "#/$defs/nonempty"}, "candidate_rule": {"$ref": "#/$defs/nonempty"},
+        "attempt_limit": {"const": 100000}, "failure_rule": {"$ref": "#/$defs/nonempty"}, "onset_rule": {"$ref": "#/$defs/nonempty"},
+        "detector_outputs_used": {"const": false}, "calibration_results_used": {"const": false}
+      }
+    },
+    "budget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["remaining_budget_timing", "source_audit_reconstruction", "target_spend", "expected_wins", "spend_ratio", "desired_spend", "spend_true", "cost_stream_usage", "budget_exhaustion_eligibility", "budget_fault_update", "pacing_eligibility"],
+      "properties": {
+        "remaining_budget_timing": {"$ref": "#/$defs/nonempty"}, "source_audit_reconstruction": {"$ref": "#/$defs/nonempty"},
+        "target_spend": {"$ref": "#/$defs/nonempty"}, "expected_wins": {"$ref": "#/$defs/nonempty"},
+        "spend_ratio": {"$ref": "#/$defs/nonempty"}, "desired_spend": {"$ref": "#/$defs/nonempty"},
+        "spend_true": {"$ref": "#/$defs/nonempty"}, "cost_stream_usage": {"$ref": "#/$defs/nonempty"},
+        "budget_exhaustion_eligibility": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/nonempty"}},
+        "budget_fault_update": {"$ref": "#/$defs/nonempty"}, "pacing_eligibility": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "noOp": {
+      "type": "object", "additionalProperties": false,
+      "required": ["node_tolerance", "expected_delivery_tolerance", "general_rule", "budget_exhaustion", "expected_delivery_causes", "expected_delivery_rule", "performance_rule", "telemetry_rule", "realized_impression_equality_rejects", "diagnostics"],
+      "properties": {
+        "node_tolerance": {"const": 1e-12}, "expected_delivery_tolerance": {"const": 1e-9},
+        "general_rule": {"$ref": "#/$defs/nonempty"}, "budget_exhaustion": {"$ref": "#/$defs/nonempty"},
+        "expected_delivery_causes": {"type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true, "items": {"type": "string"}},
+        "expected_delivery_rule": {"$ref": "#/$defs/nonempty"}, "performance_rule": {"$ref": "#/$defs/nonempty"},
+        "telemetry_rule": {"$ref": "#/$defs/nonempty"}, "realized_impression_equality_rejects": {"const": false},
+        "diagnostics": {"$ref": "#/$defs/stringArray"}
+      }
+    },
+    "gates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["event_recall_gate_metric", "event_recall_threshold_min", "numerator", "denominator", "all_nine_causes_in_denominator", "macro_nine_cause_recall_reported", "macro_recall_is_gate", "false_alarms_per_campaign_day_max", "median_detection_delay_intervals_max", "post_access_gate_change_prohibited"],
+      "properties": {
+        "event_recall_gate_metric": {"const": "micro_incident_recall"}, "event_recall_threshold_min": {"const": 0.9},
+        "numerator": {"$ref": "#/$defs/nonempty"}, "denominator": {"const": 120},
+        "all_nine_causes_in_denominator": {"const": true}, "macro_nine_cause_recall_reported": {"const": true},
+        "macro_recall_is_gate": {"const": false}, "false_alarms_per_campaign_day_max": {"const": 0.25},
+        "median_detection_delay_intervals_max": {"const": 96}, "post_access_gate_change_prohibited": {"const": true}
+      }
+    },
+    "bootstrap": {
+      "type": "object", "additionalProperties": false,
+      "required": ["replicates", "campaigns_per_replicate", "sampling", "stream_campaign_id", "stream_name", "replicate_index_binding", "bootstrap_seed", "campaign_order", "interval", "lower_percentile", "upper_percentile", "quantile_method", "zero_denominator", "no_detected_delay", "metric_implementation_identity"],
+      "properties": {
+        "replicates": {"const": 2000}, "campaigns_per_replicate": {"const": 120}, "sampling": {"$ref": "#/$defs/nonempty"},
+        "stream_campaign_id": {"const": "E1V2V10_1_BOOTSTRAP"}, "stream_name": {"const": "bootstrap"},
+        "replicate_index_binding": {"$ref": "#/$defs/nonempty"}, "bootstrap_seed": {"const": 1892406952},
+        "campaign_order": {"$ref": "#/$defs/nonempty"}, "interval": {"const": "percentile 95%"},
+        "lower_percentile": {"const": 0.025}, "upper_percentile": {"const": 0.975}, "quantile_method": {"const": "linear"},
+        "zero_denominator": {"$ref": "#/$defs/nonempty"}, "no_detected_delay": {"$ref": "#/$defs/nonempty"},
+        "metric_implementation_identity": {"const": "e1-v2-v10.1-frozen-metric-bootstrap-v1"}
+      }
+    },
+    "supersession": {
+      "type": "object", "additionalProperties": false, "required": ["clarifies", "supersedes", "unchanged"],
+      "properties": {"clarifies": {"$ref": "#/$defs/stringArray"}, "supersedes": {"$ref": "#/$defs/stringArray"}, "unchanged": {"$ref": "#/$defs/stringArray"}}
+    },
+    "access": {
+      "type": "object", "additionalProperties": false,
+      "required": ["validation_generated", "validation_accessed", "one_shot_evaluation_started", "v11_implemented", "E10_accessed", "E11_accessed"],
+      "properties": {"validation_generated": {"const": false}, "validation_accessed": {"const": false}, "one_shot_evaluation_started": {"const": false}, "v11_implemented": {"const": false}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}}
+    },
+    "blockHashes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["baseline_binding_sha256", "count_generation_sha256", "rng_contract_sha256", "allocation_sha256", "budget_semantics_sha256", "no_op_contract_sha256", "gate_mapping_sha256", "bootstrap_contract_sha256", "supersession_contract_sha256"],
+      "properties": {
+        "baseline_binding_sha256": {"$ref": "#/$defs/sha256"}, "count_generation_sha256": {"$ref": "#/$defs/sha256"},
+        "rng_contract_sha256": {"$ref": "#/$defs/sha256"}, "allocation_sha256": {"$ref": "#/$defs/sha256"},
+        "budget_semantics_sha256": {"$ref": "#/$defs/sha256"}, "no_op_contract_sha256": {"$ref": "#/$defs/sha256"},
+        "gate_mapping_sha256": {"$ref": "#/$defs/sha256"}, "bootstrap_contract_sha256": {"$ref": "#/$defs/sha256"},
+        "supersession_contract_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}
