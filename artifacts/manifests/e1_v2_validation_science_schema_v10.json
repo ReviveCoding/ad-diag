@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ad-diag.local/schemas/e1_v2_validation_science_v10.json",
+  "title": "AD-DIAG E1-v2 validation scientific semantics v10",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_identifier", "protocol_version", "status", "kind",
+    "freeze_commit_recording", "scientific_status_disclosure", "parent_v9",
+    "unchanged_scientific_identities", "tracked_source_bindings",
+    "canonical_taxonomy", "causal_dag", "base_equations", "severity_contract",
+    "fault_transformations", "telemetry_corruption_contract", "duration_contract",
+    "temporal_isolation_contract", "population_specification",
+    "incident_allocation_contract", "observability_contract", "evaluation_scope",
+    "ground_truth_schema", "measurement_contract", "statistical_reporting_contract",
+    "public_evidence", "access_attestations", "block_hashes"
+  ],
+  "properties": {
+    "protocol_identifier": {"const": "ad-diag-e1-v2-validation-science-v10"},
+    "protocol_version": {"const": "e1-v2-validation-science-v10"},
+    "status": {"const": "FROZEN"},
+    "kind": {"const": "e1_v2_validation_scientific_semantics"},
+    "freeze_commit_recording": {"const": "external_final_report_required_to_avoid_self-reference"},
+    "scientific_status_disclosure": {"$ref": "#/$defs/statusDisclosure"},
+    "parent_v9": {"$ref": "#/$defs/parentV9"},
+    "unchanged_scientific_identities": {"$ref": "#/$defs/scientificIdentities"},
+    "tracked_source_bindings": {"$ref": "#/$defs/sourceBindings"},
+    "canonical_taxonomy": {
+      "type": "array", "minItems": 9, "maxItems": 9,
+      "prefixItems": [
+        {"$ref": "#/$defs/taxonomy0"}, {"$ref": "#/$defs/taxonomy1"},
+        {"$ref": "#/$defs/taxonomy2"}, {"$ref": "#/$defs/taxonomy3"},
+        {"$ref": "#/$defs/taxonomy4"}, {"$ref": "#/$defs/taxonomy5"},
+        {"$ref": "#/$defs/taxonomy6"}, {"$ref": "#/$defs/taxonomy7"},
+        {"$ref": "#/$defs/taxonomy8"}
+      ],
+      "items": false
+    },
+    "causal_dag": {"$ref": "#/$defs/causalDag"},
+    "base_equations": {"$ref": "#/$defs/baseEquations"},
+    "severity_contract": {"$ref": "#/$defs/severity"},
+    "fault_transformations": {
+      "type": "array", "minItems": 9, "maxItems": 9,
+      "items": {"$ref": "#/$defs/transformation"}
+    },
+    "telemetry_corruption_contract": {"$ref": "#/$defs/telemetry"},
+    "duration_contract": {"$ref": "#/$defs/duration"},
+    "temporal_isolation_contract": {"$ref": "#/$defs/temporal"},
+    "population_specification": {"$ref": "#/$defs/population"},
+    "incident_allocation_contract": {"$ref": "#/$defs/allocation"},
+    "observability_contract": {"$ref": "#/$defs/observability"},
+    "evaluation_scope": {"$ref": "#/$defs/evaluation"},
+    "ground_truth_schema": {"$ref": "#/$defs/groundTruth"},
+    "measurement_contract": {"$ref": "#/$defs/measurement"},
+    "statistical_reporting_contract": {"$ref": "#/$defs/statistics"},
+    "public_evidence": {
+      "type": "array", "minItems": 4,
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "access_attestations": {"$ref": "#/$defs/access"},
+    "block_hashes": {"$ref": "#/$defs/blockHashes"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nonempty": {"type": "string", "minLength": 1},
+    "stringArray": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "statusDisclosure": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_selection_and_calibration_preceded_amendment", "validation_population_existed_when_authored", "validation_population_accessed_when_authored", "prospective_with_respect_to_validation", "late_bound_relative_to_calibration", "claim_limit", "design_basis", "optimization_prohibited"],
+      "properties": {
+        "candidate_selection_and_calibration_preceded_amendment": {"const": true},
+        "validation_population_existed_when_authored": {"const": false},
+        "validation_population_accessed_when_authored": {"const": false},
+        "prospective_with_respect_to_validation": {"const": true},
+        "late_bound_relative_to_calibration": {"const": true},
+        "claim_limit": {"$ref": "#/$defs/nonempty"},
+        "design_basis": {"$ref": "#/$defs/nonempty"},
+        "optimization_prohibited": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ratio", "window", "consecutive"],
+      "properties": {
+        "ratio": {"const": 0.65}, "window": {"const": 96}, "consecutive": {"const": 2}
+      }
+    },
+    "globalPrimary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family", "candidate_identity", "parameters"],
+      "properties": {
+        "family": {"const": "D0"},
+        "candidate_identity": {"$ref": "#/$defs/sha256"},
+        "parameters": {"$ref": "#/$defs/parameters"}
+      }
+    },
+    "familyRepresentatives": {
+      "type": "object", "additionalProperties": false,
+      "required": ["D0", "D1", "D2", "D3", "D4", "D5"],
+      "properties": {
+        "D0": {"$ref": "#/$defs/sha256"}, "D1": {"$ref": "#/$defs/sha256"},
+        "D2": {"$ref": "#/$defs/sha256"}, "D3": {"$ref": "#/$defs/sha256"},
+        "D4": {"$ref": "#/$defs/sha256"}, "D5": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "parentV9": {
+      "type": "object", "additionalProperties": false,
+      "required": ["freeze_commit", "production_run_identity", "candidate_lock_path", "candidate_lock_sha256", "completion_marker_path", "completion_marker_sha256", "global_primary", "family_representatives"],
+      "properties": {
+        "freeze_commit": {"const": "bd23f8a26cf62ecc16d2b77020b3f17c54f29d72"},
+        "production_run_identity": {"const": "9fa5fcc6c44383cd08225a8a60334c6562b8b4ddf61337e6f40be2f1b1fc49b0"},
+        "candidate_lock_path": {"const": "artifacts/cache/e1_v2_v9/candidate_lock.json"},
+        "candidate_lock_sha256": {"const": "5e02396ed44760212a474807626bc3acb01eb2fe58e2d9f101519da77a0c350a"},
+        "completion_marker_path": {"const": "artifacts/cache/e1_v2_v9/candidate_run.json"},
+        "completion_marker_sha256": {"const": "f77d486941f93a57f5427705527043ab084d2183d8880497c8c6d4d48b73bdd6"},
+        "global_primary": {"$ref": "#/$defs/globalPrimary"},
+        "family_representatives": {"$ref": "#/$defs/familyRepresentatives"}
+      }
+    },
+    "scientificIdentities": {
+      "type": "object", "additionalProperties": false,
+      "required": ["training_search_sha256", "detector_evaluation_sha256", "candidate_program_sha256", "feature_schema_sha256", "acceptance_gates_sha256", "family_selection_sha256", "global_selection_sha256"],
+      "properties": {
+        "training_search_sha256": {"$ref": "#/$defs/sha256"},
+        "detector_evaluation_sha256": {"$ref": "#/$defs/sha256"},
+        "candidate_program_sha256": {"$ref": "#/$defs/sha256"},
+        "feature_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "acceptance_gates_sha256": {"$ref": "#/$defs/sha256"},
+        "family_selection_sha256": {"$ref": "#/$defs/sha256"},
+        "global_selection_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "sourceBinding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {"path": {"$ref": "#/$defs/nonempty"}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "sourceBindings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["master_prompt", "historical_preregistration", "normal_twin_manifest", "normal_twin_generator"],
+      "properties": {
+        "master_prompt": {"$ref": "#/$defs/sourceBinding"},
+        "historical_preregistration": {"$ref": "#/$defs/sourceBinding"},
+        "normal_twin_manifest": {"$ref": "#/$defs/sourceBinding"},
+        "normal_twin_generator": {"$ref": "#/$defs/sourceBinding"}
+      }
+    },
+    "taxonomyBase": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family_index", "label", "causal_node"],
+      "properties": {
+        "family_index": {"type": "integer", "minimum": 0, "maximum": 8},
+        "label": {"enum": ["BUDGET_EXHAUSTION", "PACING_THROTTLE", "UNDER_BIDDING", "COMPETITION_SHOCK", "SUPPLY_COLLAPSE", "DEAL_ELIGIBILITY_FAILURE", "TARGETING_RESTRICTION", "PERFORMANCE_REGIME_SHIFT", "TELEMETRY_CORRUPTION"]},
+        "causal_node": {"enum": ["remaining_budget_availability", "pacing_participation", "effective_bid", "auction_competition", "available_supply_opportunity", "private_deal_matching_eligibility", "audience_targeting_reach", "downstream_click_conversion_performance", "telemetry_reporting_integrity"]}
+      }
+    },
+    "taxonomy0": {"allOf": [{"$ref": "#/$defs/taxonomyBase"}, {"properties": {"family_index": {"const": 0}, "label": {"const": "BUDGET_EXHAUSTION"}, "causal_node": {"const": "remaining_budget_availability"}}}]},
+    "taxonomy1": {"allOf": [{"$ref": "#/$defs/taxonomyBase"}, {"properties": {"family_index": {"const": 1}, "label": {"const": "PACING_THROTTLE"}, "causal_node": {"const": "pacing_participation"}}}]},
+    "taxonomy2": {"allOf": [{"$ref": "#/$defs/taxonomyBase"}, {"properties": {"family_index": {"const": 2}, "label": {"const": "UNDER_BIDDING"}, "causal_node": {"const": "effective_bid"}}}]},
+    "taxonomy3": {"allOf": [{"$ref": "#/$defs/taxonomyBase"}, {"properties": {"family_index": {"const": 3}, "label": {"const": "COMPETITION_SHOCK"}, "causal_node": {"const": "auction_competition"}}}]},
+    "taxonomy4": {"allOf": [{"$ref": "#/$defs/taxonomyBase"}, {"properties": {"family_index": {"const": 4}, "label": {"const": "SUPPLY_COLLAPSE"}, "causal_node": {"const": "available_supply_opportunity"}}}]},
+    "taxonomy5": {"allOf": [{"$ref": "#/$defs/taxonomyBase"}, {"properties": {"family_index": {"const": 5}, "label": {"const": "DEAL_ELIGIBILITY_FAILURE"}, "causal_node": {"const": "private_deal_matching_eligibility"}}}]},
+    "taxonomy6": {"allOf": [{"$ref": "#/$defs/taxonomyBase"}, {"properties": {"family_index": {"const": 6}, "label": {"const": "TARGETING_RESTRICTION"}, "causal_node": {"const": "audience_targeting_reach"}}}]},
+    "taxonomy7": {"allOf": [{"$ref": "#/$defs/taxonomyBase"}, {"properties": {"family_index": {"const": 7}, "label": {"const": "PERFORMANCE_REGIME_SHIFT"}, "causal_node": {"const": "downstream_click_conversion_performance"}}}]},
+    "taxonomy8": {"allOf": [{"$ref": "#/$defs/taxonomyBase"}, {"properties": {"family_index": {"const": 8}, "label": {"const": "TELEMETRY_CORRUPTION"}, "causal_node": {"const": "telemetry_reporting_integrity"}}}]},
+    "causalDag": {
+      "type": "object", "additionalProperties": false,
+      "required": ["variables", "ordered_nodes", "edges"],
+      "properties": {
+        "variables": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "S_ct", "T_ct", "D_ct", "RB_ct", "A_ct", "P_ct", "B_ct", "C_ct",
+            "W_ct", "R_ct", "I_true_ct", "CTR_ct", "CVR_ct", "Click_true_ct",
+            "Conversion_true_ct", "Spend_true_ct", "observed_telemetry"
+          ],
+          "properties": {
+            "S_ct": {"type": "string", "minLength": 1},
+            "T_ct": {"type": "string", "minLength": 1},
+            "D_ct": {"type": "string", "minLength": 1},
+            "RB_ct": {"type": "string", "minLength": 1},
+            "A_ct": {"type": "string", "minLength": 1},
+            "P_ct": {"type": "string", "minLength": 1},
+            "B_ct": {"type": "string", "minLength": 1},
+            "C_ct": {"type": "string", "minLength": 1},
+            "W_ct": {"type": "string", "minLength": 1},
+            "R_ct": {"type": "string", "minLength": 1},
+            "I_true_ct": {"type": "string", "minLength": 1},
+            "CTR_ct": {"type": "string", "minLength": 1},
+            "CVR_ct": {"type": "string", "minLength": 1},
+            "Click_true_ct": {"type": "string", "minLength": 1},
+            "Conversion_true_ct": {"type": "string", "minLength": 1},
+            "Spend_true_ct": {"type": "string", "minLength": 1},
+            "observed_telemetry": {"type": "string", "minLength": 1}
+          }
+        },
+        "ordered_nodes": {"type": "array", "minItems": 12, "uniqueItems": true, "items": {"type": "string"}},
+        "edges": {"type": "array", "minItems": 12, "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}}
+      }
+    },
+    "baseEquations": {
+      "type": "object", "additionalProperties": false,
+      "required": ["epsilon", "bid_floor", "targetable_deal_opportunities", "budget_availability", "auction_entries", "win_probability", "campaign_effect", "rendered_delivery_probability", "true_impressions", "true_clicks", "true_conversions", "true_spend", "remaining_budget_update", "probability_bounds", "count_bounds", "cost_bounds", "common_random_numbers"],
+      "properties": {
+        "epsilon": {"type": "number", "exclusiveMinimum": 0}, "bid_floor": {"type": "number", "exclusiveMinimum": 0},
+        "targetable_deal_opportunities": {"$ref": "#/$defs/nonempty"}, "budget_availability": {"$ref": "#/$defs/nonempty"},
+        "auction_entries": {"$ref": "#/$defs/nonempty"}, "win_probability": {"$ref": "#/$defs/nonempty"},
+        "campaign_effect": {"$ref": "#/$defs/nonempty"}, "rendered_delivery_probability": {"$ref": "#/$defs/nonempty"},
+        "true_impressions": {"$ref": "#/$defs/nonempty"}, "true_clicks": {"$ref": "#/$defs/nonempty"},
+        "true_conversions": {"$ref": "#/$defs/nonempty"}, "true_spend": {"$ref": "#/$defs/nonempty"},
+        "remaining_budget_update": {"$ref": "#/$defs/nonempty"}, "probability_bounds": {"$ref": "#/$defs/nonempty"},
+        "count_bounds": {"$ref": "#/$defs/nonempty"}, "cost_bounds": {"$ref": "#/$defs/nonempty"},
+        "common_random_numbers": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "severity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["interpretation", "grid", "strictly_between_zero_and_one", "equalized_outcome_tuning_prohibited"],
+      "properties": {
+        "interpretation": {"$ref": "#/$defs/nonempty"},
+        "grid": {"type": "array", "minItems": 20, "maxItems": 20, "uniqueItems": true, "items": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}},
+        "strictly_between_zero_and_one": {"const": true}, "equalized_outcome_tuning_prohibited": {"const": true}
+      }
+    },
+    "transformation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["label", "node", "operation", "duration_behavior", "direct_impression_multiplier", "allocation_eligibility", "assertions"],
+      "properties": {
+        "label": {"enum": ["BUDGET_EXHAUSTION", "PACING_THROTTLE", "UNDER_BIDDING", "COMPETITION_SHOCK", "SUPPLY_COLLAPSE", "DEAL_ELIGIBILITY_FAILURE", "TARGETING_RESTRICTION", "PERFORMANCE_REGIME_SHIFT", "TELEMETRY_CORRUPTION"]},
+        "node": {"enum": ["remaining_budget_availability", "pacing_participation", "effective_bid", "auction_competition", "available_supply_opportunity", "private_deal_matching_eligibility", "audience_targeting_reach", "downstream_click_conversion_performance", "telemetry_reporting_integrity"]},
+        "operation": {"$ref": "#/$defs/nonempty"}, "duration_behavior": {"$ref": "#/$defs/nonempty"},
+        "direct_impression_multiplier": {"const": false}, "allocation_eligibility": {"$ref": "#/$defs/nonempty"},
+        "assertions": {"$ref": "#/$defs/stringArray"}
+      }
+    },
+    "telemetry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["affected_integer_channels", "affected_numeric_channels", "integer_rounding", "numeric_rounding", "recomputed_rates", "unchanged_reported_controls", "latent_ground_truth_preserved", "nan_injection", "telemetry_corruption_indicator", "detector_feature_added"],
+      "properties": {
+        "affected_integer_channels": {"$ref": "#/$defs/stringArray"}, "affected_numeric_channels": {"$ref": "#/$defs/stringArray"},
+        "integer_rounding": {"$ref": "#/$defs/nonempty"}, "numeric_rounding": {"$ref": "#/$defs/nonempty"},
+        "recomputed_rates": {
+          "type": "object", "additionalProperties": false, "required": ["win_rate", "ctr", "cvr"],
+          "properties": {"win_rate": {"$ref": "#/$defs/nonempty"}, "ctr": {"$ref": "#/$defs/nonempty"}, "cvr": {"$ref": "#/$defs/nonempty"}}
+        },
+        "unchanged_reported_controls": {"$ref": "#/$defs/stringArray"},
+        "latent_ground_truth_preserved": {"const": true}, "nan_injection": {"const": false},
+        "telemetry_corruption_indicator": {"const": "ground_truth_only_not_detector_visible"},
+        "detector_feature_added": {"const": false}
+      }
+    },
+    "duration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["interval_minutes", "intervals", "duration_minutes", "constant_severity", "ramp_up", "recovery_inside_window", "baseline_restored_after_window", "scoring_window_matches_fault_window", "budget_shock_once_at_onset", "pacing_reduction_entire_window"],
+      "properties": {
+        "interval_minutes": {"const": 15}, "intervals": {"const": 96}, "duration_minutes": {"const": 1440},
+        "constant_severity": {"const": true}, "ramp_up": {"const": false}, "recovery_inside_window": {"const": false},
+        "baseline_restored_after_window": {"const": true}, "scoring_window_matches_fault_window": {"const": true},
+        "budget_shock_once_at_onset": {"const": true}, "pacing_reduction_entire_window": {"const": true}
+      }
+    },
+    "temporal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_artifact", "source_manifest", "source_roles_for_maximum", "source_timestamp_unit", "synthetic_utc_origin", "auditable_maximum_rule", "tracked_expected_maximum_offset_seconds", "guard_gap_complete_days", "validation_start_rule", "interval_minutes", "validation_days", "campaign_namespace", "campaign_disjoint", "trajectory_identity_disjoint", "row_reuse_prohibited", "seed_stream_reuse_prohibited", "preprocessing_fit_reuse_prohibited", "normalization_statistic_reuse_prohibited", "learned_imputation_reuse_prohibited", "guard_gap_role"],
+      "properties": {
+        "source_artifact": {"const": "artifacts/telemetry/normal_twin.parquet"}, "source_manifest": {"const": "artifacts/manifests/normal_twin.json"},
+        "source_roles_for_maximum": {"type": "array", "prefixItems": [{"const": "train"}, {"const": "calibration"}], "items": false},
+        "source_timestamp_unit": {"const": "integer seconds from synthetic UTC origin"}, "synthetic_utc_origin": {"type": "string", "format": "date-time"},
+        "auditable_maximum_rule": {"$ref": "#/$defs/nonempty"}, "tracked_expected_maximum_offset_seconds": {"const": 2418300},
+        "guard_gap_complete_days": {"const": 7}, "validation_start_rule": {"$ref": "#/$defs/nonempty"},
+        "interval_minutes": {"const": 15}, "validation_days": {"const": 28}, "campaign_namespace": {"$ref": "#/$defs/nonempty"},
+        "campaign_disjoint": {"const": true}, "trajectory_identity_disjoint": {"const": true}, "row_reuse_prohibited": {"const": true},
+        "seed_stream_reuse_prohibited": {"const": true}, "preprocessing_fit_reuse_prohibited": {"const": true},
+        "normalization_statistic_reuse_prohibited": {"const": true}, "learned_imputation_reuse_prohibited": {"const": true},
+        "guard_gap_role": {"const": "none"}
+      }
+    },
+    "population": {
+      "type": "object", "additionalProperties": false,
+      "required": ["campaigns", "days", "interval_minutes", "intervals_per_campaign", "total_rows", "single_fault_per_campaign", "master_seed", "derived_seeds", "onset_rule", "onset_minimum", "onset_maximum_exclusive"],
+      "properties": {
+        "campaigns": {"const": 120}, "days": {"const": 28}, "interval_minutes": {"const": 15},
+        "intervals_per_campaign": {"const": 2688}, "total_rows": {"const": 322560}, "single_fault_per_campaign": {"const": true},
+        "master_seed": {"const": 2026090101},
+        "derived_seeds": {
+          "type": "object", "additionalProperties": false,
+          "required": ["validation_construction", "fault_assignment", "bootstrap_ci", "campaign_order"],
+          "properties": {
+            "validation_construction": {"const": 3033218192}, "fault_assignment": {"const": 795248930},
+            "bootstrap_ci": {"const": 1892406952}, "campaign_order": {"const": 97066502}
+          }
+        },
+        "onset_rule": {"$ref": "#/$defs/nonempty"}, "onset_minimum": {"const": 1344}, "onset_maximum_exclusive": {"const": 2016}
+      }
+    },
+    "causeCounts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["BUDGET_EXHAUSTION", "PACING_THROTTLE", "UNDER_BIDDING", "COMPETITION_SHOCK", "SUPPLY_COLLAPSE", "DEAL_ELIGIBILITY_FAILURE", "TARGETING_RESTRICTION", "PERFORMANCE_REGIME_SHIFT", "TELEMETRY_CORRUPTION"],
+      "properties": {
+        "BUDGET_EXHAUSTION": {"const": 14}, "PACING_THROTTLE": {"const": 14}, "UNDER_BIDDING": {"const": 14},
+        "COMPETITION_SHOCK": {"const": 13}, "SUPPLY_COLLAPSE": {"const": 13}, "DEAL_ELIGIBILITY_FAILURE": {"const": 13},
+        "TARGETING_RESTRICTION": {"const": 13}, "PERFORMANCE_REGIME_SHIFT": {"const": 13}, "TELEMETRY_CORRUPTION": {"const": 13}
+      }
+    },
+    "allocation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["materialization_deferred_until_authorized_constructor", "allocation_uses_detector_outputs", "slot_order", "cause_assignment", "cause_counts", "remainder_rule", "severity_assignment", "severity_count_each", "onset_assignment", "duration_intervals", "seed_namespace", "source_selection", "failure_policy", "joint_balance_goal"],
+      "properties": {
+        "materialization_deferred_until_authorized_constructor": {"const": true}, "allocation_uses_detector_outputs": {"const": false},
+        "slot_order": {"$ref": "#/$defs/nonempty"}, "cause_assignment": {"$ref": "#/$defs/nonempty"},
+        "cause_counts": {"$ref": "#/$defs/causeCounts"}, "remainder_rule": {"$ref": "#/$defs/nonempty"},
+        "severity_assignment": {"$ref": "#/$defs/nonempty"}, "severity_count_each": {"const": 6},
+        "onset_assignment": {"$ref": "#/$defs/nonempty"}, "duration_intervals": {"const": 96},
+        "seed_namespace": {"$ref": "#/$defs/nonempty"}, "source_selection": {"$ref": "#/$defs/nonempty"},
+        "failure_policy": {"$ref": "#/$defs/nonempty"}, "joint_balance_goal": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "observability": {
+      "type": "object", "additionalProperties": false,
+      "required": ["detector_visible_fields", "detector_hidden_ground_truth", "raw_campaign_id_predictive_feature", "future_information_feature", "target_or_label_feature", "D0_visible_contract", "performance_fault_can_be_nonidentifiable_to_D0", "telemetry_truth_uses_latent_delivery"],
+      "properties": {
+        "detector_visible_fields": {"$ref": "#/$defs/stringArray"}, "detector_hidden_ground_truth": {"$ref": "#/$defs/stringArray"},
+        "raw_campaign_id_predictive_feature": {"const": false}, "future_information_feature": {"const": false}, "target_or_label_feature": {"const": false},
+        "D0_visible_contract": {"$ref": "#/$defs/nonempty"}, "performance_fault_can_be_nonidentifiable_to_D0": {"const": true},
+        "telemetry_truth_uses_latent_delivery": {"const": true}
+      }
+    },
+    "confirmatory": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family", "candidate_identity", "parameters", "all_nine_causes_in_recall_denominator", "acceptance_gates_unchanged", "tuning_fitting_calibration_selection_prohibited", "status_rule"],
+      "properties": {
+        "family": {"const": "D0"}, "candidate_identity": {"$ref": "#/$defs/sha256"}, "parameters": {"$ref": "#/$defs/parameters"},
+        "all_nine_causes_in_recall_denominator": {"const": true}, "acceptance_gates_unchanged": {"const": true},
+        "tuning_fitting_calibration_selection_prohibited": {"const": true}, "status_rule": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "descriptive": {
+      "type": "object", "additionalProperties": false,
+      "required": ["families", "exactly_one_locked_representative_each", "can_replace_primary", "can_change_pass_iterate", "validation_driven_ensemble", "threshold_adjustment", "metrics"],
+      "properties": {
+        "families": {"type": "array", "prefixItems": [{"const": "D0"}, {"const": "D1"}, {"const": "D2"}, {"const": "D3"}, {"const": "D4"}, {"const": "D5"}], "items": false},
+        "exactly_one_locked_representative_each": {"const": true}, "can_replace_primary": {"const": false},
+        "can_change_pass_iterate": {"const": false}, "validation_driven_ensemble": {"const": false},
+        "threshold_adjustment": {"const": false}, "metrics": {"$ref": "#/$defs/stringArray"}
+      }
+    },
+    "evaluation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["confirmatory_primary", "descriptive_family_analysis"],
+      "properties": {"confirmatory_primary": {"$ref": "#/$defs/confirmatory"}, "descriptive_family_analysis": {"$ref": "#/$defs/descriptive"}}
+    },
+    "groundTruth": {
+      "type": "object", "additionalProperties": false,
+      "required": ["required_fields", "ground_truth_never_detector_feature", "telemetry_corruption_truth_basis", "performance_health_distinct_from_delivery_health"],
+      "properties": {
+        "required_fields": {"$ref": "#/$defs/stringArray"}, "ground_truth_never_detector_feature": {"const": true},
+        "telemetry_corruption_truth_basis": {"const": "latent delivery and performance"},
+        "performance_health_distinct_from_delivery_health": {"const": true}
+      }
+    },
+    "measurement": {
+      "type": "object", "additionalProperties": false,
+      "required": ["false_alarm_exposure", "false_alarm_denominator", "delay_origin", "detected_delay", "undetected_censoring", "median_detected_delay"],
+      "properties": {
+        "false_alarm_exposure": {"$ref": "#/$defs/nonempty"}, "false_alarm_denominator": {"$ref": "#/$defs/nonempty"},
+        "delay_origin": {"$ref": "#/$defs/nonempty"}, "detected_delay": {"$ref": "#/$defs/nonempty"},
+        "undetected_censoring": {"$ref": "#/$defs/nonempty"}, "median_detected_delay": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "statistics": {
+      "type": "object", "additionalProperties": false,
+      "required": ["confirmatory_metrics", "confidence_intervals", "bootstrap_seed", "bootstrap_replicates", "cluster_unit", "missing_detection_handling", "zero_event_slice_handling", "post_access_confirmatory_additions_prohibited", "descriptive_labels_required"],
+      "properties": {
+        "confirmatory_metrics": {"$ref": "#/$defs/stringArray"}, "confidence_intervals": {"$ref": "#/$defs/nonempty"},
+        "bootstrap_seed": {"const": 1892406952}, "bootstrap_replicates": {"const": 2000},
+        "cluster_unit": {"const": "validation campaign"}, "missing_detection_handling": {"$ref": "#/$defs/nonempty"},
+        "zero_event_slice_handling": {"$ref": "#/$defs/nonempty"}, "post_access_confirmatory_additions_prohibited": {"const": true},
+        "descriptive_labels_required": {"const": true}
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["authority", "title", "url", "supports"],
+      "properties": {
+        "authority": {"$ref": "#/$defs/nonempty"}, "title": {"$ref": "#/$defs/nonempty"},
+        "url": {"type": "string", "format": "uri"}, "supports": {"$ref": "#/$defs/stringArray"}
+      }
+    },
+    "access": {
+      "type": "object", "additionalProperties": false,
+      "required": ["validation_generated", "validation_accessed", "one_shot_evaluation_started", "E10_accessed", "E11_accessed", "constructor_implemented", "evaluator_implemented"],
+      "properties": {
+        "validation_generated": {"const": false}, "validation_accessed": {"const": false},
+        "one_shot_evaluation_started": {"const": false}, "E10_accessed": {"const": false},
+        "E11_accessed": {"const": false}, "constructor_implemented": {"const": false}, "evaluator_implemented": {"const": false}
+      }
+    },
+    "blockHashes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["nine_label_mapping_sha256", "causal_dag_sha256", "base_equations_sha256", "severity_contract_sha256", "transformation_contract_sha256", "telemetry_contract_sha256", "duration_contract_sha256", "temporal_isolation_sha256", "population_specification_sha256", "allocation_contract_sha256", "observability_contract_sha256", "evaluation_scope_sha256", "ground_truth_schema_sha256", "measurement_contract_sha256", "statistical_reporting_sha256"],
+      "properties": {
+        "nine_label_mapping_sha256": {"$ref": "#/$defs/sha256"}, "causal_dag_sha256": {"$ref": "#/$defs/sha256"},
+        "base_equations_sha256": {"$ref": "#/$defs/sha256"}, "severity_contract_sha256": {"$ref": "#/$defs/sha256"},
+        "transformation_contract_sha256": {"$ref": "#/$defs/sha256"}, "telemetry_contract_sha256": {"$ref": "#/$defs/sha256"},
+        "duration_contract_sha256": {"$ref": "#/$defs/sha256"}, "temporal_isolation_sha256": {"$ref": "#/$defs/sha256"},
+        "population_specification_sha256": {"$ref": "#/$defs/sha256"}, "allocation_contract_sha256": {"$ref": "#/$defs/sha256"},
+        "observability_contract_sha256": {"$ref": "#/$defs/sha256"}, "evaluation_scope_sha256": {"$ref": "#/$defs/sha256"},
+        "ground_truth_schema_sha256": {"$ref": "#/$defs/sha256"}, "measurement_contract_sha256": {"$ref": "#/$defs/sha256"},
+        "statistical_reporting_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

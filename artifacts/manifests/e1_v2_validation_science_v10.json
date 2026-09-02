@@ -1,0 +1,439 @@
+{
+  "protocol_identifier": "ad-diag-e1-v2-validation-science-v10",
+  "protocol_version": "e1-v2-validation-science-v10",
+  "status": "FROZEN",
+  "kind": "e1_v2_validation_scientific_semantics",
+  "freeze_commit_recording": "external_final_report_required_to_avoid_self-reference",
+  "scientific_status_disclosure": {
+    "candidate_selection_and_calibration_preceded_amendment": true,
+    "validation_population_existed_when_authored": false,
+    "validation_population_accessed_when_authored": false,
+    "prospective_with_respect_to_validation": true,
+    "late_bound_relative_to_calibration": true,
+    "claim_limit": "No confirmatory claim may describe the validation mechanism as having been completely preregistered before calibration.",
+    "design_basis": "Domain semantics, tracked field contracts, and authoritative public standards; no validation observations.",
+    "optimization_prohibited": "The amendment must not be optimized to improve D0 or any D1-D5 result."
+  },
+  "parent_v9": {
+    "freeze_commit": "bd23f8a26cf62ecc16d2b77020b3f17c54f29d72",
+    "production_run_identity": "9fa5fcc6c44383cd08225a8a60334c6562b8b4ddf61337e6f40be2f1b1fc49b0",
+    "candidate_lock_path": "artifacts/cache/e1_v2_v9/candidate_lock.json",
+    "candidate_lock_sha256": "5e02396ed44760212a474807626bc3acb01eb2fe58e2d9f101519da77a0c350a",
+    "completion_marker_path": "artifacts/cache/e1_v2_v9/candidate_run.json",
+    "completion_marker_sha256": "f77d486941f93a57f5427705527043ab084d2183d8880497c8c6d4d48b73bdd6",
+    "global_primary": {
+      "family": "D0",
+      "candidate_identity": "9ddd9d03b35d18eae36db79e48cb1a0ea02ea19df37a98c8fe1aada13466136a",
+      "parameters": {
+        "ratio": 0.65,
+        "window": 96,
+        "consecutive": 2
+      }
+    },
+    "family_representatives": {
+      "D0": "9ddd9d03b35d18eae36db79e48cb1a0ea02ea19df37a98c8fe1aada13466136a",
+      "D1": "329235a05ba6536f891f724489e8148e0abe2828878aace688274f1219020dcc",
+      "D2": "226389137c8015de843fd3ba95422e99b52fe00493f0183f3835738a6be81085",
+      "D3": "aa0380eae8f5b1f36986ef27f48fa1c26396caac50ad432e43de49c072949080",
+      "D4": "beb893b9356bb478df2ba37cabecbd362d79e5037840b825f338876e4ac2398e",
+      "D5": "1ffc2d83138ecce889ed09161b0ea116af544cfedc1d4dcf418e1dba855076bd"
+    }
+  },
+  "unchanged_scientific_identities": {
+    "training_search_sha256": "7388a95ce3e4ce11e65e72e07a0c72b933d6e3b50f13978b111082ac808951c9",
+    "detector_evaluation_sha256": "d4489525da789db1e0806a88679c2f2e3cda504511a16077812fbd2379e3e08f",
+    "candidate_program_sha256": "069cd1cde41523ab70e16ceaf4ecb228067b381bfad2b20d0e9c4e7a1aa0450b",
+    "feature_schema_sha256": "7315f55af1d8d4cd8bd0af4836565c54e01f53a2d7442a1f8ab26813b1d3d6c4",
+    "acceptance_gates_sha256": "3d77b122ec526e40f5a31f15af201a48f13f9010b0a37c9264260945dfa654b6",
+    "family_selection_sha256": "a5f510217874b9c82f49a2e0683ae6d22bf2d707ffb77d9628770757e9301837",
+    "global_selection_sha256": "faed4b04985d68396a237f0aca3c8867c60b641cddd3ad17ac2357ab7a3b0435"
+  },
+  "tracked_source_bindings": {
+    "master_prompt": {
+      "path": "CODEX_AD_DIAG_MASTER_PROMPT.md",
+      "sha256": "aa3ad502bf6d0b5683e3d4151a99329f50654741e4ff504194a3502d6f767105"
+    },
+    "historical_preregistration": {
+      "path": "artifacts/manifests/e1_v2_preregistration.json",
+      "sha256": "a311bee4f10c45685dde9989a4386fee0d49ce5726b914b581226a77b748ab23"
+    },
+    "normal_twin_manifest": {
+      "path": "artifacts/manifests/normal_twin.json",
+      "sha256": "52396acfe239409282cfbc38cdd13bae9d901b56a7833a84f5be2f07ebc3af17"
+    },
+    "normal_twin_generator": {
+      "path": "src/ad_diag/digital_twin.py",
+      "sha256": "bd60eb613c83d5357e38aa5f583c1269f532163fec29247022f156eb67a93d7d"
+    }
+  },
+  "canonical_taxonomy": [
+    {"family_index": 0, "label": "BUDGET_EXHAUSTION", "causal_node": "remaining_budget_availability"},
+    {"family_index": 1, "label": "PACING_THROTTLE", "causal_node": "pacing_participation"},
+    {"family_index": 2, "label": "UNDER_BIDDING", "causal_node": "effective_bid"},
+    {"family_index": 3, "label": "COMPETITION_SHOCK", "causal_node": "auction_competition"},
+    {"family_index": 4, "label": "SUPPLY_COLLAPSE", "causal_node": "available_supply_opportunity"},
+    {"family_index": 5, "label": "DEAL_ELIGIBILITY_FAILURE", "causal_node": "private_deal_matching_eligibility"},
+    {"family_index": 6, "label": "TARGETING_RESTRICTION", "causal_node": "audience_targeting_reach"},
+    {"family_index": 7, "label": "PERFORMANCE_REGIME_SHIFT", "causal_node": "downstream_click_conversion_performance"},
+    {"family_index": 8, "label": "TELEMETRY_CORRUPTION", "causal_node": "telemetry_reporting_integrity"}
+  ],
+  "causal_dag": {
+    "variables": {
+      "S_ct": "available supply opportunities",
+      "T_ct": "targeting-pass probability",
+      "D_ct": "private-deal matching probability",
+      "RB_ct": "remaining campaign budget",
+      "A_ct": "binary budget-availability indicator",
+      "P_ct": "pacing participation probability conditional on available budget",
+      "B_ct": "effective campaign bid",
+      "C_ct": "competing-market bid level",
+      "W_ct": "auction win probability",
+      "R_ct": "post-win render probability",
+      "I_true_ct": "latent true delivered impressions",
+      "CTR_ct": "click-through probability",
+      "CVR_ct": "post-click conversion probability",
+      "Click_true_ct": "latent true clicks",
+      "Conversion_true_ct": "latent true conversions",
+      "Spend_true_ct": "latent true spend",
+      "observed_telemetry": "reported channels derived after latent outcomes"
+    },
+    "ordered_nodes": [
+      "available_supply_opportunity",
+      "audience_targeting_reach",
+      "private_deal_matching_eligibility",
+      "remaining_budget_availability",
+      "pacing_participation",
+      "auction_entry",
+      "effective_bid_vs_auction_competition",
+      "rendering",
+      "true_impressions",
+      "true_clicks",
+      "true_conversions",
+      "reported_telemetry"
+    ],
+    "edges": [
+      ["available_supply_opportunity", "audience_targeting_reach"],
+      ["audience_targeting_reach", "private_deal_matching_eligibility"],
+      ["private_deal_matching_eligibility", "remaining_budget_availability"],
+      ["remaining_budget_availability", "pacing_participation"],
+      ["pacing_participation", "auction_entry"],
+      ["auction_entry", "effective_bid_vs_auction_competition"],
+      ["effective_bid_vs_auction_competition", "rendering"],
+      ["rendering", "true_impressions"],
+      ["true_impressions", "true_clicks"],
+      ["true_clicks", "true_conversions"],
+      ["true_conversions", "reported_telemetry"],
+      ["remaining_budget_availability", "Spend_true_ct"],
+      ["Spend_true_ct", "remaining_budget_availability"]
+    ]
+  },
+  "base_equations": {
+    "epsilon": 1e-09,
+    "bid_floor": 1e-09,
+    "targetable_deal_opportunities": "S_ct * T_ct * D_ct",
+    "budget_availability": "1 if RB_ct > 0 else 0",
+    "auction_entries": "targetable_deal_opportunities * A_ct * P_ct",
+    "win_probability": "sigmoid(log(B_ct + epsilon) - log(C_ct + epsilon) + campaign_effect_ct)",
+    "campaign_effect": "For each bound baseline interval, logit(clamp(W_base_ct,1e-6,1-1e-6)) - log(B_base_ct+epsilon) + log(C_base_ct+epsilon); held fixed for its faulted counterfactual.",
+    "rendered_delivery_probability": "clamp(W_ct * R_ct, 0, 1)",
+    "true_impressions": "common-random-number binomial count draw from integer auction entries and rendered_delivery_probability",
+    "true_clicks": "common-random-number binomial count draw from I_true_ct and clamp(CTR_ct,0,1)",
+    "true_conversions": "common-random-number binomial count draw from Click_true_ct and clamp(CVR_ct,0,1)",
+    "true_spend": "min(RB_ct, I_true_ct * max(B_ct,0) / 1000) under the frozen first-price BAT/FPA cost convention",
+    "remaining_budget_update": "max(0, RB_ct - Spend_true_ct)",
+    "probability_bounds": "Every probability is clamped to [0,1] before a draw.",
+    "count_bounds": "Every count is a finite nonnegative integer.",
+    "cost_bounds": "Every monetary value is finite and nonnegative.",
+    "common_random_numbers": "Baseline and faulted counterfactual use identical named supply, targeting, deal, pacing, auction, render, click, and conversion uniform variates for campaign and interval."
+  },
+  "severity_contract": {
+    "interpretation": "A severity value perturbs its causal node; it is not a target impression-loss percentage.",
+    "grid": [0.3, 0.324, 0.348, 0.372, 0.396, 0.42, 0.444, 0.468, 0.492, 0.516, 0.54, 0.564, 0.588, 0.612, 0.636, 0.66, 0.684, 0.708, 0.732, 0.756],
+    "strictly_between_zero_and_one": true,
+    "equalized_outcome_tuning_prohibited": true
+  },
+  "fault_transformations": [
+    {
+      "label": "BUDGET_EXHAUSTION",
+      "node": "remaining_budget_availability",
+      "operation": "At t0 only, RB_fault=max(0,RB_base*(1-s)); thereafter RB_fault(t+1)=max(0,RB_fault(t)-Spend_fault(t)); A_fault=1 iff RB_fault>0.",
+      "duration_behavior": "The shock is one-time; recursive state and exhaustion persist through the 96-interval window.",
+      "direct_impression_multiplier": false,
+      "allocation_eligibility": "Baseline projected spend over the 96-interval window must exceed shocked remaining budget at onset; otherwise fail closed if no source qualifies.",
+      "assertions": ["pacing_policy_unchanged", "eventual_A_zero", "spend_zero_after_exhaustion", "onset_is_shock_not_zero_crossing"]
+    },
+    {
+      "label": "PACING_THROTTLE",
+      "node": "pacing_participation",
+      "operation": "P_fault=clamp(P_base*(1-s),0,1); RB has no onset shock and follows the faulted-spend recursion.",
+      "duration_behavior": "Reduced participation is constant through all 96 intervals.",
+      "direct_impression_multiplier": false,
+      "allocation_eligibility": "RB_fault remains strictly positive for all 96 scoring intervals and P_base is positive, so P_fault<P_base.",
+      "assertions": ["initial_RB_unchanged", "RB_positive_through_window", "not_relabelled_if_later_exhausted"]
+    },
+    {
+      "label": "UNDER_BIDDING",
+      "node": "effective_bid",
+      "operation": "B_fault=max(bid_floor,B_base*(1-s)); recompute W through the frozen auction equation.",
+      "duration_behavior": "Perturbed bid is constant relative to its baseline value through all 96 intervals.",
+      "direct_impression_multiplier": false,
+      "allocation_eligibility": "B_base is finite and strictly positive.",
+      "assertions": ["competition_unchanged", "win_probability_recomputed"]
+    },
+    {
+      "label": "COMPETITION_SHOCK",
+      "node": "auction_competition",
+      "operation": "C_fault=C_base/(1-s); recompute W through the frozen auction equation.",
+      "duration_behavior": "Perturbed competition is constant relative to baseline through all 96 intervals.",
+      "direct_impression_multiplier": false,
+      "allocation_eligibility": "C_base is finite and strictly positive and every severity is below one.",
+      "assertions": ["campaign_bid_unchanged", "win_probability_recomputed"]
+    },
+    {
+      "label": "SUPPLY_COLLAPSE",
+      "node": "available_supply_opportunity",
+      "operation": "S_fault=S_base*(1-s); recompute every downstream variable with common random numbers.",
+      "duration_behavior": "Perturbation applies for all 96 intervals.",
+      "direct_impression_multiplier": false,
+      "allocation_eligibility": "The baseline fault window contains strictly positive aggregate supply.",
+      "assertions": ["targeting_unchanged_before_recomputation", "downstream_recomputed"]
+    },
+    {
+      "label": "DEAL_ELIGIBILITY_FAILURE",
+      "node": "private_deal_matching_eligibility",
+      "operation": "D_fault=D_base*(1-s); recompute every downstream variable with common random numbers.",
+      "duration_behavior": "Perturbation applies for all 96 intervals.",
+      "direct_impression_multiplier": false,
+      "allocation_eligibility": "The baseline window has a strictly positive auditable deal-eligible component; fail closed if no source qualifies.",
+      "assertions": ["no_policy_creative_eligibility_fault", "deal_baseline_positive"]
+    },
+    {
+      "label": "TARGETING_RESTRICTION",
+      "node": "audience_targeting_reach",
+      "operation": "T_fault=T_base*(1-s); recompute every downstream variable with common random numbers.",
+      "duration_behavior": "Perturbation applies for all 96 intervals.",
+      "direct_impression_multiplier": false,
+      "allocation_eligibility": "The baseline window contains strictly positive targetable reach.",
+      "assertions": ["supply_unchanged_before_recomputation", "targeting_telemetry_consistent"]
+    },
+    {
+      "label": "PERFORMANCE_REGIME_SHIFT",
+      "node": "downstream_click_conversion_performance",
+      "operation": "CTR_fault=CTR_base*(1-s) and CVR_fault=CVR_base*(1-s); true impressions are unchanged.",
+      "duration_behavior": "Perturbation applies for all 96 intervals.",
+      "direct_impression_multiplier": false,
+      "allocation_eligibility": "Baseline CTR and CVR are finite probabilities; zero baselines remain valid weakly identifiable incidents.",
+      "assertions": ["true_impressions_unchanged", "D0_nonidentifiability_permitted"]
+    },
+    {
+      "label": "TELEMETRY_CORRUPTION",
+      "node": "telemetry_reporting_integrity",
+      "operation": "Apply the telemetry_corruption_contract after all latent causal outcomes; no latent variable changes.",
+      "duration_behavior": "Reporting undercount applies for all 96 intervals.",
+      "direct_impression_multiplier": false,
+      "allocation_eligibility": "At least one affected latent count or spend value is positive in the baseline window.",
+      "assertions": ["latent_delivery_unchanged", "latent_performance_unchanged", "no_nan_injection", "no_new_detector_feature"]
+    }
+  ],
+  "telemetry_corruption_contract": {
+    "affected_integer_channels": ["available_supply", "eligible_requests", "submitted_bids", "wins", "impressions", "clicks", "conversions"],
+    "affected_numeric_channels": ["actual_spend"],
+    "integer_rounding": "floor(true_value*(1-s)) and cast to nonnegative integer",
+    "numeric_rounding": "true_value*(1-s), retained as finite nonnegative numeric value",
+    "recomputed_rates": {
+      "win_rate": "reported wins / max(reported submitted_bids,1)",
+      "ctr": "reported clicks / max(reported impressions,1)",
+      "cvr": "reported conversions / max(reported clicks,1)"
+    },
+    "unchanged_reported_controls": ["avg_bid", "market_price", "target_spend", "remaining_budget", "pacing_multiplier", "deal_match_rate", "targeting_coverage"],
+    "latent_ground_truth_preserved": true,
+    "nan_injection": false,
+    "telemetry_corruption_indicator": "ground_truth_only_not_detector_visible",
+    "detector_feature_added": false
+  },
+  "duration_contract": {
+    "interval_minutes": 15,
+    "intervals": 96,
+    "duration_minutes": 1440,
+    "constant_severity": true,
+    "ramp_up": false,
+    "recovery_inside_window": false,
+    "baseline_restored_after_window": true,
+    "scoring_window_matches_fault_window": true,
+    "budget_shock_once_at_onset": true,
+    "pacing_reduction_entire_window": true
+  },
+  "temporal_isolation_contract": {
+    "source_artifact": "artifacts/telemetry/normal_twin.parquet",
+    "source_manifest": "artifacts/manifests/normal_twin.json",
+    "source_roles_for_maximum": ["train", "calibration"],
+    "source_timestamp_unit": "integer seconds from synthetic UTC origin",
+    "synthetic_utc_origin": "2026-01-05T00:00:00Z",
+    "auditable_maximum_rule": "Verify the maximum timestamp over bound train and calibration rows from the source artifact whose hash is bound by the v9 lock; the tracked generator independently implies offset 2418300 for 28 days at 15-minute intervals.",
+    "tracked_expected_maximum_offset_seconds": 2418300,
+    "guard_gap_complete_days": 7,
+    "validation_start_rule": "First UTC Monday at 00:00:00 occurring no earlier than maximum bound train/calibration absolute timestamp plus exactly seven complete 24-hour days.",
+    "interval_minutes": 15,
+    "validation_days": 28,
+    "campaign_namespace": "e1v2-validation-v10- plus deterministic SHA-256-derived identifier",
+    "campaign_disjoint": true,
+    "trajectory_identity_disjoint": true,
+    "row_reuse_prohibited": true,
+    "seed_stream_reuse_prohibited": true,
+    "preprocessing_fit_reuse_prohibited": true,
+    "normalization_statistic_reuse_prohibited": true,
+    "learned_imputation_reuse_prohibited": true,
+    "guard_gap_role": "none"
+  },
+  "population_specification": {
+    "campaigns": 120,
+    "days": 28,
+    "interval_minutes": 15,
+    "intervals_per_campaign": 2688,
+    "total_rows": 322560,
+    "single_fault_per_campaign": true,
+    "master_seed": 2026090101,
+    "derived_seeds": {
+      "validation_construction": 3033218192,
+      "fault_assignment": 795248930,
+      "bootstrap_ci": 1892406952,
+      "campaign_order": 97066502
+    },
+    "onset_rule": "Preserve SHA256('ad-diag:e1-v2:fault:v1\\0'+fault-assignment-seed+'\\0'+campaign-index); onset=1344+big-endian digest[0:2] modulo 672.",
+    "onset_minimum": 1344,
+    "onset_maximum_exclusive": 2016
+  },
+  "incident_allocation_contract": {
+    "materialization_deferred_until_authorized_constructor": true,
+    "allocation_uses_detector_outputs": false,
+    "slot_order": "Apply NumPy PCG64 campaign-order seed to a permutation of abstract campaign indices 0..119.",
+    "cause_assignment": "In permuted slot order, assign canonical label at slot modulo 9.",
+    "cause_counts": {
+      "BUDGET_EXHAUSTION": 14,
+      "PACING_THROTTLE": 14,
+      "UNDER_BIDDING": 14,
+      "COMPETITION_SHOCK": 13,
+      "SUPPLY_COLLAPSE": 13,
+      "DEAL_ELIGIBILITY_FAILURE": 13,
+      "TARGETING_RESTRICTION": 13,
+      "PERFORMANCE_REGIME_SHIFT": 13,
+      "TELEMETRY_CORRUPTION": 13
+    },
+    "remainder_rule": "The first three canonical labels receive the three unavoidable extra campaigns.",
+    "severity_assignment": "In permuted slot order, severity index=(slot*7) modulo 20; each severity appears exactly six times.",
+    "severity_count_each": 6,
+    "onset_assignment": "Use the frozen digest onset rule on the original abstract campaign index.",
+    "duration_intervals": 96,
+    "seed_namespace": "ad-diag:e1-v2:v10:<purpose>:<abstract-campaign-index>",
+    "source_selection": "For each preassigned label and severity, deterministically select from the model-blind eligible baseline source pool using the validation-construction seed; generate fresh trajectory identity and fresh named random streams.",
+    "failure_policy": "Fail closed if any preassigned slot has no baseline source satisfying its model-blind allocation eligibility rule.",
+    "joint_balance_goal": "Marginal cause and marginal severity counts are fixed independently; no outcome balancing or detector-based reassignment."
+  },
+  "observability_contract": {
+    "detector_visible_fields": ["timestamp", "campaign_archetype", "available_supply", "eligible_requests", "submitted_bids", "wins", "impressions", "avg_bid", "market_price", "win_rate", "target_spend", "actual_spend", "remaining_budget", "pacing_multiplier", "deal_match_rate", "targeting_coverage", "clicks", "conversions", "ctr", "cvr"],
+    "detector_hidden_ground_truth": ["canonical_cause_label", "causal_node", "fault_onset", "fault_end_exclusive", "severity", "I_true", "Click_true", "Conversion_true", "Spend_true", "RB_true", "A_true", "named_random_stream_ids", "telemetry_corruption_indicator"],
+    "raw_campaign_id_predictive_feature": false,
+    "future_information_feature": false,
+    "target_or_label_feature": false,
+    "D0_visible_contract": "Chronologically ordered reported impressions and their past-only lagged values; no fault metadata.",
+    "performance_fault_can_be_nonidentifiable_to_D0": true,
+    "telemetry_truth_uses_latent_delivery": true
+  },
+  "evaluation_scope": {
+    "confirmatory_primary": {
+      "family": "D0",
+      "candidate_identity": "9ddd9d03b35d18eae36db79e48cb1a0ea02ea19df37a98c8fe1aada13466136a",
+      "parameters": {"ratio": 0.65, "window": 96, "consecutive": 2},
+      "all_nine_causes_in_recall_denominator": true,
+      "acceptance_gates_unchanged": true,
+      "tuning_fitting_calibration_selection_prohibited": true,
+      "status_rule": "Only this primary determines E1-v2 PASS or ITERATE; negative results remain valid."
+    },
+    "descriptive_family_analysis": {
+      "families": ["D0", "D1", "D2", "D3", "D4", "D5"],
+      "exactly_one_locked_representative_each": true,
+      "can_replace_primary": false,
+      "can_change_pass_iterate": false,
+      "validation_driven_ensemble": false,
+      "threshold_adjustment": false,
+      "metrics": ["cause_by_family_recall", "false_alarms_per_campaign_day", "median_delay", "mean_delay", "observability_limitations", "failure_modes"]
+    }
+  },
+  "ground_truth_schema": {
+    "required_fields": ["campaign_identity", "causal_node", "canonical_cause_label", "fault_onset", "fault_end_exclusive", "severity", "I_true", "reported_impressions", "Click_true", "reported_clicks", "Conversion_true", "reported_conversions", "Spend_true", "reported_actual_spend", "RB_true", "A_true", "affected_telemetry_channels", "detector_visible_fields", "detector_hidden_fields", "named_random_stream_ids"],
+    "ground_truth_never_detector_feature": true,
+    "telemetry_corruption_truth_basis": "latent delivery and performance",
+    "performance_health_distinct_from_delivery_health": true
+  },
+  "measurement_contract": {
+    "false_alarm_exposure": "Only clean pre-onset intervals and the clean post-fault intervals after baseline restoration are exposure; the 96 known fault intervals are excluded.",
+    "false_alarm_denominator": "Sum clean exposure intervals across campaigns divided by 96 intervals per campaign-day.",
+    "delay_origin": "Frozen causal onset t0.",
+    "detected_delay": "First qualifying alert interval minus t0 within [0,95].",
+    "undetected_censoring": "For aggregate censored-delay summaries use 96 intervals and separately record detected=false.",
+    "median_detected_delay": "Median over detected incidents only, accompanied by detection count and censored-delay summary."
+  },
+  "statistical_reporting_contract": {
+    "confirmatory_metrics": ["macro_recall_across_nine_causes", "micro_recall_across_incidents", "cause_specific_recall", "severity_specific_recall", "false_alarms_per_clean_campaign_day", "median_detected_delay", "censored_delay_summary"],
+    "confidence_intervals": "Campaign-cluster bootstrap percentile 95% intervals.",
+    "bootstrap_seed": 1892406952,
+    "bootstrap_replicates": 2000,
+    "cluster_unit": "validation campaign",
+    "missing_detection_handling": "detected=false; delay=96 only for censored aggregate, never represented as a detected delay",
+    "zero_event_slice_handling": "Report NOT_ESTIMABLE; do not impute recall.",
+    "post_access_confirmatory_additions_prohibited": true,
+    "descriptive_labels_required": true
+  },
+  "public_evidence": [
+    {
+      "authority": "IAB Tech Lab",
+      "title": "OpenRTB 2.6",
+      "url": "https://iabtechlab.com/wp-content/uploads/2022/04/OpenRTB-2-6_FINAL.pdf",
+      "supports": ["impression opportunities", "auction structure", "PMP and deal structure"]
+    },
+    {
+      "authority": "Google Ads Help",
+      "title": "Choose your bid and budget",
+      "url": "https://support.google.com/google-ads/answer/2375454?hl=en",
+      "supports": ["budget constrains spend", "bid affects auction traffic"]
+    },
+    {
+      "authority": "Google Ads Help",
+      "title": "About Targeting and Observation settings",
+      "url": "https://support.google.com/google-ads/answer/7365594",
+      "supports": ["targeting restricts campaign reach"]
+    },
+    {
+      "authority": "scikit-learn",
+      "title": "Common pitfalls and recommended practices: data leakage",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage",
+      "supports": ["fit preprocessing only on permitted training data", "isolate held-out evaluation"]
+    }
+  ],
+  "access_attestations": {
+    "validation_generated": false,
+    "validation_accessed": false,
+    "one_shot_evaluation_started": false,
+    "E10_accessed": false,
+    "E11_accessed": false,
+    "constructor_implemented": false,
+    "evaluator_implemented": false
+  },
+  "block_hashes": {
+    "nine_label_mapping_sha256": "847e6012e1185be764df0f66fc2485c417dede26fc50398b1c42d5a7746bef54",
+    "causal_dag_sha256": "ba26643612bbdcfb8ea1cb2bf85ff7f4b3c77111d0c5ba73a343fb9389f00d0d",
+    "base_equations_sha256": "fc72015b5948c75873984e8e38722dc1d540b560e669249186de85a27f1b17e2",
+    "severity_contract_sha256": "e477d6e197020472a090ba194f6db8ceeee68ce31679cb2b8260608f18bbfe05",
+    "transformation_contract_sha256": "2e8b3ef0e217692706a33d3efd6611027f3abad2a2b28325378582c4fbedad5c",
+    "telemetry_contract_sha256": "ae20f0cdee2f124a7766ad36b23b6521a0950cf2edf96d1cd8e9eb81ae7154c0",
+    "duration_contract_sha256": "08fa160e88e1019463901850d81aef83afcb0cd2b70edd1745f3014173a6451b",
+    "temporal_isolation_sha256": "c2e61730febd7e7416c4d7d591bfb68383209daa89a8aa9c6a14ba514e017d0f",
+    "population_specification_sha256": "294cb0d021614fe8da03ab47b49372cfa136b9e2ff2340bdfe94d717062bb53b",
+    "allocation_contract_sha256": "1e72275637818d10886089fcb268fe2bde79836dbc99f3cab707701b76f6680a",
+    "observability_contract_sha256": "e3820e27ebc63394fd6a178df5e1b7089dc366cf291ba87d029abf5c730a4ac0",
+    "evaluation_scope_sha256": "c8590ea56f89ce1ffa7e2a6246c5ea9c84c17b0c28daf4da59034d3ad65f4ee5",
+    "ground_truth_schema_sha256": "edde0d0a9391a3af179818422084ac000d2dc3254906f34e544f49885f4109ad",
+    "measurement_contract_sha256": "4706788e7c108114fdf3534c0ac37cac216594231e8cbac5761a97603887115f",
+    "statistical_reporting_sha256": "6dbeb45f4e1b80b589e03d4d4f7b15057a445f2a53372b238ceaae595f2a3b82"
+  }
+}

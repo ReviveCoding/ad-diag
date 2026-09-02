@@ -462,10 +462,18 @@ def test_execute_dispatches_real_production_entry(
 def test_dry_run_audit_and_verify_interfaces_do_not_mutate_production_cache(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    assert not v9.CACHE_ROOT.exists()
+    existed = v9.CACHE_ROOT.exists()
+    before = (
+        (
+            sha(v9.LOCK_PATH),
+            sha(v9.RUN_PATH),
+        )
+        if existed
+        else None
+    )
     assert v9.main(["dry-run"]) == 0
     assert v9.main(["verify-amended-protocol"]) == 0
-    assert not v9.CACHE_ROOT.exists()
+    assert v9.CACHE_ROOT.exists() is existed
     audit_names = (
         "inventory_sha256",
         "model_inventory_sha256",
@@ -486,7 +494,9 @@ def test_dry_run_audit_and_verify_interfaces_do_not_mutate_production_cache(
         lambda roots, contract: {"status": "VALID", **dict.fromkeys(audit_names)},
     )
     assert v9.main(["audit-failed-v6"]) == 0
-    assert not v9.CACHE_ROOT.exists()
+    assert v9.CACHE_ROOT.exists() is existed
+    if before is not None:
+        assert (sha(v9.LOCK_PATH), sha(v9.RUN_PATH)) == before
 
 
 def test_stale_installed_runner_is_rejected(
@@ -513,8 +523,15 @@ def test_stale_installed_runner_is_rejected(
         v9.authorize(Options())
 
 
-def test_production_cache_and_protected_outputs_remain_absent() -> None:
-    assert not v9.CACHE_ROOT.exists()
+def test_phase_aware_production_cache_and_protected_outputs() -> None:
+    if v9.CACHE_ROOT.exists():
+        lock = load_json(v9.LOCK_PATH)
+        marker = load_json(v9.RUN_PATH)
+        assert lock["status"] == "COMPLETE"
+        assert marker["status"] == "COMPLETE"
+    else:
+        assert not v9.LOCK_PATH.exists()
+        assert not v9.RUN_PATH.exists()
     for path in (
         v9.ROOT / "data/prepared/e1_v2_validation",
         v9.ROOT / "artifacts/cache/e1_v2/one_shot_ledger.json",
