@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_identifier", "protocol_version", "status", "parent_v13_commit", "frozen_bindings", "failed_v13_provenance", "control_flow_contract", "optimization_contract", "access_attestations"],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "nonempty": {"type": "string", "minLength": 1},
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v9_candidate_lock_sha256", "v9_completion_marker_sha256", "v10_manifest_sha256", "v10_1_manifest_sha256", "v10_1_allocation_sha256", "v10_1_budget_semantics_sha256", "v10_1_no_op_contract_sha256", "v11_execution_manifest_sha256", "v12_execution_manifest_sha256", "v12_record_schema_sha256", "v13_commit", "v13_runner_sha256", "v13_runtime_sha256", "v13_execution_manifest_sha256", "v13_execution_schema_sha256", "v13_population_schema_sha256"],
+      "properties": {
+        "v9_candidate_lock_sha256": {"$ref": "#/$defs/sha256"}, "v9_completion_marker_sha256": {"$ref": "#/$defs/sha256"}, "v10_manifest_sha256": {"$ref": "#/$defs/sha256"}, "v10_1_manifest_sha256": {"$ref": "#/$defs/sha256"}, "v10_1_allocation_sha256": {"$ref": "#/$defs/sha256"}, "v10_1_budget_semantics_sha256": {"$ref": "#/$defs/sha256"}, "v10_1_no_op_contract_sha256": {"$ref": "#/$defs/sha256"}, "v11_execution_manifest_sha256": {"$ref": "#/$defs/sha256"}, "v12_execution_manifest_sha256": {"$ref": "#/$defs/sha256"}, "v12_record_schema_sha256": {"$ref": "#/$defs/sha256"}, "v13_commit": {"$ref": "#/$defs/commit"}, "v13_runner_sha256": {"$ref": "#/$defs/sha256"}, "v13_runtime_sha256": {"$ref": "#/$defs/sha256"}, "v13_execution_manifest_sha256": {"$ref": "#/$defs/sha256"}, "v13_execution_schema_sha256": {"$ref": "#/$defs/sha256"}, "v13_population_schema_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "failed": {
+      "type": "object", "additionalProperties": false,
+      "required": ["attempt_status", "failure_class", "exception_type", "exception_message", "partial_staging_generated", "partial_staging_inspected", "validation_performance_observed", "production_population_published", "completion_manifest_published", "exact_family_observed"],
+      "properties": {
+        "attempt_status": {"const": "FAILED_BEFORE_PUBLICATION"}, "failure_class": {"const": "ALL_FAMILY_PREALLOCATION_NO_OP_CHECK_OMITTED"}, "exception_type": {"const": "ValueError"}, "exception_message": {"const": "delivery fault is a causal no-op"}, "partial_staging_generated": {"const": true}, "partial_staging_inspected": {"const": false}, "validation_performance_observed": {"const": false}, "production_population_published": {"const": false}, "completion_manifest_published": {"const": false}, "exact_family_observed": {"const": false}
+      }
+    }
+  },
+  "properties": {
+    "protocol_identifier": {"const": "ad-diag-e1-v2-validation-execution-v14"}, "protocol_version": {"const": "v14"}, "status": {"const": "FROZEN"}, "parent_v13_commit": {"const": "b22e95cf82071e755b6a75b2b2eb98df8065a692"},
+    "frozen_bindings": {"$ref": "#/$defs/bindings"}, "failed_v13_provenance": {"$ref": "#/$defs/failed"},
+    "control_flow_contract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["scientific_semantics_changed", "candidate_order", "attempt_limit", "preallocation_scope", "preallocation_predicate", "budget_predicate", "telemetry_predicate", "ineligible_action", "unexpected_error_action", "detector_outputs_used", "validation_performance_used"],
+      "properties": {
+        "scientific_semantics_changed": {"const": false}, "candidate_order": {"$ref": "#/$defs/nonempty"}, "attempt_limit": {"const": 100000},
+        "preallocation_scope": {"const": ["BUDGET_EXHAUSTION", "PACING_THROTTLE", "UNDER_BIDDING", "COMPETITION_SHOCK", "SUPPLY_COLLAPSE", "DEAL_ELIGIBILITY_FAILURE", "TARGETING_RESTRICTION", "PERFORMANCE_REGIME_SHIFT", "TELEMETRY_CORRUPTION"]},
+        "preallocation_predicate": {"$ref": "#/$defs/nonempty"}, "budget_predicate": {"$ref": "#/$defs/nonempty"}, "telemetry_predicate": {"$ref": "#/$defs/nonempty"}, "ineligible_action": {"$ref": "#/$defs/nonempty"}, "unexpected_error_action": {"$ref": "#/$defs/nonempty"}, "detector_outputs_used": {"const": false}, "validation_performance_used": {"const": false}
+      }
+    },
+    "optimization_contract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["semantic_change", "trajectory_prefix", "immutable_metadata_cache", "publication_records_changed"],
+      "properties": {"semantic_change": {"const": false}, "trajectory_prefix": {"$ref": "#/$defs/nonempty"}, "immutable_metadata_cache": {"$ref": "#/$defs/nonempty"}, "publication_records_changed": {"const": false}}
+    },
+    "access_attestations": {
+      "type": "object", "additionalProperties": false,
+      "required": ["production_validation_generated", "partial_staging_generated", "validation_records_inspected", "validation_evaluated", "one_shot_ledger_created", "E10_accessed", "E11_accessed"],
+      "properties": {"production_validation_generated": {"const": false}, "partial_staging_generated": {"const": true}, "validation_records_inspected": {"const": false}, "validation_evaluated": {"const": false}, "one_shot_ledger_created": {"const": false}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}}
+    }
+  }
+}

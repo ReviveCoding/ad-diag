@@ -1,0 +1,64 @@
+{
+  "protocol_identifier": "ad-diag-e1-v2-validation-execution-v14",
+  "protocol_version": "v14",
+  "status": "FROZEN",
+  "parent_v13_commit": "b22e95cf82071e755b6a75b2b2eb98df8065a692",
+  "frozen_bindings": {
+    "v9_candidate_lock_sha256": "5e02396ed44760212a474807626bc3acb01eb2fe58e2d9f101519da77a0c350a",
+    "v9_completion_marker_sha256": "f77d486941f93a57f5427705527043ab084d2183d8880497c8c6d4d48b73bdd6",
+    "v10_manifest_sha256": "20b99afb8ae4b940cd0c6c04f9e004c7f3b703e238b6ad252f1c3a4fe6db697c",
+    "v10_1_manifest_sha256": "be5986eced86f5710362432f671c452750a62bf31e49324da393b96a8e5060a6",
+    "v10_1_allocation_sha256": "451285766f652e33682049eb8187e2e4e3f91d550fe73e6ab6713a15f016b92b",
+    "v10_1_budget_semantics_sha256": "f167c6520f19a778290c06576022d217cf3d64d6dc95c9be35f862f744e03862",
+    "v10_1_no_op_contract_sha256": "455b100ebf079b9840fd745e143e09d8aa028b2b586367eeb3136f6d2ac40d12",
+    "v11_execution_manifest_sha256": "9b74f496a41f7a9357c487acea4cafbb4a64c7b34144958b462d43957f79351d",
+    "v12_execution_manifest_sha256": "ced486c685ec98861aaa142ab4870a02bf155f8746d1a6a05f3f40e89d6eec1e",
+    "v12_record_schema_sha256": "042fbb5c08bbee8a2809973bae2996766ab548d83367171d839dbcd66fe77a91",
+    "v13_commit": "b22e95cf82071e755b6a75b2b2eb98df8065a692",
+    "v13_runner_sha256": "d8536b4c904162f6131db452931d7eb98f05038be960c80d4bc04311276853c3",
+    "v13_runtime_sha256": "06298518efed1630b093f8fed1c3189e5931e2c0683ae8a18cdfbacb0bc9073e",
+    "v13_execution_manifest_sha256": "5a7326ab7261bbc170ab0f7d3d3508dc7a4896bd88bd47d39825635f75125030",
+    "v13_execution_schema_sha256": "03bfadce11d195996a3949929763ea9828df2be6c1da585494a944a0ec0e5e9e",
+    "v13_population_schema_sha256": "303ada23cb2ccc17a8056eec2409d9b2fa0e8108586a95d6bb31c41b9c456176"
+  },
+  "failed_v13_provenance": {
+    "attempt_status": "FAILED_BEFORE_PUBLICATION",
+    "failure_class": "ALL_FAMILY_PREALLOCATION_NO_OP_CHECK_OMITTED",
+    "exception_type": "ValueError",
+    "exception_message": "delivery fault is a causal no-op",
+    "partial_staging_generated": true,
+    "partial_staging_inspected": false,
+    "validation_performance_observed": false,
+    "production_population_published": false,
+    "completion_manifest_published": false,
+    "exact_family_observed": false
+  },
+  "control_flow_contract": {
+    "scientific_semantics_changed": false,
+    "candidate_order": "ascending frozen validation-only ordinal",
+    "attempt_limit": 100000,
+    "preallocation_scope": ["BUDGET_EXHAUSTION", "PACING_THROTTLE", "UNDER_BIDDING", "COMPETITION_SHOCK", "SUPPLY_COLLAPSE", "DEAL_ELIGIBILITY_FAILURE", "TARGETING_RESTRICTION", "PERFORMANCE_REGIME_SHIFT", "TELEMETRY_CORRUPTION"],
+    "preallocation_predicate": "Generate the deterministic prefix through the frozen 96-interval fault window and require the already-frozen cause-specific eligibility and causal no-op rules before acceptance.",
+    "budget_predicate": "Additionally replay the frozen baseline spend and interval-start RB window and apply v10.1 budget_exhaustion_eligible exactly.",
+    "telemetry_predicate": "Require a reporting-only change in at least one frozen detector-visible channel while baseline/fault latent counts remain identical.",
+    "ineligible_action": "Permanently reject the candidate and advance to the next unused ordinal for the same frozen cell.",
+    "unexpected_error_action": "Fail closed; only exact frozen ineligibility outcomes cause rejection sampling.",
+    "detector_outputs_used": false,
+    "validation_performance_used": false
+  },
+  "optimization_contract": {
+    "semantic_change": false,
+    "trajectory_prefix": "Pre-allocation materializes only intervals 0 through fault_end_exclusive because later intervals cannot affect the frozen eligibility decision.",
+    "immutable_metadata_cache": "The validated v10 detector-hidden-field tuple is cached once per process instead of reloading and revalidating the same immutable manifest for every record.",
+    "publication_records_changed": false
+  },
+  "access_attestations": {
+    "production_validation_generated": false,
+    "partial_staging_generated": true,
+    "validation_records_inspected": false,
+    "validation_evaluated": false,
+    "one_shot_ledger_created": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  }
+}
