@@ -1,0 +1,123 @@
+{
+  "protocol_identifier": "ad-diag-e1-v2-terminal-archive-v17",
+  "protocol_version": "v17",
+  "status": "FROZEN",
+  "parent_v16_commit": "96faff6bd0b9f787f0128d7383fe4aa0b8488218",
+  "immutable_terminal": {
+    "evaluated_head": "96faff6bd0b9f787f0128d7383fe4aa0b8488218",
+    "run_identity": "a1bf5597982c670b6274f39aa4ab4752479a92f7dea8b20b738fcfcddd6b6c80",
+    "disposition": "ITERATE",
+    "validation_access_count": 1,
+    "claim_sha256": "de69fd1d15fdaafc1d30e56b7f92e0e66098fb2a2ee47955fa7460c318a48415",
+    "accessed_sha256": "0d6b40804e2a3e43995661334298b73f4f0129a96f30158ba19fb43c2120376d",
+    "complete_sha256": "451c3547559187ffa0b643ac269151ef342912b009a672cb71410b46eddae3f5",
+    "result_sha256": "8f402554db1ab1a5230f6754a6a6fc1acd253f0cbfc8dc8d4dada5d17fc7151f",
+    "candidate_lock_sha256": "5e02396ed44760212a474807626bc3acb01eb2fe58e2d9f101519da77a0c350a",
+    "population_manifest_sha256": "7cf355c278b05c74a5e2223e3900e8c6d041275cc0e132f8f709e5d49a44f89f"
+  },
+  "metric_archive": {
+    "authoritative_path": "artifacts/experiments/E1_v2/result.json",
+    "result_schema_sha256": "09d89298f591e2701c3b8d39f3765f97eb926f7687d40b985820332abc3f4590",
+    "family_results_sha256": "4bdd4c05eaa406df61e01721cec5ec83834f62937df33b24343773394c49b0f8",
+    "per_family_sha256": {
+      "D0": "6eef7bd94e1a6b4821f6ddb11361ec18203252f7b3f59802aa2f5ef29ca501f0",
+      "D1": "549282ac9f67889473beb757b4e509daea5dda8842eb2c3101bdc5db37da5c19",
+      "D2": "384c23027dc556531286e9d5f89b5a5d085d37a78d11ab83e9d9082b47a87a48",
+      "D3": "96ec7d8309b0ecb85a444d6e7df63e905fc66b9c2b14d6d44cd30b458d7c635e",
+      "D4": "df0aaa307ec311ed6c55819890c0298fb5a0f7e872b0765dfe85133e4d0fcb7d",
+      "D5": "6e3bebeb133cc536c520649182147f04781dda3eac4717bd42282809f82428bd"
+    },
+    "covered_fields": [
+      "aggregate_metrics",
+      "cause_specific_recall",
+      "severity_specific_recall",
+      "bootstrap_95pct",
+      "false_alarm_counts_and_exposure",
+      "detected_and_censored_delay",
+      "acceptance_gates",
+      "candidate_parameters_and_seeds"
+    ]
+  },
+  "source_identities": {
+    "detectors_sha256": "86bf546cd7323d663fc018374d706293c97505e189acd0dfee10f86c31caf855",
+    "feature_constructor_sha256": "bd60eb613c83d5357e38aa5f583c1269f532163fec29247022f156eb67a93d7d",
+    "calibration_runner_sha256": "7ec4f45cf11c9beda883c3a060b642b9ef34cea3984d36bd84b068a273820876",
+    "quantile_policy_runner_sha256": "848633bc047101aa3b660b0063e76a6e7d7118f63dd49afbff312598cdf44456",
+    "evaluation_runtime_sha256": "570df1c8f6cfc8b03226344e94dc63f66e328a54f9dff5456f943b4dcb6fcf30",
+    "v16_runner_sha256": "e8cfe1d96097f825b3b802d7e4696e509ce3e28fddda97223f829fb7eb5dc7d4",
+    "v16_runtime_sha256": "b7216807051f2c34c0aafa0950e79aa725e861b0f01303ff9cbbb67177e6665a",
+    "feature_schema_sha256": "7315f55af1d8d4cd8bd0af4836565c54e01f53a2d7442a1f8ab26813b1d3d6c4",
+    "evaluation_contract_sha256": "3ca0468d25d2f17f4b1367fc1928f651e7a5bbe14f482e6b6692780419bc372f",
+    "calibration_selections_sha256": "8c5515790a2e9905904b6da7f175742320d1f718bc1c7381a18fcd9b61f9c98c"
+  },
+  "detector_contract_audit": {
+    "feature_schema_order_and_hash": "PASS",
+    "training_inference_preprocessing_parity": "PASS",
+    "score_direction_and_scale": "PASS",
+    "threshold_units_and_comparators": "PASS",
+    "missing_and_categorical_encoding": "PASS",
+    "interval_onset_window_delay_alignment": "PASS",
+    "campaign_grouping_and_state_reset": "PASS",
+    "model_loading_and_family_binding": "PASS",
+    "calibration_metric_implementation": "PASS_WITH_PRESPECIFIED_DENOMINATOR_DIFFERENCE",
+    "detector_output_and_label_mapping": "PASS",
+    "cuda_training_cpu_prediction_parity": "PASS"
+  },
+  "confirmed_implementation_defects": [
+    {
+      "identity": "V16_PHASE_STALE_SUMMARY",
+      "scope": "read_only_preflight_summary_only",
+      "description": "v16 verify-evaluation reports ledger/result absence as hard-coded phase-era constants rather than current filesystem state",
+      "affects_detector_outputs": false
+    },
+    {
+      "identity": "V15_TERMINAL_CHAIN_VERIFICATION_GAP",
+      "scope": "read_only_terminal_verification_only",
+      "description": "the inherited result verifier validates claim and COMPLETE objects but omits ACCESS_CLAIMED and full immutable cross-state identity equality",
+      "affects_detector_outputs": false
+    }
+  ],
+  "family_classification": {
+    "D0": "calibration_transfer_failure",
+    "D1": "detector_family_scientific_failure",
+    "D2": "detector_family_scientific_failure",
+    "D3": "detector_family_scientific_failure",
+    "D4": "detector_family_scientific_failure",
+    "D5": "detector_family_scientific_failure"
+  },
+  "classification_basis": {
+    "implementation_defect": "a reproducible evaluator or terminal-integrity divergence from a frozen contract",
+    "calibration_transfer_failure": "a calibration-eligible locked representative fails frozen validation gates without a confirmed score-producing implementation divergence",
+    "detector_family_scientific_failure": "a family already failed calibration eligibility and also fails validation; the evidence does not support an evaluator repair",
+    "insufficient_evidence": "aggregate artifacts cannot identify a more specific causal mechanism without prohibited row-level analysis"
+  },
+  "prospective_e1_v3": {
+    "required": true,
+    "e1_v2_evidence_status": "immutable_historical_evidence_only",
+    "parameter_source": "train_and_calibration_only",
+    "validation_population": "new_campaign_disjoint_population",
+    "validation_seed_policy": "new_prespecified_seed_namespace",
+    "prohibited_design_inputs": [
+      "E1-v2 validation family metrics",
+      "E1-v2 validation cause or severity slices",
+      "E1-v2 validation trajectories",
+      "E1-v2 validation predictions or errors"
+    ],
+    "required_sequence": [
+      "freeze E1-v3 scientific and implementation contracts",
+      "fit and calibrate using train/calibration evidence only",
+      "lock all candidates and thresholds",
+      "construct a fresh campaign-disjoint validation population with new seeds",
+      "perform a separately authorized one-shot evaluation"
+    ]
+  },
+  "access_attestations": {
+    "validation_access_count": 1,
+    "validation_records_opened_by_terminal_audit": false,
+    "validation_errors_inspected": false,
+    "validation_parameters_derived": false,
+    "model_fit_tune_recalibrate_reselect_count": 0,
+    "E10_accessed": false,
+    "E11_accessed": false
+  }
+}

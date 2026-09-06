@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ad-diag.local/schemas/e1-v2-terminal-archive-v17.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_identifier", "protocol_version", "status", "parent_v16_commit", "immutable_terminal", "metric_archive", "source_identities", "detector_contract_audit", "confirmed_implementation_defects", "family_classification", "classification_basis", "prospective_e1_v3", "access_attestations"],
+  "properties": {
+    "protocol_identifier": {"const": "ad-diag-e1-v2-terminal-archive-v17"},
+    "protocol_version": {"const": "v17"},
+    "status": {"const": "FROZEN"},
+    "parent_v16_commit": {"$ref": "#/$defs/commit"},
+    "immutable_terminal": {"$ref": "#/$defs/terminal"},
+    "metric_archive": {"$ref": "#/$defs/metricArchive"},
+    "source_identities": {"type": "object", "minProperties": 10, "additionalProperties": {"$ref": "#/$defs/sha"}},
+    "detector_contract_audit": {"type": "object", "minProperties": 11, "additionalProperties": {"enum": ["PASS", "PASS_WITH_PRESPECIFIED_DENOMINATOR_DIFFERENCE"]}},
+    "confirmed_implementation_defects": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/defect"}},
+    "family_classification": {"$ref": "#/$defs/families"},
+    "classification_basis": {"type": "object", "additionalProperties": false, "required": ["implementation_defect", "calibration_transfer_failure", "detector_family_scientific_failure", "insufficient_evidence"], "properties": {"implementation_defect": {"type": "string"}, "calibration_transfer_failure": {"type": "string"}, "detector_family_scientific_failure": {"type": "string"}, "insufficient_evidence": {"type": "string"}}},
+    "prospective_e1_v3": {"$ref": "#/$defs/plan"},
+    "access_attestations": {"$ref": "#/$defs/access"}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "terminal": {"type": "object", "additionalProperties": false, "required": ["evaluated_head", "run_identity", "disposition", "validation_access_count", "claim_sha256", "accessed_sha256", "complete_sha256", "result_sha256", "candidate_lock_sha256", "population_manifest_sha256"], "properties": {"evaluated_head": {"$ref": "#/$defs/commit"}, "run_identity": {"$ref": "#/$defs/sha"}, "disposition": {"const": "ITERATE"}, "validation_access_count": {"const": 1}, "claim_sha256": {"$ref": "#/$defs/sha"}, "accessed_sha256": {"$ref": "#/$defs/sha"}, "complete_sha256": {"$ref": "#/$defs/sha"}, "result_sha256": {"$ref": "#/$defs/sha"}, "candidate_lock_sha256": {"$ref": "#/$defs/sha"}, "population_manifest_sha256": {"$ref": "#/$defs/sha"}}},
+    "metricArchive": {"type": "object", "additionalProperties": false, "required": ["authoritative_path", "result_schema_sha256", "family_results_sha256", "per_family_sha256", "covered_fields"], "properties": {"authoritative_path": {"const": "artifacts/experiments/E1_v2/result.json"}, "result_schema_sha256": {"$ref": "#/$defs/sha"}, "family_results_sha256": {"$ref": "#/$defs/sha"}, "per_family_sha256": {"type": "object", "additionalProperties": false, "required": ["D0", "D1", "D2", "D3", "D4", "D5"], "properties": {"D0": {"$ref": "#/$defs/sha"}, "D1": {"$ref": "#/$defs/sha"}, "D2": {"$ref": "#/$defs/sha"}, "D3": {"$ref": "#/$defs/sha"}, "D4": {"$ref": "#/$defs/sha"}, "D5": {"$ref": "#/$defs/sha"}}}, "covered_fields": {"type": "array", "minItems": 8, "uniqueItems": true, "items": {"type": "string"}}}},
+    "defect": {"type": "object", "additionalProperties": false, "required": ["identity", "scope", "description", "affects_detector_outputs"], "properties": {"identity": {"type": "string"}, "scope": {"type": "string"}, "description": {"type": "string"}, "affects_detector_outputs": {"const": false}}},
+    "families": {"type": "object", "additionalProperties": false, "required": ["D0", "D1", "D2", "D3", "D4", "D5"], "properties": {"D0": {"const": "calibration_transfer_failure"}, "D1": {"const": "detector_family_scientific_failure"}, "D2": {"const": "detector_family_scientific_failure"}, "D3": {"const": "detector_family_scientific_failure"}, "D4": {"const": "detector_family_scientific_failure"}, "D5": {"const": "detector_family_scientific_failure"}}},
+    "plan": {"type": "object", "additionalProperties": false, "required": ["required", "e1_v2_evidence_status", "parameter_source", "validation_population", "validation_seed_policy", "prohibited_design_inputs", "required_sequence"], "properties": {"required": {"const": true}, "e1_v2_evidence_status": {"const": "immutable_historical_evidence_only"}, "parameter_source": {"const": "train_and_calibration_only"}, "validation_population": {"const": "new_campaign_disjoint_population"}, "validation_seed_policy": {"const": "new_prespecified_seed_namespace"}, "prohibited_design_inputs": {"type": "array", "minItems": 4, "uniqueItems": true, "items": {"type": "string"}}, "required_sequence": {"type": "array", "minItems": 5, "uniqueItems": true, "items": {"type": "string"}}}},
+    "access": {"type": "object", "additionalProperties": false, "required": ["validation_access_count", "validation_records_opened_by_terminal_audit", "validation_errors_inspected", "validation_parameters_derived", "model_fit_tune_recalibrate_reselect_count", "E10_accessed", "E11_accessed"], "properties": {"validation_access_count": {"const": 1}, "validation_records_opened_by_terminal_audit": {"const": false}, "validation_errors_inspected": {"const": false}, "validation_parameters_derived": {"const": false}, "model_fit_tune_recalibrate_reselect_count": {"const": 0}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}}}
+  }
+}
