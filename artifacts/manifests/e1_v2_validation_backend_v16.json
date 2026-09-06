@@ -1,0 +1,58 @@
+{
+  "protocol_identifier": "ad-diag-e1-v2-validation-backend-v16",
+  "protocol_version": "v16",
+  "status": "FROZEN",
+  "parent_v15_commit": "696421da36925fe1623e0f0ac95c7c88e29c58ce",
+  "inherited_v15_identities": {
+    "runner_sha256": "29fcdf1f5a17ab0d67542225e72ae6bd051f9532ce04abfb15d50e9e3b404ffd",
+    "runtime_sha256": "570df1c8f6cfc8b03226344e94dc63f66e328a54f9dff5456f943b4dcb6fcf30",
+    "evaluation_manifest_sha256": "3ca0468d25d2f17f4b1367fc1928f651e7a5bbe14f482e6b6692780419bc372f",
+    "evaluation_schema_sha256": "8594fed9a38a3653c9f200c464727dde03ed5419359510500a066f46da322bef",
+    "ledger_schema_sha256": "af6dfdfd1c5dc25c9f29759909d08ec59173cfcadd4095e4fabe31f9fb646f28",
+    "result_schema_sha256": "09d89298f591e2701c3b8d39f3765f97eb926f7687d40b985820332abc3f4590"
+  },
+  "frozen_validation_identities": {
+    "completion_manifest_sha256": "7cf355c278b05c74a5e2223e3900e8c6d041275cc0e132f8f709e5d49a44f89f",
+    "population_sha256": "a62b5216b590272874ce4ab65c1f6f56561e9686cb85485051271d47394c5537",
+    "inventory_sha256": "4f6b7bfa201527e78fb8fa33a385b8b6eca7878a036dd812e8b6d285139a2b10",
+    "v9_candidate_lock_sha256": "5e02396ed44760212a474807626bc3acb01eb2fe58e2d9f101519da77a0c350a"
+  },
+  "lightgbm_contract": {
+    "version": "4.7.0",
+    "package_sha256": "ebdcaed150dcbec52107d6c0e696031dfd5120c7231d05c9ad5fdf7ce21ff94e",
+    "libpath_module_sha256": "5a330bae64674386a611349a7bb7e505914d05227f63c500c08b1bfb086857cb",
+    "native_library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9",
+    "loaded_identity_source": "lightgbm.libpath._LIB._name",
+    "discovery_identity_source": "lightgbm.libpath._find_lib_path()",
+    "required_discovery_count": 1,
+    "loaded_discovery_agreement": true,
+    "required_location": "repository .venv",
+    "regular_file_only": true,
+    "symlink_components_rejected": true,
+    "prediction_backend": "cpu_native_tree_traversal"
+  },
+  "cuda_contract": {
+    "gpu_name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "cuda_runtime": "12.8",
+    "nccl": "2.26.2",
+    "trained_device_type": "cuda",
+    "gpu_device_id": 0,
+    "num_gpu": 1
+  },
+  "scope": {
+    "defect": "v15 imported a public find_lib_path symbol not exported by the pinned LightGBM layout",
+    "correction": "bind the loaded CDLL path from _LIB._name and require exact agreement with the unique _find_lib_path result",
+    "evaluation_semantics_changed": false,
+    "ledger_ordering_changed": false,
+    "result_schema_semantics_changed": false,
+    "candidate_or_model_changed": false,
+    "population_changed": false
+  },
+  "access_attestations": {
+    "validation_records_accessed": false,
+    "production_ledger_created": false,
+    "production_result_created": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  }
+}

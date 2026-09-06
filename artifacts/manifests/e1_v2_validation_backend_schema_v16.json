@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ad-diag.local/schemas/e1-v2-validation-backend-v16.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_identifier", "protocol_version", "status", "parent_v15_commit", "inherited_v15_identities", "frozen_validation_identities", "lightgbm_contract", "cuda_contract", "scope", "access_attestations"],
+  "properties": {
+    "protocol_identifier": {"const": "ad-diag-e1-v2-validation-backend-v16"},
+    "protocol_version": {"const": "v16"},
+    "status": {"const": "FROZEN"},
+    "parent_v15_commit": {"$ref": "#/$defs/commit"},
+    "inherited_v15_identities": {"type": "object", "additionalProperties": false, "required": ["runner_sha256", "runtime_sha256", "evaluation_manifest_sha256", "evaluation_schema_sha256", "ledger_schema_sha256", "result_schema_sha256"], "properties": {"runner_sha256": {"$ref": "#/$defs/sha"}, "runtime_sha256": {"$ref": "#/$defs/sha"}, "evaluation_manifest_sha256": {"$ref": "#/$defs/sha"}, "evaluation_schema_sha256": {"$ref": "#/$defs/sha"}, "ledger_schema_sha256": {"$ref": "#/$defs/sha"}, "result_schema_sha256": {"$ref": "#/$defs/sha"}}},
+    "frozen_validation_identities": {"type": "object", "additionalProperties": false, "required": ["completion_manifest_sha256", "population_sha256", "inventory_sha256", "v9_candidate_lock_sha256"], "properties": {"completion_manifest_sha256": {"$ref": "#/$defs/sha"}, "population_sha256": {"$ref": "#/$defs/sha"}, "inventory_sha256": {"$ref": "#/$defs/sha"}, "v9_candidate_lock_sha256": {"$ref": "#/$defs/sha"}}},
+    "lightgbm_contract": {"type": "object", "additionalProperties": false, "required": ["version", "package_sha256", "libpath_module_sha256", "native_library_sha256", "loaded_identity_source", "discovery_identity_source", "required_discovery_count", "loaded_discovery_agreement", "required_location", "regular_file_only", "symlink_components_rejected", "prediction_backend"], "properties": {"version": {"const": "4.7.0"}, "package_sha256": {"$ref": "#/$defs/sha"}, "libpath_module_sha256": {"$ref": "#/$defs/sha"}, "native_library_sha256": {"$ref": "#/$defs/sha"}, "loaded_identity_source": {"const": "lightgbm.libpath._LIB._name"}, "discovery_identity_source": {"const": "lightgbm.libpath._find_lib_path()"}, "required_discovery_count": {"const": 1}, "loaded_discovery_agreement": {"const": true}, "required_location": {"const": "repository .venv"}, "regular_file_only": {"const": true}, "symlink_components_rejected": {"const": true}, "prediction_backend": {"const": "cpu_native_tree_traversal"}}},
+    "cuda_contract": {"type": "object", "additionalProperties": false, "required": ["gpu_name", "cuda_runtime", "nccl", "trained_device_type", "gpu_device_id", "num_gpu"], "properties": {"gpu_name": {"const": "NVIDIA GeForce RTX 4090 Laptop GPU"}, "cuda_runtime": {"const": "12.8"}, "nccl": {"const": "2.26.2"}, "trained_device_type": {"const": "cuda"}, "gpu_device_id": {"const": 0}, "num_gpu": {"const": 1}}},
+    "scope": {"type": "object", "additionalProperties": false, "required": ["defect", "correction", "evaluation_semantics_changed", "ledger_ordering_changed", "result_schema_semantics_changed", "candidate_or_model_changed", "population_changed"], "properties": {"defect": {"type": "string"}, "correction": {"type": "string"}, "evaluation_semantics_changed": {"const": false}, "ledger_ordering_changed": {"const": false}, "result_schema_semantics_changed": {"const": false}, "candidate_or_model_changed": {"const": false}, "population_changed": {"const": false}}},
+    "access_attestations": {"type": "object", "additionalProperties": false, "required": ["validation_records_accessed", "production_ledger_created", "production_result_created", "E10_accessed", "E11_accessed"], "properties": {"validation_records_accessed": {"const": false}, "production_ledger_created": {"const": false}, "production_result_created": {"const": false}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}}}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+  }
+}
