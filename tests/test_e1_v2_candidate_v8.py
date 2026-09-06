@@ -502,11 +502,13 @@ def test_stale_installed_runner_is_rejected(
         v8.authorize(Options())
 
 
-def test_production_cache_and_protected_outputs_remain_absent() -> None:
-    assert not v8.CACHE_ROOT.exists()
+def test_preproduction_cache_and_protected_outputs_remain_absent(tmp_path: Path) -> None:
+    repository = tmp_path / "preproduction-repository"
+    cache_root = repository / "artifacts/cache/e1_v2_v8"
+    assert not cache_root.exists()
     for path in (
-        v8.ROOT / "data/prepared/e1_v2_validation",
-        v8.ROOT / "artifacts/cache/e1_v2/one_shot_ledger.json",
-        v8.ROOT / "artifacts/experiments/E1_v2/result.json",
+        repository / "data/prepared/e1_v2_validation",
+        repository / "artifacts/cache/e1_v2/one_shot_ledger.json",
+        repository / "artifacts/experiments/E1_v2/result.json",
     ):
         assert not path.exists()

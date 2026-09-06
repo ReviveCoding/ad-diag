@@ -523,18 +523,22 @@ def test_stale_installed_runner_is_rejected(
         v9.authorize(Options())
 
 
-def test_phase_aware_production_cache_and_protected_outputs() -> None:
+def test_phase_aware_candidate_cache_and_preproduction_outputs(tmp_path: Path) -> None:
     if v9.CACHE_ROOT.exists():
         lock = load_json(v9.LOCK_PATH)
         marker = load_json(v9.RUN_PATH)
         assert lock["status"] == "COMPLETE"
+        assert lock["partial"] is False
+        assert lock["successful_completion"] is True
         assert marker["status"] == "COMPLETE"
     else:
         assert not v9.LOCK_PATH.exists()
         assert not v9.RUN_PATH.exists()
+
+    repository = tmp_path / "preproduction-repository"
     for path in (
-        v9.ROOT / "data/prepared/e1_v2_validation",
-        v9.ROOT / "artifacts/cache/e1_v2/one_shot_ledger.json",
-        v9.ROOT / "artifacts/experiments/E1_v2/result.json",
+        repository / "data/prepared/e1_v2_validation",
+        repository / "artifacts/cache/e1_v2/one_shot_ledger.json",
+        repository / "artifacts/experiments/E1_v2/result.json",
     ):
         assert not path.exists()

@@ -12,6 +12,7 @@ from types import ModuleType, SimpleNamespace
 import pytest
 from jsonschema import Draft202012Validator
 
+from ad_diag import e1_v2_terminal_audit_v17 as terminal_audit
 from ad_diag import e1_v2_validation_v15 as v15
 from ad_diag import e1_v2_validation_v15_runtime as v15_runtime
 from ad_diag import e1_v2_validation_v16 as command
@@ -314,10 +315,28 @@ def test_cli_and_installed_module_surface_only_frozen_operations() -> None:
     assert "--acknowledge-one-shot" in evaluation
 
 
-def test_no_production_ledger_result_or_validation_access() -> None:
+def test_production_evaluation_is_immutable_and_complete() -> None:
     roots = v15_runtime.production_roots(ROOT)
-    assert not roots.ledger.exists()
-    assert not roots.result.exists()
+    verified = terminal_audit.verify_terminal()
+    assert verified == {
+        "status": "VERIFIED",
+        "disposition": "ITERATE",
+        "validation_access_count": 1,
+        "ledger_chain": ["IN_PROGRESS", "ACCESS_CLAIMED", "COMPLETE"],
+        "family_results_sha256": terminal_audit.EXPECTED["family_results_sha256"],
+        "run_identity": "a1bf5597982c670b6274f39aa4ab4752479a92f7dea8b20b738fcfcddd6b6c80",
+        "implementation_defect_count": 2,
+        "validation_records_opened_by_audit": False,
+        "E10_accessed": False,
+        "E11_accessed": False,
+    }
+    complete = roots.ledger.with_name(f"{roots.ledger.name}.complete.json")
+    assert sha(complete) == terminal_audit.EXPECTED["complete_ledger_sha256"]
+    assert sha(roots.result) == terminal_audit.EXPECTED["result_sha256"]
+    assert sha(roots.population_manifest) == terminal_audit.EXPECTED["population_manifest_sha256"]
+    assert sha(roots.candidate_lock) == terminal_audit.EXPECTED["candidate_lock_sha256"]
+    assert not list(roots.ledger.parent.glob(f".{roots.ledger.name}.*.tmp"))
+    assert not list(roots.result.parent.glob(f".{roots.result.name}.*.tmp"))
     source = Path(runtime.__file__).read_text(encoding="utf-8")
     assert "population.jsonl" not in source
     assert "artifacts/experiments/E10" not in source

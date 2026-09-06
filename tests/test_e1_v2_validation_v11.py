@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator, ValidationError
 
+from ad_diag import e1_v2_terminal_audit_v17 as terminal_audit
 from ad_diag import e1_v2_validation_science_v10 as science
 from ad_diag import e1_v2_validation_v11 as v11
 from ad_diag import e1_v2_validation_v11_runtime as runtime
@@ -315,7 +316,8 @@ def test_schemas_are_draft_2020_12_and_reject_invalid_execution() -> None:
         Draft202012Validator(schema).validate(execution)
 
 
-def test_cli_verify_is_read_only_and_no_real_validation_path_is_touched() -> None:
+def test_cli_verify_is_read_only_after_terminal_evaluation() -> None:
+    before = terminal_audit.verify_terminal()
     result = subprocess.run(
         [sys.executable, "-m", "ad_diag.e1_v2_validation_v11", "verify-execution"],
         cwd=ROOT,
@@ -325,6 +327,4 @@ def test_cli_verify_is_read_only_and_no_real_validation_path_is_touched() -> Non
         check=True,
     )
     assert json.loads(result.stdout)["status"] == "FROZEN"
-    assert not (ROOT / "data/prepared/e1_v2_validation").exists()
-    assert not (ROOT / "artifacts/experiments/E10").exists()
-    assert not (ROOT / "artifacts/experiments/E11").exists()
+    assert terminal_audit.verify_terminal() == before
