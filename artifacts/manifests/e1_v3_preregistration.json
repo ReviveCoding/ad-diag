@@ -1,0 +1,170 @@
+{
+  "protocol_identifier": "ad-diag-e1-v3-preregistration-v1",
+  "protocol_version": "e1-v3-v1",
+  "status": "FROZEN",
+  "parent_commit": "f8873d1e7fd0a5dcf0e79cf2f5ae2bf5803f6ffc",
+  "design_evidence": [
+    "campaign-disjoint normal-twin train partition",
+    "campaign-disjoint normal-twin calibration partition",
+    "public AD-DIAG master detector contract",
+    "committed causal past-only trajectory feature definition",
+    "operational cost of missed incidents, false alarms, and four-hour delay",
+    "Wilson and Poisson uncertainty controls fixed before tournament execution"
+  ],
+  "prohibited_design_inputs": [
+    "E1-v2 validation aggregate metrics",
+    "E1-v2 validation cause slices",
+    "E1-v2 validation severity slices",
+    "E1-v2 validation trajectories",
+    "E1-v2 validation predictions",
+    "E1-v2 validation individual errors",
+    "all validation and final partitions"
+  ],
+  "inputs": {
+    "twin_sha256": "6caf05354f62df4f203f8e2d92f7f03f981af73cc8485720b2cc7eb94147b1be",
+    "train": {
+      "role": "train", "rows": 806400, "campaigns": 300,
+      "campaign_ids_sha256": "2cba9600ec78405095811b09910b7613342b0ca04d11f1ff58d0c028e10b2f47",
+      "partition_sha256": "8756d7731a0cbb1e5c623f2daa3fcba0f2875657d2862e6b7cb4698e1a97e41f"
+    },
+    "calibration": {
+      "role": "calibration", "rows": 134400, "campaigns": 50,
+      "campaign_ids_sha256": "f9d9ff21f5a5912315cdd797a548a77b1fb97d9d10f7777aba136582bf3dad3f",
+      "partition_sha256": "2f2376c371e203ef1978e591273910660adf620f6b9bfa71f9360aaeed8ab8a3"
+    }
+  },
+  "feature_schema": {
+    "features": [
+      "lag_1", "lag_4", "lag_96", "lag_672", "rolling_4", "rolling_16",
+      "rolling_96", "hour", "day_of_week", "campaign_archetype", "historical_volume",
+      "historical_ctr", "historical_cvr", "budget_ratio"
+    ],
+    "raw_campaign_id_excluded": true,
+    "future_values_excluded": true,
+    "target_derived_excluded": true
+  },
+  "candidate_program": {
+    "families": {
+      "D0": {
+        "name": "seasonal_naive_residual", "formula": "persistent(actual < ratio * rolling96, window)",
+        "baseline": true, "requires_lightgbm": false,
+        "grid": {"ratio": [0.6, 0.7], "window": [8, 16], "consecutive": [2]}
+      },
+      "D1": {
+        "name": "rolling_median_mad", "formula": "persistent(actual < median_w - multiplier * max(MAD_w,1))",
+        "baseline": true, "requires_lightgbm": false,
+        "grid": {"window": [96, 192], "multiplier": [3.0, 4.0], "consecutive": [2]}
+      },
+      "D2": {
+        "name": "lightgbm_quantile_interval", "formula": "persistent(actual outside [q10,q90])",
+        "baseline": true, "requires_lightgbm": true, "grid": {"consecutive": [2, 3]}
+      },
+      "D3": {
+        "name": "lightgbm_quantile_residual_cusum", "formula": "CUSUM((q50-actual)/max(q50-q10,1), drift, threshold)",
+        "baseline": true, "requires_lightgbm": true, "grid": {"drift": [0.25], "threshold": [5.0, 8.0]}
+      },
+      "D4": {
+        "name": "lightgbm_quantile_residual_ewma", "formula": "EWMA((q50-actual)/max(q50-q10,1), alpha, threshold)",
+        "baseline": true, "requires_lightgbm": true, "grid": {"alpha": [0.05, 0.1], "threshold": [2.5]}
+      },
+      "D5": {
+        "name": "pelt_change_point", "formula": "PELT((rolling96-actual)/max(rolling96,1), penalty, min_size)",
+        "baseline": true, "requires_lightgbm": false, "grid": {"penalty": [4.0, 8.0], "min_size": [8]}
+      },
+      "D6": {
+        "name": "scaled_prediction_interval", "formula": "persistent(actual outside q50 +/- interval_scale * quantile_half_width)",
+        "baseline": false, "requires_lightgbm": true, "grid": {"interval_scale": [1.0, 1.25], "consecutive": [2]}
+      },
+      "D7": {
+        "name": "calibrated_score_fusion", "formula": "persistent(vote(D0,D1,D2,D3) >= votes_required)",
+        "baseline": false, "requires_lightgbm": true, "grid": {"votes_required": [2, 3], "consecutive": [2]}
+      }
+    },
+    "model_configurations": [
+      {
+        "boosting_rounds": 64, "learning_rate": 0.05, "num_leaves": 31,
+        "seed": 2026090601,
+        "identity": "02a1f8cf251c7efa568abd1e683fed3095f2fe41521a9c9969283c4ed98d07c9"
+      }
+    ],
+    "candidate_count": 20,
+    "model_seeds": [2026090601],
+    "search_budget": {
+      "candidate_evaluations_max": 20,
+      "lightgbm_training_configurations_max": 1,
+      "quantile_models_per_configuration": 3,
+      "gpu_concurrency": 1,
+      "calibration_campaigns": 50
+    },
+    "calibration_fault_contract": {
+      "source": "calibration_partition_only",
+      "onset_formula": "1344 + campaign_sorted_index mod 24",
+      "severity_formula": "0.30 + 0.012 * (campaign_sorted_index mod 40)",
+      "duration_intervals": 96,
+      "purpose": "finite detector eligibility and selection only"
+    }
+  },
+  "eligibility_gates": {
+    "event_recall_min": 0.9,
+    "false_alarms_per_campaign_day_max": 0.25,
+    "median_delay_intervals_max": 96,
+    "recall_wilson_lower_95_min": 0.8,
+    "false_alarm_rate_upper_95_max": 0.35,
+    "minimum_severity_slice_recall": 0.8
+  },
+  "selection_rule": {
+    "family_rule": "eligible: median delay, mean delay, false alarms, p95 latency, identity",
+    "primary_rule": "same lexicographic rule over eligible family representatives",
+    "fallback_rule": "maximum recall, false alarms, delay, compute, identity",
+    "tie_breaker": "ascending canonical candidate identity"
+  },
+  "acceptance_gates": {
+    "event_recall_min": 0.9,
+    "false_alarms_per_campaign_day_max": 0.25,
+    "median_delay_intervals_max": 96,
+    "cause_macro_recall_min": 0.85,
+    "minimum_cause_recall": 0.7,
+    "minimum_severity_recall": 0.7,
+    "recall_cluster_bootstrap_lower_95_min": 0.8,
+    "false_alarm_rate_upper_95_max": 0.35
+  },
+  "validation_population": {
+    "seed_namespace": "AD_DIAG_E1_V3_VALIDATION_20260906",
+    "campaigns": 270,
+    "fault_campaigns": 180,
+    "clean_campaigns": 90,
+    "fault_families": [
+      "BUDGET_EXHAUSTION", "PACING_THROTTLE", "UNDER_BIDDING", "COMPETITION_SHOCK",
+      "SUPPLY_COLLAPSE", "DEAL_ELIGIBILITY_FAILURE", "TARGETING_RESTRICTION",
+      "PERFORMANCE_REGIME_SHIFT", "TELEMETRY_CORRUPTION"
+    ],
+    "severity_grid": [
+      0.10, 0.12, 0.14, 0.16, 0.18, 0.20, 0.22, 0.24, 0.26, 0.28,
+      0.30, 0.32, 0.34, 0.36, 0.38, 0.40, 0.42, 0.44, 0.46, 0.48
+    ],
+    "days": 28,
+    "interval_minutes": 15,
+    "campaign_disjoint": true,
+    "temporal_isolation": true,
+    "e1_v2_reuse_prohibited": true
+  },
+  "runtime": {
+    "platform": "WSL2/Linux", "python": "3.10.12", "lightgbm": "4.7.0-source-built",
+    "device_type": "cuda", "gpu_device_id": 0, "num_gpu": 1,
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "native_library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9",
+    "fail_closed": true
+  },
+  "implementation": {
+    "runner": "src/ad_diag/e1_v3.py",
+    "runner_sha256": "73e59bb34806388d6d06db85fb51d60b49a08cd524e4e39c697f4fba0916a122",
+    "lock_schema": "artifacts/manifests/e1_v3_candidate_lock_schema.json",
+    "lock_schema_sha256": "30c650b7ed5bb01aa43f9e39d8b8e0ca38128512be2a7154698568bccf992333"
+  },
+  "access_attestations": {
+    "e1_v2_validation_used_for_design": false,
+    "e1_v3_validation_accessed": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  }
+}

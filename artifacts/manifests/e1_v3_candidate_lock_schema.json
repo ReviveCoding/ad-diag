@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AD-DIAG E1-v3 candidate lock",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind", "schema_version", "status", "partial", "successful_completion", "created_at",
+    "preregistration_commit", "protocol_identifier", "protocol_sha256", "runner_sha256",
+    "lock_schema_sha256", "run_identity", "inputs", "campaign_overlap", "candidate_count",
+    "candidate_metrics_sha256", "candidate_metrics_canonical_sha256", "family_representatives",
+    "primary", "model_artifacts", "backend", "selection_rule", "eligibility_gates", "access_attestations"
+  ],
+  "properties": {
+    "kind": {"const": "e1_v3_candidate_lock"}, "schema_version": {"const": "e1-v3-candidate-lock-v1"},
+    "status": {"const": "COMPLETE"}, "partial": {"const": false}, "successful_completion": {"const": true},
+    "created_at": {"type": "string", "format": "date-time"}, "preregistration_commit": {"$ref": "#/$defs/commit"},
+    "protocol_identifier": {"const": "ad-diag-e1-v3-preregistration-v1"}, "protocol_sha256": {"$ref": "#/$defs/hash"},
+    "runner_sha256": {"$ref": "#/$defs/hash"}, "lock_schema_sha256": {"$ref": "#/$defs/hash"},
+    "run_identity": {"$ref": "#/$defs/hash"}, "inputs": {"$ref": "#/$defs/inputs"}, "campaign_overlap": {"const": 0},
+    "candidate_count": {"const": 20}, "candidate_metrics_sha256": {"$ref": "#/$defs/hash"},
+    "candidate_metrics_canonical_sha256": {"$ref": "#/$defs/hash"},
+    "family_representatives": {
+      "type": "object", "additionalProperties": false,
+      "required": ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"],
+      "properties": {
+        "D0": {"$ref": "#/$defs/representative"}, "D1": {"$ref": "#/$defs/representative"},
+        "D2": {"$ref": "#/$defs/representative"}, "D3": {"$ref": "#/$defs/representative"},
+        "D4": {"$ref": "#/$defs/representative"}, "D5": {"$ref": "#/$defs/representative"},
+        "D6": {"$ref": "#/$defs/representative"}, "D7": {"$ref": "#/$defs/representative"}
+      }
+    },
+    "primary": {"$ref": "#/$defs/representative"},
+    "model_artifacts": {"type": "object", "additionalProperties": false, "patternProperties": {"^artifacts/cache/e1_v3/models/.+\\.txt$": {"$ref": "#/$defs/hash"}}},
+    "backend": {"$ref": "#/$defs/backend"}, "selection_rule": {"$ref": "#/$defs/selection"},
+    "eligibility_gates": {"$ref": "#/$defs/gates"}, "access_attestations": {"$ref": "#/$defs/access"}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "partition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "rows", "campaigns", "campaign_ids_sha256", "partition_sha256"],
+      "properties": {"role": {"enum": ["train", "calibration"]}, "rows": {"type": "integer"}, "campaigns": {"type": "integer"}, "campaign_ids_sha256": {"$ref": "#/$defs/hash"}, "partition_sha256": {"$ref": "#/$defs/hash"}}
+    },
+    "inputs": {"type": "object", "additionalProperties": false, "required": ["train", "calibration"], "properties": {"train": {"$ref": "#/$defs/partition"}, "calibration": {"$ref": "#/$defs/partition"}}},
+    "parameters": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "properties": {
+        "ratio": {"type": "number"}, "window": {"type": "integer"}, "consecutive": {"type": "integer"},
+        "multiplier": {"type": "number"}, "drift": {"type": "number"}, "threshold": {"type": "number"},
+        "alpha": {"type": "number"}, "penalty": {"type": "number"}, "min_size": {"type": "integer"},
+        "interval_scale": {"type": "number"}, "votes_required": {"type": "integer"}
+      }
+    },
+    "representative": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["family", "status", "eligible"], "properties": {"family": {"pattern": "^D[0-7]$"}, "status": {"const": "FAILED"}, "eligible": {"const": false}}},
+        {"type": "object", "additionalProperties": false, "required": ["family", "status", "eligible", "candidate_identity", "parameters", "model_configuration_id", "metrics_sha256", "selection"], "properties": {"family": {"pattern": "^D[0-7]$"}, "status": {"const": "COMPLETE"}, "eligible": {"type": "boolean"}, "candidate_identity": {"$ref": "#/$defs/hash"}, "parameters": {"$ref": "#/$defs/parameters"}, "model_configuration_id": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}, "metrics_sha256": {"$ref": "#/$defs/hash"}, "selection": {"enum": ["eligible_lexicographic", "ineligible_safest_fallback"]}}}
+      ]
+    },
+    "backend": {
+      "type": "object", "additionalProperties": false,
+      "required": ["device_type", "gpu_device_id", "num_gpu", "gpu_name", "torch_version", "torch_cuda", "lightgbm_version", "lightgbm_library_sha256"],
+      "properties": {"device_type": {"const": "cuda"}, "gpu_device_id": {"const": 0}, "num_gpu": {"const": 1}, "gpu_name": {"const": "NVIDIA GeForce RTX 4090 Laptop GPU"}, "torch_version": {"type": "string"}, "torch_cuda": {"const": "12.8"}, "lightgbm_version": {"const": "4.7.0"}, "lightgbm_library_sha256": {"const": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9"}}
+    },
+    "selection": {"type": "object", "additionalProperties": false, "required": ["family_rule", "primary_rule", "fallback_rule", "tie_breaker"], "properties": {"family_rule": {"type": "string"}, "primary_rule": {"type": "string"}, "fallback_rule": {"type": "string"}, "tie_breaker": {"type": "string"}}},
+    "gates": {"type": "object", "additionalProperties": false, "required": ["event_recall_min", "false_alarms_per_campaign_day_max", "median_delay_intervals_max", "recall_wilson_lower_95_min", "false_alarm_rate_upper_95_max", "minimum_severity_slice_recall"], "properties": {"event_recall_min": {"const": 0.9}, "false_alarms_per_campaign_day_max": {"const": 0.25}, "median_delay_intervals_max": {"const": 96}, "recall_wilson_lower_95_min": {"const": 0.8}, "false_alarm_rate_upper_95_max": {"const": 0.35}, "minimum_severity_slice_recall": {"const": 0.8}}},
+    "access": {"type": "object", "additionalProperties": false, "required": ["validation_accessed", "E10_accessed", "E11_accessed"], "properties": {"validation_accessed": {"const": false}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}}}
+  }
+}

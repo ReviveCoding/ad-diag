@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AD-DIAG E1-v3 preregistration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_identifier", "protocol_version", "status", "parent_commit",
+    "design_evidence", "prohibited_design_inputs", "inputs", "feature_schema",
+    "candidate_program", "eligibility_gates", "selection_rule", "acceptance_gates",
+    "validation_population", "runtime", "implementation", "access_attestations"
+  ],
+  "properties": {
+    "protocol_identifier": {"const": "ad-diag-e1-v3-preregistration-v1"},
+    "protocol_version": {"const": "e1-v3-v1"},
+    "status": {"const": "FROZEN"},
+    "parent_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "design_evidence": {"$ref": "#/$defs/stringArray"},
+    "prohibited_design_inputs": {"$ref": "#/$defs/stringArray"},
+    "inputs": {
+      "type": "object", "additionalProperties": false,
+      "required": ["twin_sha256", "train", "calibration"],
+      "properties": {
+        "twin_sha256": {"$ref": "#/$defs/hash"},
+        "train": {"$ref": "#/$defs/partition"},
+        "calibration": {"$ref": "#/$defs/partition"}
+      }
+    },
+    "feature_schema": {
+      "type": "object", "additionalProperties": false,
+      "required": ["features", "raw_campaign_id_excluded", "future_values_excluded", "target_derived_excluded"],
+      "properties": {
+        "features": {"$ref": "#/$defs/stringArray"},
+        "raw_campaign_id_excluded": {"const": true},
+        "future_values_excluded": {"const": true},
+        "target_derived_excluded": {"const": true}
+      }
+    },
+    "candidate_program": {
+      "type": "object", "additionalProperties": false,
+      "required": ["families", "model_configurations", "candidate_count", "model_seeds", "search_budget", "calibration_fault_contract"],
+      "properties": {
+        "families": {
+          "type": "object", "additionalProperties": false,
+          "required": ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"],
+          "properties": {
+            "D0": {"$ref": "#/$defs/family"}, "D1": {"$ref": "#/$defs/family"},
+            "D2": {"$ref": "#/$defs/family"}, "D3": {"$ref": "#/$defs/family"},
+            "D4": {"$ref": "#/$defs/family"}, "D5": {"$ref": "#/$defs/family"},
+            "D6": {"$ref": "#/$defs/family"}, "D7": {"$ref": "#/$defs/family"}
+          }
+        },
+        "model_configurations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/modelConfiguration"}},
+        "candidate_count": {"const": 20},
+        "model_seeds": {"type": "array", "const": [2026090601]},
+        "search_budget": {
+          "type": "object", "additionalProperties": false,
+          "required": ["candidate_evaluations_max", "lightgbm_training_configurations_max", "quantile_models_per_configuration", "gpu_concurrency", "calibration_campaigns"],
+          "properties": {
+            "candidate_evaluations_max": {"const": 20},
+            "lightgbm_training_configurations_max": {"const": 1},
+            "quantile_models_per_configuration": {"const": 3},
+            "gpu_concurrency": {"const": 1},
+            "calibration_campaigns": {"const": 50}
+          }
+        },
+        "calibration_fault_contract": {
+          "type": "object", "additionalProperties": false,
+          "required": ["source", "onset_formula", "severity_formula", "duration_intervals", "purpose"],
+          "properties": {
+            "source": {"const": "calibration_partition_only"},
+            "onset_formula": {"const": "1344 + campaign_sorted_index mod 24"},
+            "severity_formula": {"const": "0.30 + 0.012 * (campaign_sorted_index mod 40)"},
+            "duration_intervals": {"const": 96},
+            "purpose": {"const": "finite detector eligibility and selection only"}
+          }
+        }
+      }
+    },
+    "eligibility_gates": {"$ref": "#/$defs/gates"},
+    "selection_rule": {"$ref": "#/$defs/selection"},
+    "acceptance_gates": {"$ref": "#/$defs/acceptance"},
+    "validation_population": {"$ref": "#/$defs/population"},
+    "runtime": {"$ref": "#/$defs/runtime"},
+    "implementation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runner", "runner_sha256", "lock_schema", "lock_schema_sha256"],
+      "properties": {
+        "runner": {"const": "src/ad_diag/e1_v3.py"},
+        "runner_sha256": {"$ref": "#/$defs/hash"},
+        "lock_schema": {"const": "artifacts/manifests/e1_v3_candidate_lock_schema.json"},
+        "lock_schema_sha256": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "access_attestations": {"$ref": "#/$defs/access"}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "stringArray": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "partition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "rows", "campaigns", "campaign_ids_sha256", "partition_sha256"],
+      "properties": {
+        "role": {"enum": ["train", "calibration"]}, "rows": {"type": "integer", "minimum": 1},
+        "campaigns": {"type": "integer", "minimum": 1}, "campaign_ids_sha256": {"$ref": "#/$defs/hash"},
+        "partition_sha256": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "family": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "formula", "baseline", "requires_lightgbm", "grid"],
+      "properties": {
+        "name": {"type": "string"}, "formula": {"type": "string"}, "baseline": {"type": "boolean"},
+        "requires_lightgbm": {"type": "boolean"},
+        "grid": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": ["number", "integer"]}}}
+      }
+    },
+    "modelConfiguration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["boosting_rounds", "learning_rate", "num_leaves", "seed", "identity"],
+      "properties": {
+        "boosting_rounds": {"const": 64}, "learning_rate": {"const": 0.05}, "num_leaves": {"const": 31},
+        "seed": {"const": 2026090601}, "identity": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "gates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["event_recall_min", "false_alarms_per_campaign_day_max", "median_delay_intervals_max", "recall_wilson_lower_95_min", "false_alarm_rate_upper_95_max", "minimum_severity_slice_recall"],
+      "properties": {
+        "event_recall_min": {"const": 0.9}, "false_alarms_per_campaign_day_max": {"const": 0.25},
+        "median_delay_intervals_max": {"const": 96}, "recall_wilson_lower_95_min": {"const": 0.8},
+        "false_alarm_rate_upper_95_max": {"const": 0.35}, "minimum_severity_slice_recall": {"const": 0.8}
+      }
+    },
+    "acceptance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["event_recall_min", "false_alarms_per_campaign_day_max", "median_delay_intervals_max", "cause_macro_recall_min", "minimum_cause_recall", "minimum_severity_recall", "recall_cluster_bootstrap_lower_95_min", "false_alarm_rate_upper_95_max"],
+      "properties": {
+        "event_recall_min": {"const": 0.9}, "false_alarms_per_campaign_day_max": {"const": 0.25},
+        "median_delay_intervals_max": {"const": 96}, "cause_macro_recall_min": {"const": 0.85},
+        "minimum_cause_recall": {"const": 0.7}, "minimum_severity_recall": {"const": 0.7},
+        "recall_cluster_bootstrap_lower_95_min": {"const": 0.8}, "false_alarm_rate_upper_95_max": {"const": 0.35}
+      }
+    },
+    "selection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family_rule", "primary_rule", "fallback_rule", "tie_breaker"],
+      "properties": {
+        "family_rule": {"const": "eligible: median delay, mean delay, false alarms, p95 latency, identity"},
+        "primary_rule": {"const": "same lexicographic rule over eligible family representatives"},
+        "fallback_rule": {"const": "maximum recall, false alarms, delay, compute, identity"},
+        "tie_breaker": {"const": "ascending canonical candidate identity"}
+      }
+    },
+    "population": {
+      "type": "object", "additionalProperties": false,
+      "required": ["seed_namespace", "campaigns", "fault_campaigns", "clean_campaigns", "fault_families", "severity_grid", "days", "interval_minutes", "campaign_disjoint", "temporal_isolation", "e1_v2_reuse_prohibited"],
+      "properties": {
+        "seed_namespace": {"const": "AD_DIAG_E1_V3_VALIDATION_20260906"}, "campaigns": {"const": 270},
+        "fault_campaigns": {"const": 180}, "clean_campaigns": {"const": 90}, "fault_families": {"$ref": "#/$defs/stringArray"},
+        "severity_grid": {"type": "array", "minItems": 20, "maxItems": 20, "uniqueItems": true, "items": {"type": "number"}},
+        "days": {"const": 28}, "interval_minutes": {"const": 15}, "campaign_disjoint": {"const": true},
+        "temporal_isolation": {"const": true}, "e1_v2_reuse_prohibited": {"const": true}
+      }
+    },
+    "runtime": {
+      "type": "object", "additionalProperties": false,
+      "required": ["platform", "python", "lightgbm", "device_type", "gpu_device_id", "num_gpu", "gpu", "native_library_sha256", "fail_closed"],
+      "properties": {
+        "platform": {"const": "WSL2/Linux"}, "python": {"const": "3.10.12"}, "lightgbm": {"const": "4.7.0-source-built"},
+        "device_type": {"const": "cuda"}, "gpu_device_id": {"const": 0}, "num_gpu": {"const": 1},
+        "gpu": {"const": "NVIDIA GeForce RTX 4090 Laptop GPU"}, "native_library_sha256": {"$ref": "#/$defs/hash"},
+        "fail_closed": {"const": true}
+      }
+    },
+    "access": {
+      "type": "object", "additionalProperties": false,
+      "required": ["e1_v2_validation_used_for_design", "e1_v3_validation_accessed", "E10_accessed", "E11_accessed"],
+      "properties": {
+        "e1_v2_validation_used_for_design": {"const": false}, "e1_v3_validation_accessed": {"const": false},
+        "E10_accessed": {"const": false}, "E11_accessed": {"const": false}
+      }
+    }
+  }
+}
