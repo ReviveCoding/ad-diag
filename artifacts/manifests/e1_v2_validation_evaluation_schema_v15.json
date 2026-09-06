@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ad-diag.local/schemas/e1-v2-validation-evaluation-v15.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_identifier", "protocol_version", "status", "parent_v14_commit", "frozen_inputs", "locked_representatives", "metric_contract", "acceptance_contract", "backend_contract", "one_shot_contract", "prohibitions"],
+  "properties": {
+    "protocol_identifier": {"const": "ad-diag-e1-v2-validation-evaluation-v15"},
+    "protocol_version": {"const": "v15"},
+    "status": {"const": "FROZEN"},
+    "parent_v14_commit": {"$ref": "#/$defs/sha"},
+    "frozen_inputs": {"type": "object", "minProperties": 12, "maxProperties": 12, "additionalProperties": {"$ref": "#/$defs/sha"}},
+    "locked_representatives": {"type": "object", "additionalProperties": false, "required": ["D0", "D1", "D2", "D3", "D4", "D5"], "properties": {"D0": {"$ref": "#/$defs/sha"}, "D1": {"$ref": "#/$defs/sha"}, "D2": {"$ref": "#/$defs/sha"}, "D3": {"$ref": "#/$defs/sha"}, "D4": {"$ref": "#/$defs/sha"}, "D5": {"$ref": "#/$defs/sha"}}},
+    "metric_contract": {"type": "object", "minProperties": 15, "additionalProperties": {"type": ["string", "integer", "array"]}},
+    "acceptance_contract": {"type": "object", "additionalProperties": false, "required": ["event_recall_metric", "event_recall_min", "false_alarms_per_campaign_day_max", "median_detection_delay_intervals_max", "confirmatory_family", "final_disposition", "descriptive_families_cannot_change_disposition"], "properties": {"event_recall_metric": {"const": "micro_incident_recall"}, "event_recall_min": {"const": 0.9}, "false_alarms_per_campaign_day_max": {"const": 0.25}, "median_detection_delay_intervals_max": {"const": 96}, "confirmatory_family": {"const": "D0"}, "final_disposition": {"type": "string"}, "descriptive_families_cannot_change_disposition": {"const": true}}},
+    "backend_contract": {"type": "object", "minProperties": 10, "additionalProperties": {"type": ["string", "integer"]}},
+    "one_shot_contract": {"type": "object", "minProperties": 6, "additionalProperties": {"type": ["boolean", "integer"]}},
+    "prohibitions": {"type": "object", "additionalProperties": false, "required": ["production_model_fits", "production_tuning_operations", "production_recalibrations", "production_candidate_reselections", "E10_accessed", "E11_accessed"], "properties": {"production_model_fits": {"const": 0}, "production_tuning_operations": {"const": 0}, "production_recalibrations": {"const": 0}, "production_candidate_reselections": {"const": 0}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}}}
+  },
+  "$defs": {"sha": {"type": "string", "pattern": "^[0-9a-f]{40}$|^[0-9a-f]{64}$"}}
+}

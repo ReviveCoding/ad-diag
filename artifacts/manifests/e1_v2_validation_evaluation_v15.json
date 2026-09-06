@@ -1,0 +1,84 @@
+{
+  "protocol_identifier": "ad-diag-e1-v2-validation-evaluation-v15",
+  "protocol_version": "v15",
+  "status": "FROZEN",
+  "parent_v14_commit": "ff563a2256ef60996bbf8092729de27df23b8d28",
+  "frozen_inputs": {
+    "validation_completion_manifest_sha256": "7cf355c278b05c74a5e2223e3900e8c6d041275cc0e132f8f709e5d49a44f89f",
+    "validation_population_sha256": "a62b5216b590272874ce4ab65c1f6f56561e9686cb85485051271d47394c5537",
+    "validation_inventory_sha256": "4f6b7bfa201527e78fb8fa33a385b8b6eca7878a036dd812e8b6d285139a2b10",
+    "v9_candidate_lock_sha256": "5e02396ed44760212a474807626bc3acb01eb2fe58e2d9f101519da77a0c350a",
+    "v9_completion_marker_sha256": "f77d486941f93a57f5427705527043ab084d2183d8880497c8c6d4d48b73bdd6",
+    "v10_science_manifest_sha256": "20b99afb8ae4b940cd0c6c04f9e004c7f3b703e238b6ad252f1c3a4fe6db697c",
+    "v10_1_determinism_manifest_sha256": "be5986eced86f5710362432f671c452750a62bf31e49324da393b96a8e5060a6",
+    "v11_execution_manifest_sha256": "9b74f496a41f7a9357c487acea4cafbb4a64c7b34144958b462d43957f79351d",
+    "v12_execution_manifest_sha256": "ced486c685ec98861aaa142ab4870a02bf155f8746d1a6a05f3f40e89d6eec1e",
+    "v14_execution_manifest_sha256": "b7c703294e2bd169a67c74e24c0113605f98dfe2d9d50e16d34be3d6d2688ee6",
+    "v14_population_manifest_schema_sha256": "e833ee0a03df07a22b8eebb4e265ea2a45491d1bd587615e9a9cfad84636a230",
+    "record_schema_sha256": "042fbb5c08bbee8a2809973bae2996766ab548d83367171d839dbcd66fe77a91"
+  },
+  "locked_representatives": {
+    "D0": "9ddd9d03b35d18eae36db79e48cb1a0ea02ea19df37a98c8fe1aada13466136a",
+    "D1": "329235a05ba6536f891f724489e8148e0abe2828878aace688274f1219020dcc",
+    "D2": "226389137c8015de843fd3ba95422e99b52fe00493f0183f3835738a6be81085",
+    "D3": "aa0380eae8f5b1f36986ef27f48fa1c26396caac50ad432e43de49c072949080",
+    "D4": "beb893b9356bb478df2ba37cabecbd362d79e5037840b825f338876e4ac2398e",
+    "D5": "1ffc2d83138ecce889ed09161b0ea116af544cfedc1d4dcf418e1dba855076bd"
+  },
+  "metric_contract": {
+    "evaluable_burn_in_intervals": 672,
+    "incident_window_intervals": 96,
+    "micro_incident_recall": "detected incidents divided by all 120 incidents",
+    "macro_nine_cause_recall": "unweighted arithmetic mean of the nine cause-specific recalls",
+    "cause_specific_recall": "detected incidents of a cause divided by all incidents of that cause",
+    "severity_specific_recall": "detected incidents at a severity divided by all incidents at that severity",
+    "false_alarms_per_clean_campaign_day": "alarms in evaluable clean pre-onset and restored post-fault intervals divided by total such intervals/96",
+    "detected_delay": "first qualifying alarm in [onset,onset+96) minus onset",
+    "undetected_delay": "detected=false, detected_delay=null, censored_delay=96",
+    "median_detected_delay": "linear median over detected incidents only; if none, null",
+    "gate_delay_value_when_none_detected": 96,
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 1892406952,
+    "bootstrap_unit": "campaign",
+    "bootstrap_quantile_method": "linear",
+    "bootstrap_interval": [0.025, 0.975],
+    "bootstrap_metrics": ["micro_incident_recall", "macro_nine_cause_recall", "cause_specific_recall", "severity_specific_recall", "false_alarms_per_clean_campaign_day", "median_detected_delay_intervals", "mean_detected_delay_intervals", "median_censored_delay_intervals", "mean_censored_delay_intervals"]
+  },
+  "acceptance_contract": {
+    "event_recall_metric": "micro_incident_recall",
+    "event_recall_min": 0.9,
+    "false_alarms_per_campaign_day_max": 0.25,
+    "median_detection_delay_intervals_max": 96,
+    "confirmatory_family": "D0",
+    "final_disposition": "PASS iff the locked D0 representative passes every gate; otherwise ITERATE",
+    "descriptive_families_cannot_change_disposition": true
+  },
+  "backend_contract": {
+    "required_gpu_name": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "required_cuda_runtime": "12.8",
+    "required_nccl": "2.26.2",
+    "required_lightgbm_version": "4.7.0",
+    "required_lightgbm_library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9",
+    "trained_device_type": "cuda",
+    "trained_gpu_device_id": 0,
+    "trained_num_gpu": 1,
+    "prediction_backend": "cpu_native_tree_traversal",
+    "prediction_backend_basis": "LightGBM documents device_type as the tree-learning device and its CUDA implementation as GPU training; Booster.predict does not provide a CUDA prediction selector."
+  },
+  "one_shot_contract": {
+    "claim_before_first_population_read": true,
+    "any_existing_claim_refuses_execution": true,
+    "failed_or_interrupted_attempt_consumes_authorization": true,
+    "result_published_atomically": true,
+    "terminal_audit_append_only": true,
+    "validation_access_count": 1
+  },
+  "prohibitions": {
+    "production_model_fits": 0,
+    "production_tuning_operations": 0,
+    "production_recalibrations": 0,
+    "production_candidate_reselections": 0,
+    "E10_accessed": false,
+    "E11_accessed": false
+  }
+}

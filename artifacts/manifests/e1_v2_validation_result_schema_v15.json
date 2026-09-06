@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ad-diag.local/schemas/e1-v2-validation-result-v15.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schema_version", "status", "disposition", "run_identity", "evaluator", "inputs", "population_integrity", "model_artifacts", "feature_schema_sha256", "backend", "family_results", "confirmatory_primary", "counters", "access_attestations"],
+  "properties": {
+    "kind": {"const": "e1_v2_validation_result_v15"},
+    "schema_version": {"const": "v15"},
+    "status": {"const": "COMPLETE"},
+    "disposition": {"enum": ["PASS", "ITERATE"]},
+    "run_identity": {"$ref": "#/$defs/sha"},
+    "evaluator": {"$ref": "#/$defs/hashObject"},
+    "inputs": {"$ref": "#/$defs/hashObject"},
+    "population_integrity": {"$ref": "#/$defs/populationIntegrity"},
+    "model_artifacts": {"type": "array", "minItems": 36, "maxItems": 36, "items": {"$ref": "#/$defs/model"}},
+    "feature_schema_sha256": {"$ref": "#/$defs/sha"},
+    "backend": {"type": "object", "minProperties": 9, "additionalProperties": {"type": ["string", "integer", "boolean"]}},
+    "family_results": {"type": "object", "additionalProperties": false, "required": ["D0", "D1", "D2", "D3", "D4", "D5"], "properties": {"D0": {"$ref": "#/$defs/family"}, "D1": {"$ref": "#/$defs/family"}, "D2": {"$ref": "#/$defs/family"}, "D3": {"$ref": "#/$defs/family"}, "D4": {"$ref": "#/$defs/family"}, "D5": {"$ref": "#/$defs/family"}}},
+    "confirmatory_primary": {"$ref": "#/$defs/confirmatory"},
+    "counters": {"$ref": "#/$defs/counters"},
+    "access_attestations": {"$ref": "#/$defs/access"}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "hashObject": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}},
+    "populationIntegrity": {"type": "object", "additionalProperties": false, "required": ["manifest_sha256", "population_sha256", "inventory_sha256", "file_count", "total_bytes", "rows", "campaigns", "incidents"], "properties": {"manifest_sha256": {"$ref": "#/$defs/sha"}, "population_sha256": {"$ref": "#/$defs/sha"}, "inventory_sha256": {"$ref": "#/$defs/sha"}, "file_count": {"const": 1}, "total_bytes": {"type": "integer", "minimum": 1}, "rows": {"const": 322560}, "campaigns": {"const": 120}, "incidents": {"const": 120}}},
+    "model": {"type": "object", "additionalProperties": false, "required": ["model_configuration_id", "quantile", "path", "sha256", "trained_device_type", "seed", "configuration"], "properties": {"model_configuration_id": {"$ref": "#/$defs/sha"}, "quantile": {"enum": ["0.1", "0.5", "0.9"]}, "path": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha"}, "trained_device_type": {"const": "cuda"}, "seed": {"type": "integer"}, "configuration": {"type": "object"}}},
+    "ci": {"type": ["array", "null"], "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "recallMap": {"type": "object", "additionalProperties": {"type": ["number", "null"], "minimum": 0, "maximum": 1}},
+    "ciMap": {"type": "object", "additionalProperties": {"$ref": "#/$defs/ci"}},
+    "bootstrap": {"type": "object", "additionalProperties": false, "required": ["micro_incident_recall", "macro_nine_cause_recall", "cause_specific_recall", "severity_specific_recall", "false_alarms_per_clean_campaign_day", "median_detected_delay_intervals", "mean_detected_delay_intervals", "median_censored_delay_intervals", "mean_censored_delay_intervals"], "properties": {"micro_incident_recall": {"$ref": "#/$defs/ci"}, "macro_nine_cause_recall": {"$ref": "#/$defs/ci"}, "cause_specific_recall": {"$ref": "#/$defs/ciMap"}, "severity_specific_recall": {"$ref": "#/$defs/ciMap"}, "false_alarms_per_clean_campaign_day": {"$ref": "#/$defs/ci"}, "median_detected_delay_intervals": {"$ref": "#/$defs/ci"}, "mean_detected_delay_intervals": {"$ref": "#/$defs/ci"}, "median_censored_delay_intervals": {"$ref": "#/$defs/ci"}, "mean_censored_delay_intervals": {"$ref": "#/$defs/ci"}}},
+    "metrics": {"type": "object", "additionalProperties": false, "required": ["incident_count", "detected_count", "micro_incident_recall", "macro_nine_cause_recall", "cause_specific_recall", "severity_specific_recall", "false_alarm_count", "clean_exposure_intervals", "clean_campaign_days", "false_alarms_per_clean_campaign_day", "detected_delay_count", "median_detected_delay_intervals", "mean_detected_delay_intervals", "median_censored_delay_intervals", "mean_censored_delay_intervals", "bootstrap_95pct"], "properties": {"incident_count": {"const": 120}, "detected_count": {"type": "integer", "minimum": 0, "maximum": 120}, "micro_incident_recall": {"type": "number", "minimum": 0, "maximum": 1}, "macro_nine_cause_recall": {"type": "number", "minimum": 0, "maximum": 1}, "cause_specific_recall": {"$ref": "#/$defs/recallMap"}, "severity_specific_recall": {"$ref": "#/$defs/recallMap"}, "false_alarm_count": {"type": "integer", "minimum": 0}, "clean_exposure_intervals": {"type": "integer", "minimum": 1}, "clean_campaign_days": {"type": "number", "exclusiveMinimum": 0}, "false_alarms_per_clean_campaign_day": {"type": "number", "minimum": 0}, "detected_delay_count": {"type": "integer", "minimum": 0}, "median_detected_delay_intervals": {"type": ["number", "null"]}, "mean_detected_delay_intervals": {"type": ["number", "null"]}, "median_censored_delay_intervals": {"type": "number", "minimum": 0, "maximum": 96}, "mean_censored_delay_intervals": {"type": "number", "minimum": 0, "maximum": 96}, "bootstrap_95pct": {"$ref": "#/$defs/bootstrap"}}},
+    "gates": {"type": "object", "additionalProperties": false, "required": ["event_recall", "false_alarms_per_campaign_day", "median_detection_delay_intervals", "all_pass"], "properties": {"event_recall": {"type": "boolean"}, "false_alarms_per_campaign_day": {"type": "boolean"}, "median_detection_delay_intervals": {"type": "boolean"}, "all_pass": {"type": "boolean"}}},
+    "family": {"type": "object", "additionalProperties": false, "required": ["candidate_identity", "parameters", "seeds", "model_configuration", "metrics", "acceptance_gates", "descriptive_only"], "properties": {"candidate_identity": {"$ref": "#/$defs/sha"}, "parameters": {"type": "object"}, "seeds": {"type": "array", "items": {"type": "integer"}}, "model_configuration": {"type": ["object", "null"]}, "metrics": {"$ref": "#/$defs/metrics"}, "acceptance_gates": {"$ref": "#/$defs/gates"}, "descriptive_only": {"type": "boolean"}}},
+    "confirmatory": {"type": "object", "additionalProperties": false, "required": ["family", "candidate_identity", "gate_results", "all_gates_pass"], "properties": {"family": {"const": "D0"}, "candidate_identity": {"$ref": "#/$defs/sha"}, "gate_results": {"type": "object", "additionalProperties": false, "required": ["event_recall", "false_alarms_per_campaign_day", "median_detection_delay_intervals"], "properties": {"event_recall": {"type": "boolean"}, "false_alarms_per_campaign_day": {"type": "boolean"}, "median_detection_delay_intervals": {"type": "boolean"}}}, "all_gates_pass": {"type": "boolean"}}},
+    "counters": {"type": "object", "additionalProperties": false, "required": ["validation_access_count", "production_model_fits", "production_inference_campaigns", "production_tuning_operations", "production_recalibrations", "production_candidate_reselections"], "properties": {"validation_access_count": {"const": 1}, "production_model_fits": {"const": 0}, "production_inference_campaigns": {"const": 120}, "production_tuning_operations": {"const": 0}, "production_recalibrations": {"const": 0}, "production_candidate_reselections": {"const": 0}}},
+    "access": {"type": "object", "additionalProperties": false, "required": ["validation_accessed", "validation_evaluated", "E10_accessed", "E11_accessed"], "properties": {"validation_accessed": {"const": true}, "validation_evaluated": {"const": true}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}}}
+  }
+}
