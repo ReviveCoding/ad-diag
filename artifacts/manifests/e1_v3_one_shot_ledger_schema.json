@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schema_version", "state", "run_identity", "claimed_at", "evaluator", "inputs", "locked_representatives", "backend", "validation_accessed", "validation_access_count", "production_model_fits", "production_tuning_operations", "production_recalibrations", "production_candidate_reselections", "E10_accessed", "E11_accessed"],
+  "properties": {
+    "kind": {"const": "e1_v3_validation_one_shot"},
+    "schema_version": {"const": "e1-v3-evaluation-v1"},
+    "state": {"enum": ["IN_PROGRESS", "ACCESS_CLAIMED", "COMPLETE", "FAILED", "INTERRUPTED"]},
+    "run_identity": {"$ref": "#/$defs/hash"},
+    "claimed_at": {"type": "string", "format": "date-time"},
+    "evaluator": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}},
+    "inputs": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}},
+    "locked_representatives": {"type": "object", "additionalProperties": false, "required": ["D0", "D1", "D2", "D3", "D4", "D5"], "properties": {"D0": {"$ref": "#/$defs/hash"}, "D1": {"$ref": "#/$defs/hash"}, "D2": {"$ref": "#/$defs/hash"}, "D3": {"$ref": "#/$defs/hash"}, "D4": {"$ref": "#/$defs/hash"}, "D5": {"$ref": "#/$defs/hash"}}},
+    "backend": {"type": "object", "minProperties": 10, "additionalProperties": {"type": ["string", "integer", "boolean"]}},
+    "validation_accessed": {"type": "boolean"},
+    "validation_access_count": {"type": "integer", "minimum": 0, "maximum": 1},
+    "production_model_fits": {"const": 0},
+    "production_tuning_operations": {"const": 0},
+    "production_recalibrations": {"const": 0},
+    "production_candidate_reselections": {"const": 0},
+    "E10_accessed": {"const": false},
+    "E11_accessed": {"const": false},
+    "failure": {"type": "object", "additionalProperties": false, "required": ["type", "message"], "properties": {"type": {"type": "string"}, "message": {"type": "string"}}},
+    "result_sha256": {"$ref": "#/$defs/hash"}
+  },
+  "$defs": {"hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+}
