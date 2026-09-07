@@ -9,9 +9,9 @@ pytest starts.
 Hosted CI does **not** download production datasets, reconstruct ignored
 artifacts, open the sealed E1-v3 validation population, or invoke a one-shot
 evaluator. It also does not access E10 or E11. The hosted runner's CPU
-LightGBM wheel is used only to satisfy imports for CPU-safe tests; it is not a
-scientific backend substitute and no CUDA-required test is silently run on
-CPU.
+LightGBM and PyTorch wheels are used only to satisfy imports and ordinary
+CPU-safe unit tests; they are not scientific backend substitutes and no
+CUDA-required test is silently run on CPU. No model is downloaded in CI.
 
 Live accelerator verification remains bound to the committed local evidence:
 

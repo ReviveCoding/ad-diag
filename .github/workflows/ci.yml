@@ -20,9 +20,9 @@ jobs:
     timeout-minutes: 35
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Python 3.10
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.10"
           cache: pip
@@ -44,7 +44,7 @@ jobs:
         run: .venv/bin/python scripts/run_hosted_ci_tests.py
       - name: Upload pytest report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pytest-report-${{ github.sha }}
           path: build/ci/pytest.xml
@@ -57,9 +57,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Python 3.10
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.10"
           cache: pip
@@ -68,7 +68,7 @@ jobs:
         run: |
           python -m venv .venv
           .venv/bin/python -m pip install --upgrade pip
-          .venv/bin/python -m pip install '.[hosted-ci]'
+          .venv/bin/python -m pip install . build
       - name: Verify schemas, evidence, and protected boundaries
         run: .venv/bin/python scripts/verify_hosted_ci.py
       - name: Build wheel and source distribution
@@ -82,7 +82,7 @@ jobs:
           "$GITHUB_WORKSPACE/build/wheel-smoke/bin/python" -c "import ad_diag; print(ad_diag.__file__)"
           "$GITHUB_WORKSPACE/build/wheel-smoke/bin/ad-diag" --help
       - name: Upload distributions
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: distributions-${{ github.sha }}
           path: build/dist/
