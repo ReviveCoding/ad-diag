@@ -1,0 +1,31 @@
+{
+  "protocol_identifier": "ad-diag-e1-v3-evaluation-v1.1",
+  "status": "FROZEN",
+  "classification": "prospective mechanical compatibility amendment before validation-record access",
+  "change": "resolve the pinned LightGBM native library from the installed package layout instead of the unavailable lightgbm.libpath.find_lib_path API",
+  "identities": {
+    "parent_contract_sha256": "5aff41014514a999256d24854ece5b002a5f5021e2fc44dab6d357c768516ab1",
+    "parent_source_sha256": "c09aa3a27ee339460fa901c726818d5cd1785cc72497abf3889e1305b1e12017",
+    "source_sha256": "051fbcdd75ce17d4d33aaa7782855c773e9c37b6376944eb5ceff42f14cfd3b5",
+    "schema_sha256": "b503e04a0547196db3d300e3bbd3839e5fe45cd5635609ba6f799e39690069f1",
+    "lightgbm_library_sha256": "301c2199de0bc2d5e40dfd45bcdeb0241ff3a7c32a26dccc8835d368b4e42cb9"
+  },
+  "scientific_invariants": {
+    "candidate_lock_unchanged": true,
+    "primary_candidate_unchanged": "D0",
+    "models_unchanged": true,
+    "features_unchanged": true,
+    "thresholds_unchanged": true,
+    "metrics_unchanged": true,
+    "gates_unchanged": true,
+    "bootstrap_unchanged": true,
+    "population_unchanged": true,
+    "no_fitting_tuning_or_selection": true
+  },
+  "access_attestations": {
+    "validation_accessed": false,
+    "validation_access_count": 0,
+    "E10_accessed": false,
+    "E11_accessed": false
+  }
+}

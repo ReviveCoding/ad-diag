@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_identifier", "status", "classification", "change", "identities", "scientific_invariants", "access_attestations"],
+  "properties": {
+    "protocol_identifier": {"const": "ad-diag-e1-v3-evaluation-v1.1"},
+    "status": {"const": "FROZEN"},
+    "classification": {"const": "prospective mechanical compatibility amendment before validation-record access"},
+    "change": {"const": "resolve the pinned LightGBM native library from the installed package layout instead of the unavailable lightgbm.libpath.find_lib_path API"},
+    "identities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parent_contract_sha256", "parent_source_sha256", "source_sha256", "schema_sha256", "lightgbm_library_sha256"],
+      "properties": {
+        "parent_contract_sha256": {"$ref": "#/$defs/hash"},
+        "parent_source_sha256": {"$ref": "#/$defs/hash"},
+        "source_sha256": {"$ref": "#/$defs/hash"},
+        "schema_sha256": {"$ref": "#/$defs/hash"},
+        "lightgbm_library_sha256": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "scientific_invariants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_lock_unchanged", "primary_candidate_unchanged", "models_unchanged", "features_unchanged", "thresholds_unchanged", "metrics_unchanged", "gates_unchanged", "bootstrap_unchanged", "population_unchanged", "no_fitting_tuning_or_selection"],
+      "properties": {
+        "candidate_lock_unchanged": {"const": true},
+        "primary_candidate_unchanged": {"const": "D0"},
+        "models_unchanged": {"const": true},
+        "features_unchanged": {"const": true},
+        "thresholds_unchanged": {"const": true},
+        "metrics_unchanged": {"const": true},
+        "gates_unchanged": {"const": true},
+        "bootstrap_unchanged": {"const": true},
+        "population_unchanged": {"const": true},
+        "no_fitting_tuning_or_selection": {"const": true}
+      }
+    },
+    "access_attestations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["validation_accessed", "validation_access_count", "E10_accessed", "E11_accessed"],
+      "properties": {
+        "validation_accessed": {"const": false},
+        "validation_access_count": {"const": 0},
+        "E10_accessed": {"const": false},
+        "E11_accessed": {"const": false}
+      }
+    }
+  },
+  "$defs": {"hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+}
