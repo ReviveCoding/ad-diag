@@ -198,6 +198,24 @@ def _json_line(value: object) -> bytes:
     return (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode()
 
 
+def _fresh_campaign_records(
+    anchor: causal.AnchorProfile, allocation: causal.Allocation, start: datetime
+) -> list[dict[str, object]]:
+    """Run the committed mechanism with the prospectively frozen new master seed."""
+    original = deterministic.philox_generator
+
+    def fresh_generator(
+        _historical_seed: int, campaign_id: str, interval: int, stream: str
+    ) -> object:
+        return original(NEW_MASTER_SEED, campaign_id, interval, stream)
+
+    deterministic.philox_generator = fresh_generator  # type: ignore[assignment]
+    try:
+        return list(causal.campaign_records(anchor, allocation, start))
+    finally:
+        deterministic.philox_generator = original
+
+
 def _write_shard(
     path: Path,
     entry: Mapping[str, object],
@@ -213,7 +231,7 @@ def _write_shard(
         seed_namespace="AD_DIAG_E1_V3_VALIDATION_20260906",
     )
     start = datetime(2036, 1, 7, tzinfo=timezone.utc)
-    generated = list(causal.campaign_records(anchor, allocation, start))
+    generated = _fresh_campaign_records(anchor, allocation, start)
     if not bool(entry["clean"]):
         causal.validate_no_op(generated, allocation)
     temporary = path.with_suffix(path.suffix + ".tmp")

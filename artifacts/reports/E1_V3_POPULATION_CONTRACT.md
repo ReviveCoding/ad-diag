@@ -1,7 +1,7 @@
 # E1-v3 population construction contract
 
 The E1-v3 population implementation is frozen at contract SHA-256
-`f58b84d336225f9aeca1ae038a3b954ed2e6e25ec976bc0b463300efff59e2b2`
+`57be8c8036efd71213b79cc47c99cc189dbd2810b7281c7445a984702251fd5d`
 and candidate-lock SHA-256
 `01b6d9461899e52be2b7fa4c0345e3c6d9f7d6628b434514abe3c1f1e5df45bd`.
 This implementation freeze follows the calibration lock, as required for
@@ -15,6 +15,9 @@ severities; 90 campaigns are clean. All effective Philox keys use new master
 seed `2026090603` and E1-v3-only campaign identities. Records start on
 2036-01-07, use only public anchor tables, and are temporally and campaign
 isolated from the development partitions. No prior validation record is read.
+The constructor explicitly adapts every draw made by the inherited causal
+mechanism to the new master seed; a pre-construction audit caught and corrected
+an initial implementation that changed campaign keys but not that scalar seed.
 
 Each campaign is an individually hashed JSONL shard. Construction checkpoints
 every completed shard atomically, verifies a checkpoint before reuse, and

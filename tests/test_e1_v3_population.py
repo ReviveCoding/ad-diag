@@ -73,6 +73,32 @@ def test_read_only_population_verifier_cannot_parse_records() -> None:
     assert "read_parquet" not in source
 
 
+def test_causal_generator_adapts_every_draw_to_the_new_master_seed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    observed: list[int] = []
+
+    def fake_records(*_args: object):
+        population.deterministic.philox_generator(2026090101, "campaign", 0, "supply")
+        yield {"row": 1}
+
+    original = population.deterministic.philox_generator
+
+    def recording_generator(seed: int, *_args: object):
+        observed.append(seed)
+        return object()
+
+    monkeypatch.setattr(population.deterministic, "philox_generator", recording_generator)
+    monkeypatch.setattr(population.causal, "campaign_records", fake_records)
+    allocation = population.causal.Allocation("campaign", "SUPPLY_COLLAPSE", 0.2, 100, "new")
+    anchor = population.causal.AnchorProfile(1.0, 0.1, 0.2, 100.0, 28.0, 1.0)
+    assert population._fresh_campaign_records(
+        anchor, allocation, population.datetime(2036, 1, 7, tzinfo=population.timezone.utc)
+    ) == [{"row": 1}]
+    assert observed == [population.NEW_MASTER_SEED]
+    monkeypatch.setattr(population.deterministic, "philox_generator", original)
+
+
 def test_constructor_resumes_only_hash_verified_shards(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
