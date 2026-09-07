@@ -7,6 +7,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.10'}
-      - run: python -m pip install -e '.[full]'
+      # Hosted CI validates CPU-safe contracts. Scientific GPU runs are accepted
+      # only under the pinned WSL/CUDA environment documented in REPRODUCIBILITY.md.
+      - run: python -m pip install -e '.[ci]'
       - run: pytest -q
+      - run: ruff format --check src tests
       - run: ruff check src tests
+      - run: mypy src
+      - run: python -m build

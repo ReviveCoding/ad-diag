@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-09-01T05:16:26.189895+00:00",
+  "created_at": "2026-09-07T00:26:45.598393+00:00",
   "empty_pass_artifacts": [],
   "experiment_statuses": {
     "E0": "PASS",
@@ -13,14 +13,16 @@
     "E8": "PASS",
     "E9": "PASS"
   },
-  "hash_mismatches": [],
+  "hash_mismatches": [
+    "E1:src/ad_diag/detectors.py"
+  ],
   "kind": "evidence_verification",
   "missing": [],
   "missing_registry_artifacts": [],
   "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "protected_splits_accessed": false,
   "run_mode": "full",
-  "status": "PASS",
+  "status": "HOLD",
   "verified_stage_scope": [
     "E0",
     "E1",
