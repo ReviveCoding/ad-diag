@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "status", "construction_commit", "contract_sha256", "candidate_lock_sha256", "failed_ordinal", "cause", "severity", "exception_type", "exception", "published", "completed_shard_checkpoints", "staging_state_sha256", "retry_permitted", "validation_accessed", "E10_accessed", "E11_accessed"],
+  "properties": {
+    "kind": {"const": "e1_v3_population_failure"}, "status": {"const": "FAILED_PRE_PUBLICATION"},
+    "construction_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "contract_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "candidate_lock_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "failed_ordinal": {"const": 17}, "cause": {"const": "BUDGET_EXHAUSTION"}, "severity": {"const": 0.44},
+    "exception_type": {"const": "ValueError"}, "exception": {"const": "budget exhaustion did not become unavailable"},
+    "published": {"const": false}, "completed_shard_checkpoints": {"const": 17},
+    "staging_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "retry_permitted": {"const": false}, "validation_accessed": {"const": false},
+    "E10_accessed": {"const": false}, "E11_accessed": {"const": false}
+  }
+}

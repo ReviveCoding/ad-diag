@@ -1,0 +1,19 @@
+{
+  "kind": "e1_v3_population_failure",
+  "status": "FAILED_PRE_PUBLICATION",
+  "construction_commit": "89e8585a22d8bc4fa6507ec726ea64b30172b3e4",
+  "contract_sha256": "98cee81fca87ec6e77c3a2340e909932d84045eaf28ce522552ccaf79a2db7d6",
+  "candidate_lock_sha256": "01b6d9461899e52be2b7fa4c0345e3c6d9f7d6628b434514abe3c1f1e5df45bd",
+  "failed_ordinal": 17,
+  "cause": "BUDGET_EXHAUSTION",
+  "severity": 0.44,
+  "exception_type": "ValueError",
+  "exception": "budget exhaustion did not become unavailable",
+  "published": false,
+  "completed_shard_checkpoints": 17,
+  "staging_state_sha256": "551c3bc05f8388e9feff0526720e05f25c0f53d12df4889c5660b8ac71d043d1",
+  "retry_permitted": false,
+  "validation_accessed": false,
+  "E10_accessed": false,
+  "E11_accessed": false
+}
