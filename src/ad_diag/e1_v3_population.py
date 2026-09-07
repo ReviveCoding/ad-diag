@@ -203,6 +203,8 @@ def _fresh_campaign_records(
 ) -> list[dict[str, object]]:
     """Run the committed mechanism with the prospectively frozen new master seed."""
     original = deterministic.philox_generator
+    original_hidden_fields = causal._detector_hidden_fields
+    hidden_fields = original_hidden_fields()
 
     def fresh_generator(
         _historical_seed: int, campaign_id: str, interval: int, stream: str
@@ -210,10 +212,12 @@ def _fresh_campaign_records(
         return original(NEW_MASTER_SEED, campaign_id, interval, stream)
 
     deterministic.philox_generator = fresh_generator  # type: ignore[assignment]
+    causal._detector_hidden_fields = lambda: hidden_fields
     try:
         return list(causal.campaign_records(anchor, allocation, start))
     finally:
         deterministic.philox_generator = original
+        causal._detector_hidden_fields = original_hidden_fields
 
 
 def _write_shard(
