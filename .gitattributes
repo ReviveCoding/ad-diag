@@ -16,3 +16,7 @@ artifacts/manifests/e1_v3_evaluation_amendment_v1_1.json text eol=lf
 artifacts/reports/E1_V3_EVALUATION_AMENDMENT_V1_1.md text eol=lf
 src/ad_diag/e1_v3_evaluation_v1_1.py text eol=lf
 tests/test_e1_v3_evaluation_v1_1.py text eol=lf
+artifacts/manifests/e0_e9_terminal_audit_schema.json text eol=lf
+artifacts/manifests/e0_e9_terminal_audit.json text eol=lf
+artifacts/reports/E0_E9_TERMINAL_AUDIT_20260907.md text eol=lf
+tests/test_e0_e9_terminal_audit.py text eol=lf

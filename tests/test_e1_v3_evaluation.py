@@ -137,6 +137,7 @@ def test_accessed_ledger_is_immutable_and_counted_once(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(evaluation, "LEDGER_PATH", tmp_path / "ledger.json")
+    monkeypatch.setattr(evaluation, "RESULT_PATH", tmp_path / "result.json")
     claim = _claim()
     evaluation.claim_one_shot(claim)
     evaluation.publish_ledger_state(claim, "ACCESS_CLAIMED", accessed=True)

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "scope", "audit_basis_commit", "e1_v3", "e0_e9", "verification", "access_attestations"],
+  "properties": {
+    "kind": {"const": "e0_e9_terminal_audit"},
+    "scope": {"const": "permitted E0-E9 only; E10 and E11 excluded"},
+    "audit_basis_commit": {"$ref": "#/$defs/commit"},
+    "e1_v3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "disposition", "selected_family", "selected_candidate", "run_identity", "validation_access_count", "population_identity", "inventory_identity", "candidate_lock_sha256", "population_manifest_sha256", "claim_sha256", "accessed_sha256", "complete_sha256", "result_sha256", "all_mandatory_gates_pass"],
+      "properties": {
+        "status": {"const": "VERIFIED"},
+        "disposition": {"const": "FAIL"},
+        "selected_family": {"const": "D0"},
+        "selected_candidate": {"$ref": "#/$defs/hash"},
+        "run_identity": {"$ref": "#/$defs/hash"},
+        "validation_access_count": {"const": 1},
+        "population_identity": {"$ref": "#/$defs/hash"},
+        "inventory_identity": {"$ref": "#/$defs/hash"},
+        "candidate_lock_sha256": {"$ref": "#/$defs/hash"},
+        "population_manifest_sha256": {"$ref": "#/$defs/hash"},
+        "claim_sha256": {"$ref": "#/$defs/hash"},
+        "accessed_sha256": {"$ref": "#/$defs/hash"},
+        "complete_sha256": {"$ref": "#/$defs/hash"},
+        "result_sha256": {"$ref": "#/$defs/hash"},
+        "all_mandatory_gates_pass": {"const": false}
+      }
+    },
+    "e0_e9": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["E0", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9"],
+      "properties": {
+        "E0": {"const": "PASS"},
+        "E1": {"const": "FAIL"},
+        "E2": {"const": "PASS"},
+        "E3": {"const": "PASS"},
+        "E4": {"const": "PASS"},
+        "E5": {"const": "PASS"},
+        "E6": {"const": "PASS"},
+        "E7": {"const": "PASS"},
+        "E8": {"const": "PASS"},
+        "E9": {"const": "PASS"}
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["full_preflight", "evidence_verifier", "missing_artifacts", "empty_pass_artifacts", "legacy_hash_mismatches"],
+      "properties": {
+        "full_preflight": {"const": "HOLD"},
+        "evidence_verifier": {"const": "HOLD"},
+        "missing_artifacts": {"const": 0},
+        "empty_pass_artifacts": {"const": 0},
+        "legacy_hash_mismatches": {"const": ["E1:src/ad_diag/detectors.py"]}
+      }
+    },
+    "access_attestations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["E10_accessed", "E11_accessed"],
+      "properties": {
+        "E10_accessed": {"const": false},
+        "E11_accessed": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+  }
+}

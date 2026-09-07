@@ -1,0 +1,45 @@
+{
+  "kind": "e0_e9_terminal_audit",
+  "scope": "permitted E0-E9 only; E10 and E11 excluded",
+  "audit_basis_commit": "48f0128b0a469bd2924bab6a43872bd105a2546d",
+  "e1_v3": {
+    "status": "VERIFIED",
+    "disposition": "FAIL",
+    "selected_family": "D0",
+    "selected_candidate": "ce503ff2b3eaf38028a64f00928c0022d161edd7c6f61c0061662204075f2c7f",
+    "run_identity": "c7b2d1f679908c81bfe0d3d676c64ed1913b2d45a2a87fa2e9236f0d1d326c28",
+    "validation_access_count": 1,
+    "population_identity": "4edb7414e6187ab0a536814b294d4d635b29d8940e9af66df78bd18694dc952c",
+    "inventory_identity": "3b0f22763b80a5d5cb94a39d4fac4975b29ba7ee8db5ace5675d7aec6d0afcce",
+    "candidate_lock_sha256": "01b6d9461899e52be2b7fa4c0345e3c6d9f7d6628b434514abe3c1f1e5df45bd",
+    "population_manifest_sha256": "999ec1287ea71e68947b70bb4669c07b343f59d098a46918237eee7ecdb0544e",
+    "claim_sha256": "7e6fb06d2a89ed35391048ee9bcd24af7ac738d44b859c316a731b0681269891",
+    "accessed_sha256": "78083c157abdc83c72d833129ff2f1be0351ba4d467b9fbd42a19395d2fe0ee6",
+    "complete_sha256": "f20272b00b3e77145aa051da06e5cdb4a0971105447a778219f209eac43539c8",
+    "result_sha256": "b97f1bbaa9613f4ed0d4cf53a729332aefc028bd0d5743f097c1d851ee3ba9fa",
+    "all_mandatory_gates_pass": false
+  },
+  "e0_e9": {
+    "E0": "PASS",
+    "E1": "FAIL",
+    "E2": "PASS",
+    "E3": "PASS",
+    "E4": "PASS",
+    "E5": "PASS",
+    "E6": "PASS",
+    "E7": "PASS",
+    "E8": "PASS",
+    "E9": "PASS"
+  },
+  "verification": {
+    "full_preflight": "HOLD",
+    "evidence_verifier": "HOLD",
+    "missing_artifacts": 0,
+    "empty_pass_artifacts": 0,
+    "legacy_hash_mismatches": ["E1:src/ad_diag/detectors.py"]
+  },
+  "access_attestations": {
+    "E10_accessed": false,
+    "E11_accessed": false
+  }
+}
