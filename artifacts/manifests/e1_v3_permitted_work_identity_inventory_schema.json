@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "starting_commit", "audit_through_commit", "commits", "inventory_schema_sha256", "tracked_files", "generated_immutable_artifacts", "access_attestations"],
+  "properties": {
+    "kind": {"const": "e1_v3_permitted_work_identity_inventory"},
+    "starting_commit": {"$ref": "#/$defs/commit"},
+    "audit_through_commit": {"$ref": "#/$defs/commit"},
+    "commits": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"$ref": "#/$defs/commit"},
+      "uniqueItems": true
+    },
+    "inventory_schema_sha256": {"$ref": "#/$defs/hash"},
+    "tracked_files": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/hash"},
+      "propertyNames": {"pattern": "^(src/|tests/|artifacts/manifests/|artifacts/reports/|artifacts/locked/)"}
+    },
+    "generated_immutable_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["population_manifest", "candidate_lock", "one_shot_claim", "one_shot_accessed", "one_shot_complete", "result", "model_q0_1", "model_q0_5", "model_q0_9"],
+      "properties": {
+        "population_manifest": {"$ref": "#/$defs/hash"},
+        "candidate_lock": {"$ref": "#/$defs/hash"},
+        "one_shot_claim": {"$ref": "#/$defs/hash"},
+        "one_shot_accessed": {"$ref": "#/$defs/hash"},
+        "one_shot_complete": {"$ref": "#/$defs/hash"},
+        "result": {"$ref": "#/$defs/hash"},
+        "model_q0_1": {"$ref": "#/$defs/hash"},
+        "model_q0_5": {"$ref": "#/$defs/hash"},
+        "model_q0_9": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "access_attestations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["validation_access_count", "E10_accessed", "E11_accessed"],
+      "properties": {
+        "validation_access_count": {"const": 1},
+        "E10_accessed": {"const": false},
+        "E11_accessed": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+  }
+}

@@ -20,3 +20,5 @@ artifacts/manifests/e0_e9_terminal_audit_schema.json text eol=lf
 artifacts/manifests/e0_e9_terminal_audit.json text eol=lf
 artifacts/reports/E0_E9_TERMINAL_AUDIT_20260907.md text eol=lf
 tests/test_e0_e9_terminal_audit.py text eol=lf
+artifacts/manifests/e1_v3_permitted_work_identity_inventory_schema.json text eol=lf
+artifacts/manifests/e1_v3_permitted_work_identity_inventory.json text eol=lf
