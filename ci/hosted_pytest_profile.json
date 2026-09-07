@@ -1,0 +1,27 @@
+{
+  "profile": "github-hosted-cpu-safe",
+  "purpose": "Run tests that do not require ignored local evidence, sealed validation artifacts, or the pinned local CUDA runtime.",
+  "ignored_files": {
+    "tests/test_e0_e9_terminal_audit.py": "Requires ignored immutable E1-v3 population, ledgers, and result; CI verifies their committed identity inventory instead.",
+    "tests/test_e1_v2_candidate_lock_v4.py": "Requires ignored local E1-v2 candidate artifacts.",
+    "tests/test_e1_v2_candidate_v5.py": "Requires ignored local E1-v2 candidate artifacts.",
+    "tests/test_e1_v2_candidate_v6.py": "Requires ignored local E1-v2 candidate artifacts.",
+    "tests/test_e1_v2_candidate_v7.py": "Requires ignored local E1-v2 candidate artifacts.",
+    "tests/test_e1_v2_candidate_v8.py": "Requires ignored local E1-v2 candidate artifacts and execution roots.",
+    "tests/test_e1_v2_candidate_v9.py": "Requires ignored local E1-v2 candidate artifacts and execution roots.",
+    "tests/test_e1_v2_validation_determinism_v10_1.py": "Requires ignored local E1-v2 frozen validation evidence.",
+    "tests/test_e1_v2_validation_science_v10.py": "Requires ignored local E1-v2 frozen validation evidence.",
+    "tests/test_e1_v2_validation_v11.py": "Requires ignored local E1-v2 validation population and ledgers.",
+    "tests/test_e1_v2_validation_v12.py": "Requires ignored local E1-v2 validation population and ledgers.",
+    "tests/test_e1_v2_validation_v14.py": "Requires ignored local E1-v2 validation population and ledgers.",
+    "tests/test_e1_v2_validation_v15.py": "Requires ignored local E1-v2 validation result and ledgers.",
+    "tests/test_e1_v2_validation_v16.py": "Requires the pinned source-built CUDA LightGBM runtime and ignored local result evidence.",
+    "tests/test_e1_v3_evaluation.py": "Requires the sealed E1-v3 population, candidate models, and one-shot ledgers.",
+    "tests/test_e1_v3_evaluation_v1_1.py": "Requires the sealed E1-v3 population, candidate models, and pinned CUDA backend.",
+    "tests/test_e1_v3_population.py": "Requires ignored local E1-v3 construction artifacts.",
+    "tests/test_e1_v3_population_v3_1.py": "Requires ignored local E1-v3 construction artifacts."
+  },
+  "deselected_tests": {
+    "tests/test_pipeline_contracts.py::test_criteo_profile_contract_when_present": "The tracked profile intentionally references an ignored local Criteo parquet file."
+  }
+}
