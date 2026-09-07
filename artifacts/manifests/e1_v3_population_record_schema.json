@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["timestamp", "campaign_id", "campaign_archetype", "impressions", "ctr", "cvr", "remaining_budget", "cause", "severity", "fault_onset", "fault_end_exclusive"],
+  "properties": {
+    "timestamp": {"type": "string", "format": "date-time"},
+    "campaign_id": {"type": "string", "pattern": "^E1V3VAL_[0-9]{6}_[0-9a-f]{12}$"},
+    "campaign_archetype": {"type": "integer", "minimum": 0, "maximum": 5},
+    "impressions": {"type": "integer", "minimum": 0},
+    "ctr": {"type": "number", "minimum": 0, "maximum": 1},
+    "cvr": {"type": "number", "minimum": 0, "maximum": 1},
+    "remaining_budget": {"type": "number", "minimum": 0},
+    "cause": {"enum": ["CLEAN", "BUDGET_EXHAUSTION", "PACING_THROTTLE", "UNDER_BIDDING", "COMPETITION_SHOCK", "SUPPLY_COLLAPSE", "DEAL_ELIGIBILITY_FAILURE", "TARGETING_RESTRICTION", "PERFORMANCE_REGIME_SHIFT", "TELEMETRY_CORRUPTION"]},
+    "severity": {"type": "number", "minimum": 0, "maximum": 1},
+    "fault_onset": {"type": ["integer", "null"], "minimum": 0, "maximum": 2688},
+    "fault_end_exclusive": {"type": ["integer", "null"], "minimum": 0, "maximum": 2688}
+  }
+}

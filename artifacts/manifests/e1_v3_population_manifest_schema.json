@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schema_version", "status", "partial", "successful_completion", "created_at", "construction_commit", "contract_sha256", "candidate_lock_sha256", "record_schema_sha256", "population_identity", "seed_namespace", "master_seed", "rows", "campaigns", "fault_campaigns", "clean_campaigns", "family_counts", "severity_counts", "inventory", "aggregate_inventory_sha256", "campaign_ids_sha256", "validation_accessed", "E10_accessed", "E11_accessed"],
+  "properties": {
+    "kind": {"const": "e1_v3_validation_population"}, "schema_version": {"const": "e1-v3-population-v1"},
+    "status": {"const": "COMPLETE"}, "partial": {"const": false}, "successful_completion": {"const": true},
+    "created_at": {"type": "string", "format": "date-time"}, "construction_commit": {"$ref": "#/$defs/commit"},
+    "contract_sha256": {"$ref": "#/$defs/hash"}, "candidate_lock_sha256": {"$ref": "#/$defs/hash"},
+    "record_schema_sha256": {"$ref": "#/$defs/hash"}, "population_identity": {"$ref": "#/$defs/hash"},
+    "seed_namespace": {"const": "AD_DIAG_E1_V3_VALIDATION_20260906"}, "master_seed": {"const": 2026090603},
+    "rows": {"const": 725760}, "campaigns": {"const": 270}, "fault_campaigns": {"const": 180}, "clean_campaigns": {"const": 90},
+    "family_counts": {"type": "object", "additionalProperties": false, "required": ["BUDGET_EXHAUSTION", "PACING_THROTTLE", "UNDER_BIDDING", "COMPETITION_SHOCK", "SUPPLY_COLLAPSE", "DEAL_ELIGIBILITY_FAILURE", "TARGETING_RESTRICTION", "PERFORMANCE_REGIME_SHIFT", "TELEMETRY_CORRUPTION", "CLEAN"], "properties": {"BUDGET_EXHAUSTION": {"const": 20}, "PACING_THROTTLE": {"const": 20}, "UNDER_BIDDING": {"const": 20}, "COMPETITION_SHOCK": {"const": 20}, "SUPPLY_COLLAPSE": {"const": 20}, "DEAL_ELIGIBILITY_FAILURE": {"const": 20}, "TARGETING_RESTRICTION": {"const": 20}, "PERFORMANCE_REGIME_SHIFT": {"const": 20}, "TELEMETRY_CORRUPTION": {"const": 20}, "CLEAN": {"const": 90}}},
+    "severity_counts": {"type": "object", "additionalProperties": false, "minProperties": 20, "maxProperties": 20, "patternProperties": {"^0\\.[0-9]+$": {"const": 9}}},
+    "inventory": {"type": "array", "minItems": 270, "maxItems": 270, "items": {"$ref": "#/$defs/inventory"}},
+    "aggregate_inventory_sha256": {"$ref": "#/$defs/hash"}, "campaign_ids_sha256": {"$ref": "#/$defs/hash"},
+    "validation_accessed": {"const": false}, "E10_accessed": {"const": false}, "E11_accessed": {"const": false}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "inventory": {"type": "object", "additionalProperties": false, "required": ["path", "size", "sha256", "rows"], "properties": {"path": {"type": "string", "pattern": "^campaign-[0-9]{6}\\.jsonl$"}, "size": {"type": "integer", "minimum": 1}, "sha256": {"$ref": "#/$defs/hash"}, "rows": {"const": 2688}}}
+  }
+}

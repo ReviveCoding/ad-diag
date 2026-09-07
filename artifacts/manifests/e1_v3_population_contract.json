@@ -1,0 +1,58 @@
+{
+  "protocol_identifier": "ad-diag-e1-v3-population-contract-v1",
+  "status": "FROZEN",
+  "parent_preregistration_sha256": "e6341c263df366bfcea99e3f4664905053145a29484dd2803436bf964b159c80",
+  "candidate_lock_sha256": "01b6d9461899e52be2b7fa4c0345e3c6d9f7d6628b434514abe3c1f1e5df45bd",
+  "population": {
+    "seed_namespace": "AD_DIAG_E1_V3_VALIDATION_20260906",
+    "master_seed": 2026090603,
+    "campaigns": 270,
+    "fault_campaigns": 180,
+    "clean_campaigns": 90,
+    "fault_families": [
+      "BUDGET_EXHAUSTION", "PACING_THROTTLE", "UNDER_BIDDING", "COMPETITION_SHOCK",
+      "SUPPLY_COLLAPSE", "DEAL_ELIGIBILITY_FAILURE", "TARGETING_RESTRICTION",
+      "PERFORMANCE_REGIME_SHIFT", "TELEMETRY_CORRUPTION"
+    ],
+    "severity_grid": [
+      0.10, 0.12, 0.14, 0.16, 0.18, 0.20, 0.22, 0.24, 0.26, 0.28,
+      0.30, 0.32, 0.34, 0.36, 0.38, 0.40, 0.42, 0.44, 0.46, 0.48
+    ],
+    "days": 28,
+    "intervals_per_day": 96,
+    "fault_intervals": 96
+  },
+  "causal_mechanism": {
+    "source": "src/ad_diag/e1_v2_validation_v11_runtime.py",
+    "source_sha256": "01423f574ce08eb5cf6cf08823d133c8b3b4080da75d70e97695c144d04fa91c",
+    "fault_semantics": "committed structural causal operations; one 96-interval event",
+    "clean_semantics": "same generator with onset outside the campaign and zero severity",
+    "start": "2036-01-07T00:00:00+00:00"
+  },
+  "freshness": {
+    "new_campaign_prefix": "E1V3VAL_",
+    "new_seed_namespace": true,
+    "new_master_seed": true,
+    "public_anchors_only": true,
+    "prior_validation_records_read": false,
+    "campaign_disjoint": true,
+    "temporally_isolated": true
+  },
+  "implementation": {
+    "source": "src/ad_diag/e1_v3_population.py",
+    "source_sha256": "754d2c54778b1b7f2e77fa78cb463cb4bc72ad503ec067ccc3eee1ee9b0bac29",
+    "record_schema": "artifacts/manifests/e1_v3_population_record_schema.json",
+    "record_schema_sha256": "feaf3a6054af6d4e0b2e9230def4944c7289fe7b08e040e7e3e3ae19440606a9",
+    "manifest_schema": "artifacts/manifests/e1_v3_population_manifest_schema.json",
+    "manifest_schema_sha256": "911c09107542dc331bfab9e6b8a34b8aae22a983bc3b3d40e4656d0661687188",
+    "publication": "same-filesystem staging directory then atomic rename",
+    "resume": "verify completed shard checkpoints; construct only missing shards"
+  },
+  "access_attestations": {
+    "calibration_metrics_used": false,
+    "e1_v2_validation_accessed": false,
+    "e1_v3_validation_accessed": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  }
+}
