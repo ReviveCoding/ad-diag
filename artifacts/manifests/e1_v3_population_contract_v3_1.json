@@ -1,0 +1,77 @@
+{
+  "protocol_identifier": "ad-diag-e1-v3-population-amendment-v3.1",
+  "version": "3.1",
+  "status": "FROZEN",
+  "scope_disclosure": {
+    "prospective_to_validation": true,
+    "late_bound_after_candidate_selection": true,
+    "candidate_selection_modified": false,
+    "validation_records_used": false,
+    "validation_outcomes_used": false
+  },
+  "identities": {
+    "parent_contract_sha256": "98cee81fca87ec6e77c3a2340e909932d84045eaf28ce522552ccaf79a2db7d6",
+    "failure_record_sha256": "d0741a50a054c33531cd1fdfc808000a59cc1307f237e55a09b7f6dc77f02a2e",
+    "candidate_lock_sha256": "01b6d9461899e52be2b7fa4c0345e3c6d9f7d6628b434514abe3c1f1e5df45bd",
+    "source_sha256": "4c9c2b6ea6dbe5e4a6c00961822e5506f11ca8647fcf3366e15b3af60f95b321",
+    "contract_schema_sha256": "ddadaa93a82df5bd0c0f98e813e58b989ab3c50d59da82453fa80bc8c3a32311",
+    "record_schema_sha256": "feaf3a6054af6d4e0b2e9230def4944c7289fe7b08e040e7e3e3ae19440606a9",
+    "manifest_schema_sha256": "8a09c8c856bd9ec4fca3224b0bd6e36abf611c4e0c91582c54317fbeecb4e7d2",
+    "causal_source_sha256": "01423f574ce08eb5cf6cf08823d133c8b3b4080da75d70e97695c144d04fa91c"
+  },
+  "population": {
+    "seed_namespace": "AD_DIAG_E1_V3_VALIDATION_20260906",
+    "master_seed": 2026090603,
+    "campaigns": 270,
+    "fault_campaigns": 180,
+    "clean_campaigns": 90,
+    "fault_families": [
+      "BUDGET_EXHAUSTION",
+      "PACING_THROTTLE",
+      "UNDER_BIDDING",
+      "COMPETITION_SHOCK",
+      "SUPPLY_COLLAPSE",
+      "DEAL_ELIGIBILITY_FAILURE",
+      "TARGETING_RESTRICTION",
+      "PERFORMANCE_REGIME_SHIFT",
+      "TELEMETRY_CORRUPTION"
+    ],
+    "severity_grid": [0.1, 0.12, 0.14, 0.16, 0.18, 0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.32, 0.34, 0.36, 0.38, 0.4, 0.42, 0.44, 0.46, 0.48],
+    "days": 28,
+    "intervals_per_day": 96,
+    "fault_intervals": 96
+  },
+  "allocation_amendment": {
+    "fixed_campaign_identities": true,
+    "fixed_cell_order": true,
+    "fixed_onset_rule": "1344 + Philox(master_seed,campaign_id,ordinal,allocation).integers(0,96)",
+    "attempt_zero": "exact v3 public-anchor draw",
+    "rejection_predicate": "the committed causal validate_no_op predicate for the fixed cause/severity/onset cell",
+    "advancement": "first eligible public-anchor pair at draw ordinal = cell ordinal + attempt * 270",
+    "attempt_limit": 100000,
+    "clean_rule": "attempt zero; onset outside campaign and severity zero",
+    "common_random_numbers": "unchanged baseline/fault Philox streams within each fixed campaign identity"
+  },
+  "causal_semantics": {
+    "source": "src/ad_diag/e1_v2_validation_v11_runtime.py",
+    "fault_definitions_changed": false,
+    "severity_changed": false,
+    "onset_changed": false,
+    "duration_changed": false,
+    "budget_trajectory_changed": false,
+    "no_op_rule_changed": false
+  },
+  "publication": {
+    "atomic": "same-filesystem rename after schema-validated completion manifest and fsync",
+    "resume": "verify accepted-anchor and shard checkpoints; construct only missing work",
+    "staging_identity": "v3.1 contract SHA-256 prefix",
+    "historical_staging_policy": "never open, enumerate, modify, move, or delete a v3 failed staging object"
+  },
+  "access_attestations": {
+    "e1_v3_validation_accessed": false,
+    "validation_performance_observed": false,
+    "candidate_reselected": false,
+    "E10_accessed": false,
+    "E11_accessed": false
+  }
+}

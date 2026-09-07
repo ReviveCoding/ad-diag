@@ -1,0 +1,6 @@
+artifacts/manifests/e1_v3_population_contract_schema_v3_1.json text eol=lf
+artifacts/manifests/e1_v3_population_contract_v3_1.json text eol=lf
+artifacts/manifests/e1_v3_population_manifest_schema_v3_1.json text eol=lf
+artifacts/reports/E1_V3_POPULATION_AMENDMENT_V3_1.md text eol=lf
+src/ad_diag/e1_v3_population_v3_1.py text eol=lf
+tests/test_e1_v3_population_v3_1.py text eol=lf
