@@ -221,7 +221,7 @@ def validate_failed_v6() -> Mapping[str, object]:
 
     metrics = _mapping(load_json(V6_CACHE_ROOT / "candidate_metrics.json"), "candidate metrics")
     candidates = _sequence(metrics.get("candidates"), "candidates")
-    counts = {family: 0 for family in EXPECTED_COUNTS}
+    counts = dict.fromkeys(EXPECTED_COUNTS, 0)
     for item in candidates:
         detector = str(_mapping(item, "candidate").get("detector"))
         if detector not in counts:

@@ -628,7 +628,7 @@ def validate_lock_payload(
     case_records = _sequence(case_payload.get("records"), "case records")
     if len(case_records) != 35_200:
         raise ValueError("v4 per-case evidence record count mismatch")
-    case_family_counts = {family: 0 for family in FAMILIES}
+    case_family_counts = dict.fromkeys(FAMILIES, 0)
     candidate_ids = {str(row["identity"]): str(row["detector"]) for row in candidate_rows}
     for item in case_records:
         record = _mapping(item, "case record")

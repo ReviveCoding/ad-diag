@@ -760,7 +760,7 @@ def evaluate_stream(
         evaluated = evaluate_campaign(records, representatives, boosters)
         for family in FAMILIES:
             outcomes[family].append(evaluated[family])
-    if cause_counts != {**{cause: 20 for cause in CAUSES}, "CLEAN": 90}:
+    if cause_counts != {**dict.fromkeys(CAUSES, 20), "CLEAN": 90}:
         raise ValueError("E1-v3 evaluated cause allocation mismatch")
     if len(severity_counts) != 20 or set(severity_counts.values()) != {9}:
         raise ValueError("E1-v3 evaluated severity allocation mismatch")
