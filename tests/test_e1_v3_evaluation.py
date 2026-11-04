@@ -22,7 +22,7 @@ def _claim() -> dict[str, object]:
         "claimed_at": "2026-09-07T00:00:00+00:00",
         "evaluator": {"source_sha256": "b" * 64},
         "inputs": {"population_manifest_sha256": "c" * 64},
-        "locked_representatives": dict.fromkeys(evaluation.FAMILIES, "d" * 64),
+        "locked_representatives": {family: "d" * 64 for family in evaluation.FAMILIES},
         "backend": {f"key_{index}": "value" for index in range(10)},
         "validation_accessed": False,
         "validation_access_count": 0,
