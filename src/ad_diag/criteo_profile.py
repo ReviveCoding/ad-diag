@@ -240,7 +240,7 @@ def profile_criteo() -> dict[str, Any]:
         campaigns: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
         hourly: dict[int, dict[str, float]] = defaultdict(lambda: defaultdict(float))
         weekday: dict[int, dict[str, float]] = defaultdict(lambda: defaultdict(float))
-        missing = dict.fromkeys(EXPECTED_COLUMNS, 0)
+        missing = {name: 0 for name in EXPECTED_COLUMNS}
         categories: dict[str, set[str]] = {f"cat{i}": set() for i in range(1, 10)}
         conversion_ids: set[str] = set()
         numeric = {
