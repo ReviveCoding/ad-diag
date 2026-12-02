@@ -722,7 +722,7 @@ def _inject_e3_challenge() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         "kind": "e3_challenge",
         "status": "COMPLETE",
         "rows": len(rows),
-        "slices": {name: 72 for name in slices},
+        "slices": dict.fromkeys(slices, 72),
         "campaign_overlap_with_train_dev": len(campaign_ids & source_campaigns),
         "unseen_compound_pair": list(unseen),
         "unseen_pair_observed_in_train_or_dev": unseen in observed_pairs,

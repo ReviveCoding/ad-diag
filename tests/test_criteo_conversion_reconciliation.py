@@ -7,7 +7,7 @@ from ad_diag.criteo_reconcile import reconcile_chunks
 
 
 def _frame(rows: list[dict[str, int | float]]) -> pd.DataFrame:
-    defaults: dict[str, int | float] = {name: 0 for name in EXPECTED_COLUMNS}
+    defaults: dict[str, int | float] = dict.fromkeys(EXPECTED_COLUMNS, 0)
     return pd.DataFrame([{**defaults, **row} for row in rows], columns=EXPECTED_COLUMNS)
 
 
