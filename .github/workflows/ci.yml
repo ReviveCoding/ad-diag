@@ -31,6 +31,7 @@ jobs:
         run: |
           python -m venv .venv
           .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.7.1+cpu'
           .venv/bin/python -m pip install -e '.[hosted-ci]'
       - name: Verify schemas, evidence, and protected boundaries
         run: .venv/bin/python scripts/verify_hosted_ci.py

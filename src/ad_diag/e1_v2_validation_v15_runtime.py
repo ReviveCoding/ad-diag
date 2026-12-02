@@ -337,7 +337,7 @@ def aggregate_metrics(
         else {
             "micro_incident_recall": None,
             "macro_nine_cause_recall": None,
-            "cause_specific_recall": dict.fromkeys(CAUSES),
+            "cause_specific_recall": {cause: None for cause in CAUSES},
             "severity_specific_recall": {
                 format(value, ".12g"): None for value in sorted({row.severity for row in rows})
             },

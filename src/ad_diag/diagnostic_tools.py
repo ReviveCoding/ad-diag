@@ -132,7 +132,7 @@ def execute_tool(name: str, incident: dict[str, Any]) -> dict[str, Any]:
         evidence_id=evidence_id,
         tool=name,
         values=values,
-        units=dict.fromkeys(values, "normalized_fraction"),
+        units={signal: "normalized_fraction" for signal in values},
         time_window=time_window,
         source_identity=source_identity,
         missingness=missingness,
