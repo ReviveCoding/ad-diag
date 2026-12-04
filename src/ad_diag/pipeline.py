@@ -1071,7 +1071,10 @@ def run_e7() -> dict[str, Any]:
 
 
 def _agent_rows(split: str, limit: int) -> list[dict[str, Any]]:
-    rows = load_incidents("full", {split})
+    return _select_agent_rows(load_incidents("full", {split}), limit)
+
+
+def _select_agent_rows(rows: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
     ordered = sorted(
         rows, key=lambda row: (not bool(row["ood"]), len(row["causes"]), row["incident_id"])
     )
@@ -1313,10 +1316,12 @@ def run_e6() -> dict[str, Any]:
         evaluate_agents_batched,
     )
 
+    split_names = {"train": "meta_train", "calibration": "meta_calibration", "policy": "policy"}
+    by_split: dict[str, list[dict[str, Any]]] = {name: [] for name in split_names}
+    for row in load_incidents("full", set(split_names)):
+        by_split[row["split"]].append(row)
     split_rows = {
-        "meta_train": _agent_rows("train", 600),
-        "meta_calibration": _agent_rows("calibration", 600),
-        "policy": _agent_rows("policy", 600),
+        name: _select_agent_rows(by_split[split], 600) for split, name in split_names.items()
     }
     campaign_sets = {
         name: {str(row["campaign_id"]) for row in rows} for name, rows in split_rows.items()
