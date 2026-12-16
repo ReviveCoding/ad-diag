@@ -79,7 +79,13 @@ class DiagnosisExecutor(AgentExecutor):
         except Exception as error:
             # A missing cache entry, timeout or malformed child result must
             # never silently become an empty diagnosis or a fallback result.
-            LOG.warning("AD-DIAG %s failed (%s)", self.role, type(error).__name__)
+            LOG.warning(
+                "AD-DIAG %s failed for %s (%s, cause=%s)",
+                self.role,
+                obs.incident_id,
+                type(error).__name__,
+                type(error.__cause__).__name__ if error.__cause__ else "none",
+            )
             await updater.failed(updater.new_agent_message([a2a.Part(text="Diagnosis failed")]))
             return
         await updater.add_artifact([data_part(answer)], name=self.role)
@@ -174,7 +180,13 @@ def orchestrator(clients: dict[str, Client], cache: FrozenResponses | None) -> H
             if supported_causes(part.features)
         ]
         results = await asyncio.gather(*requests)
-        answer = reconcile(obs, [reply for _, reply in results], cache)
+        replies = [reply for _, reply in results]
+        # Mounted research archives can be slow. Keep socket handling responsive.
+        answer = (
+            await asyncio.to_thread(reconcile, obs, replies, cache)
+            if cache
+            else reconcile(obs, replies, None)
+        )
         answer["child_task_ids"] = [task_id for task_id, _ in results]
         return answer
 
@@ -183,7 +195,9 @@ def orchestrator(clients: dict[str, Client], cache: FrozenResponses | None) -> H
 
 def specialist_handler(role: str, cache: FrozenResponses | None) -> Handler:
     async def invoke(obs: Observation) -> dict[str, Any]:
-        return specialist(role, obs, cache)
+        if cache:
+            return await asyncio.to_thread(specialist, role, obs, cache)
+        return specialist(role, obs, None)
 
     return invoke
 
@@ -206,6 +220,8 @@ async def serve(role: str, handler: Handler, port: int = 0) -> AsyncIterator[str
             ws="none",
             lifespan="off",
             timeout_graceful_shutdown=3,
+            # Keep idle connections longer than the client pool's five seconds.
+            timeout_keep_alive=30,
             proxy_headers=False,
         )
         server = _EmbeddedServer(config)

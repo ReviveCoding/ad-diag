@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import threading
 from pathlib import Path
 
 import pytest
@@ -134,7 +135,7 @@ class FixtureResponder(EvidenceResponder):
         ]
 
 
-def test_cache_identity_and_orchestrator_fallback(tmp_path):
+def test_cache_identity_and_orchestrator_fallback(tmp_path, monkeypatch):
     rows = generate_incidents("smoke", roles=("dev",))[:3]
     for row, value in zip(rows, [1.0, 0.0, 0.49999], strict=True):
         row["features"] = dict.fromkeys(row["features"], value)
@@ -143,6 +144,15 @@ def test_cache_identity_and_orchestrator_fallback(tmp_path):
     run = json.loads((Path(__file__).parents[1] / "artifacts/manifests/e4_run.json").read_text())
     identity = {**run["runtime_identity"], "model_revision": model.revision}
     cache = FrozenResponses(tmp_path, b4.CacheOnlyQwen(model.revision, identity))
+    loop_thread = threading.get_ident()
+    resolve = FrozenResponses.resolve
+
+    def check_worker(*args):
+        # Even a slow filesystem must not monopolize the HTTP event loop.
+        assert threading.get_ident() != loop_thread
+        return resolve(*args)
+
+    monkeypatch.setattr(FrozenResponses, "resolve", check_worker)
     original = {f: f.read_bytes() for f in tmp_path.iterdir()}
     assert all(t["cache_hit"] for result in native(rows, cache) for t in result["traces"])
 
