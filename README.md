@@ -21,3 +21,10 @@ Core LightGBM evidence requires LightGBM 4.7.0 built from source with
 2.26.2+cuda12.8. A generic PyPI LightGBM wheel is not acceptable. Every core
 training invocation must set `device_type="cuda"`; validation fails rather than
 falling back to CPU. The clean Torch check is `scripts/verify_clean_torch_install.sh`.
+
+## Optional A2A diagnostics
+
+Run the B4 orchestrator and its four specialists over local A2A 1.0 JSON-RPC.
+The [A2A guide](docs/A2A.md) covers setup, an HTTP demo, deterministic parity
+tests and a read-only replay using original Qwen caches. These commands are
+separate from the research phases.
