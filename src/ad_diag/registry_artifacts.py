@@ -200,7 +200,7 @@ def _write_svg(path: Path, stage: str, labels: list[str], values: list[float]) -
 
 
 def finalize_stages(stages: tuple[str, ...], *, update_closure: bool = False) -> dict[str, Any]:
-    contract_sha = sha(ROOT / "CODEX_AD_DIAG_MASTER_PROMPT.md")
+    contract_sha = sha(ROOT / "docs/archive/protocol-v1.1.md")
     config_sha = sha(ROOT / "configs/experiments.yaml")
     summary: dict[str, Any] = {"created_at": now(), "stages": {}, "final_splits_accessed": False}
     unknown = set(stages) - set(CANDIDATES)

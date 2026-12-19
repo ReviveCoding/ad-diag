@@ -2,14 +2,26 @@
 
 Offline, public-data-calibrated semi-synthetic advertising delivery diagnostic and recovery benchmark. It is not production telemetry, production advertiser evidence, or a claim of real-world lift.
 
-Run from WSL2/Linux CUDA:
+## Execution modes
+
+The phase registry hashes the [original v1.1 contract](docs/archive/protocol-v1.1.md) byte for byte. Preserve that input when comparing historical receipts.
+
+| Mode | Coverage | Final data |
+| --- | --- | --- |
+| `smoke` | Deterministic fixtures | Closed |
+| `standard` | Development E0 through E9 | Closed |
+| `full` | 6,000 incidents and preflight | Closed |
+| `locked` | E0 through E9, preflight, one E10 evaluation, then E11 | Single authorized transaction |
+
+Run the full preflight from WSL2 or Linux with CUDA.
 
 ```bash
 AD_DIAG_RUN_MODE=full .venv/bin/ad-diag run-all --profile full
 ```
 
-`full` runs E0--E9 and pre-final preflight only. E10 is only authorized in `locked` mode.
-# WSL2 CUDA bootstrap requirements
+Only `locked` permits E10. A failure after the irreversible start must remain a terminal failure. Resume earlier stages from verified manifests.
+
+## WSL2 CUDA bootstrap requirements
 
 GPU qualification is supported only through WSL2/Linux CUDA. Install
 `torch==2.7.1+cu128` using `requirements-cu128.txt`, which explicitly adds the
