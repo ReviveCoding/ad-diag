@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /mnt/c/Users/bjw-0/Downloads/ad-diag
+script_path="$(realpath -- "${BASH_SOURCE[0]}")" || exit 1
+cd -P -- "${script_path%/*}/.." || exit 1
 printf '%s\n' 'process_matches'
 pgrep -af 'profile_criteo[.]sh|profile_criteo_worker[.]py' || true
 printf '%s\n' 'process_details'

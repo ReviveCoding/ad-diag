@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -u
 
-cd /mnt/c/Users/bjw-0/Downloads/ad-diag
+script_path="$(realpath -- "${BASH_SOURCE[0]}")" || exit 1
+cd -P -- "${script_path%/*}/.." || exit 1
 probe_dir="artifacts/probes/criteo-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$probe_dir"
 entry="https://go.criteo.net/criteo-research-attribution-dataset.zip"
