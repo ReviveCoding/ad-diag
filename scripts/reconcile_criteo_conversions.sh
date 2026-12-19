@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /mnt/c/Users/bjw-0/Downloads/ad-diag
+script_path="$(realpath -- "${BASH_SOURCE[0]}")" || exit 1
+cd -P -- "${script_path%/*}/.." || exit 1
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p artifacts/logs
 PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}" \

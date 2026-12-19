@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /mnt/c/Users/bjw-0/Downloads/ad-diag
+script_path="$(realpath -- "${BASH_SOURCE[0]}")" || exit 1
+cd -P -- "${script_path%/*}/.." || exit 1
 mkdir -p data/raw/criteo artifacts/probes
 archive="data/raw/criteo/criteo_attribution_dataset.zip"
 if [[ -f "$archive" ]]; then

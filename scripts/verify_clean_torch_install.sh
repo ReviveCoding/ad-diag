@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /mnt/c/Users/bjw-0/Downloads/ad-diag
+script_path="$(realpath -- "${BASH_SOURCE[0]}")" || exit 1
+cd -P -- "${script_path%/*}/.." || exit 1
 clean_venv="build/clean-torch-cu128-venv"
 python3 -m venv "$clean_venv"
 "$clean_venv/bin/python" -m pip install --disable-pip-version-check -r requirements-cu128.txt

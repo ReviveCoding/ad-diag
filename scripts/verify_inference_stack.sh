@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /mnt/c/Users/bjw-0/Downloads/ad-diag
+script_path="$(realpath -- "${BASH_SOURCE[0]}")" || exit 1
+cd -P -- "${script_path%/*}/.." || exit 1
 export CUDA_HOME=/usr/local/cuda-12.8
 .venv/bin/python - <<'PY' > artifacts/manifests/inference_stack_runtime.json
 import json

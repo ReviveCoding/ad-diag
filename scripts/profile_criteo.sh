@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-cd /mnt/c/Users/bjw-0/Downloads/ad-diag
+script_path="$(realpath -- "${BASH_SOURCE[0]}")" || exit 1
+cd -P -- "${script_path%/*}/.." || exit 1
 mkdir -p artifacts/logs artifacts/manifests
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 
@@ -18,7 +19,7 @@ if [[ -f "$pid_file" ]]; then
         prior_cmd="$(tr '\0' ' ' < "/proc/$prior_pid/cmdline")"
         prior_cwd="$(readlink -f "/proc/$prior_pid/cwd" 2>/dev/null || true)"
         if [[ "$prior_cmd" == *"ad_diag.criteo_profile"* ]] && \
-           [[ "$prior_cwd" == "/mnt/c/Users/bjw-0/Downloads/ad-diag" ]]; then
+           [[ "$prior_cwd" == "$PWD" ]]; then
             printf 'Refusing duplicate ad-diag profiler; PID %s is active.\n' "$prior_pid" >&2
             exit 73
         fi
@@ -26,7 +27,7 @@ if [[ -f "$pid_file" ]]; then
 fi
 
 printf 'started_at_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$log"
-/mnt/c/Users/bjw-0/Downloads/ad-diag/.venv/bin/python -m ad_diag.criteo_profile \
+"$PWD/.venv/bin/python" -m ad_diag.criteo_profile \
     >> "$log" 2>&1 &
 worker_pid=$!
 printf '%s\n' "$worker_pid" > "$pid_file"
