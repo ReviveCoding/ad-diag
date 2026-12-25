@@ -21,3 +21,9 @@ Core LightGBM evidence requires LightGBM 4.7.0 built from source with
 2.26.2+cuda12.8. A generic PyPI LightGBM wheel is not acceptable. Every core
 training invocation must set `device_type="cuda"`; validation fails rather than
 falling back to CPU. The clean Torch check is `scripts/verify_clean_torch_install.sh`.
+
+## Pretrained weights and inference
+
+The E6 critic estimates the probability that a diagnosis is correct before an incident is sent for review. The download contains the eight-feature logistic model and its fitted probability calibrator.
+
+[Download the weights](https://github.com/ReviveCoding/ad-diag/releases/tag/critic-weights-v1) · [Run inference and reproduce the checks](WEIGHTS.md) · [Inference code](infer_critic.py)
