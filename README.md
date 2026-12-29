@@ -2,6 +2,14 @@
 
 Offline, public-data-calibrated semi-synthetic advertising delivery diagnostic and recovery benchmark. It is not production telemetry, production advertiser evidence, or a claim of real-world lift.
 
+## What the development tests showed
+
+An eight-feature logistic model with probability calibration estimates whether the diagnosis is correct before review. All six E6 critic checks passed on development data, but C5 trailed B2 at the primary review capacity. The frozen D0 detector missed seven of eight required E1-v3 validation gates. [Development audit](artifacts/reports/E0_E9_TERMINAL_AUDIT_20260907.md)
+
+The [locked E10 metric](artifacts/locked/FINAL_METRICS.json) remains unmeasured.
+
+## Running the benchmark
+
 Run from WSL2/Linux CUDA:
 
 ```bash
@@ -9,7 +17,8 @@ AD_DIAG_RUN_MODE=full .venv/bin/ad-diag run-all --profile full
 ```
 
 `full` runs E0--E9 and pre-final preflight only. E10 is only authorized in `locked` mode.
-# WSL2 CUDA bootstrap requirements
+
+## WSL2 CUDA bootstrap requirements
 
 GPU qualification is supported only through WSL2/Linux CUDA. Install
 `torch==2.7.1+cu128` using `requirements-cu128.txt`, which explicitly adds the
